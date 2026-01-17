@@ -1,0 +1,466 @@
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>أطلس المخازن | DepotAtlas - الدليل العالمي للمناطق اللوجستية</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;900&family=Bebas+Neue&display=swap" rel="stylesheet">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        :root {
+            --depot-navy: #0f172a;
+            --depot-orange: #f59e0b;
+            --depot-slate: #1e293b;
+        }
+        body { 
+            font-family: 'Cairo', sans-serif; 
+            background-color: var(--depot-navy);
+            color: #f8fafc;
+            overflow-x: hidden;
+            scroll-behavior: smooth;
+        }
+        .bebas { font-family: 'Bebas Neue', cursive; }
+        
+        .glass-header {
+            background: rgba(15, 23, 42, 0.8);
+            backdrop-filter: blur(15px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .warehouse-card {
+            background: linear-gradient(145deg, #1e293b 0%, #0f172a 100%);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .warehouse-card:hover {
+            transform: translateY(-12px) scale(1.02);
+            border-color: var(--depot-orange);
+            box-shadow: 0 20px 40px rgba(245, 158, 11, 0.1);
+        }
+
+        .hero-pattern {
+            background-image: url("https://www.transparenttextures.com/patterns/carbon-fibre.png");
+            background-attachment: fixed;
+        }
+
+        .stat-circle {
+            background: conic-gradient(var(--depot-orange) var(--progress), transparent 0);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .bento-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            grid-gap: 1.5rem;
+        }
+
+        .orange-glow {
+            box-shadow: 0 0 30px rgba(245, 158, 11, 0.3);
+        }
+
+        .step-line {
+            position: relative;
+        }
+        .step-line::after {
+            content: '';
+            position: absolute;
+            right: 50%;
+            top: 100%;
+            width: 2px;
+            height: 100%;
+            background: linear-gradient(to bottom, var(--depot-orange), transparent);
+        }
+
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: var(--depot-navy); }
+        ::-webkit-scrollbar-thumb { background: #334155; border-radius: 10px; }
+        ::-webkit-scrollbar-thumb:hover { background: var(--depot-orange); }
+
+        @keyframes scan {
+            0% { transform: translateY(-100%); }
+            100% { transform: translateY(100%); }
+        }
+        .scan-line {
+            height: 2px;
+            background: var(--depot-orange);
+            box-shadow: 0 0 15px var(--depot-orange);
+            animation: scan 3s linear infinite;
+        }
+    </style>
+</head>
+<body class="hero-pattern">
+
+    <!-- Navbar -->
+    <nav class="fixed top-0 w-full z-50 glass-header py-4">
+        <div class="container mx-auto px-6 flex justify-between items-center">
+            <div class="flex items-center gap-10">
+                <div class="flex items-center gap-3 cursor-pointer" onclick="location.reload()">
+                    <div class="w-12 h-12 bg-amber-500 rounded-2xl flex items-center justify-center orange-glow">
+                        <i data-lucide="package-search" class="text-navy-900 fill-current"></i>
+                    </div>
+                    <span class="text-3xl font-black bebas tracking-wider">Depot<span class="text-amber-500">Atlas</span></span>
+                </div>
+                <div class="hidden lg:flex items-center gap-8 text-sm font-bold text-slate-400">
+                    <a href="#global-depots" class="hover:text-amber-500 transition">المخازن العالمية</a>
+                    <a href="#egypt-hubs" class="hover:text-amber-500 transition">خريطة مصر</a>
+                    <a href="#ai-advisor" class="hover:text-amber-500 transition">مستشار التخزين (AI)</a>
+                    <a href="#stats" class="hover:text-amber-500 transition">إحصائيات</a>
+                </div>
+            </div>
+            <div class="flex items-center gap-4">
+                <div class="relative hidden md:block">
+                    <input type="text" placeholder="ابحث عن منطقة أو مستودع..." class="bg-slate-800/50 border border-slate-700 rounded-xl py-2.5 px-10 text-sm focus:border-amber-500 outline-none w-64 transition-all">
+                    <i data-lucide="search" class="absolute right-3 top-1/2 -translate-y-1/2 w-4 h-4 text-slate-500"></i>
+                </div>
+                <button class="bg-amber-500 text-slate-900 px-6 py-2.5 rounded-xl font-black text-sm hover:bg-white transition">دخول الشركات</button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="relative min-h-screen flex items-center pt-24 overflow-hidden">
+        <div class="absolute inset-0 z-0">
+            <div class="absolute top-1/4 -right-1/4 w-96 h-96 bg-amber-500/10 blur-[150px] rounded-full"></div>
+            <div class="absolute bottom-1/4 -left-1/4 w-96 h-96 bg-blue-500/10 blur-[150px] rounded-full"></div>
+        </div>
+        
+        <div class="container mx-auto px-6 grid lg:grid-cols-2 gap-16 items-center relative z-10">
+            <div class="animate-in fade-in slide-in-from-right duration-1000">
+                <div class="inline-flex items-center gap-3 bg-slate-800/80 border border-slate-700 px-4 py-2 rounded-full mb-8">
+                    <span class="relative flex h-3 w-3">
+                        <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-amber-400 opacity-75"></span>
+                        <span class="relative inline-flex rounded-full h-3 w-3 bg-amber-500"></span>
+                    </span>
+                    <span class="text-[10px] font-black uppercase tracking-widest text-slate-300">أكبر منصة لوجستية في الشرق الأوسط</span>
+                </div>
+                <h1 class="text-6xl lg:text-8xl font-black mb-10 leading-none">العالم <br> <span class="text-amber-500 italic">في مستودع.</span></h1>
+                <p class="text-slate-400 text-lg lg:text-xl max-w-xl mb-12 font-medium leading-relaxed">
+                    من موانئ سنغافورة العملاقة إلى المناطق الحرة في مصر، نوفر لك خريطة كاملة لكل شبر من المساحات التخزينية المتاحة حول الكوكب.
+                </p>
+                <div class="flex flex-wrap gap-6">
+                    <button onclick="document.getElementById('egypt-hubs').scrollIntoView()" class="bg-amber-500 text-slate-900 px-10 py-5 rounded-2xl font-black text-lg hover:bg-white transition-all shadow-2xl shadow-amber-500/20 flex items-center gap-3">
+                        استكشف مخازن مصر <i data-lucide="map-pin"></i>
+                    </button>
+                    <button onclick="document.getElementById('global-depots').scrollIntoView()" class="bg-slate-800 text-white px-10 py-5 rounded-2xl font-black text-lg border border-slate-700 hover:bg-slate-700 transition">
+                        المناطق العالمية
+                    </button>
+                </div>
+            </div>
+            
+            <div class="relative group hidden lg:block">
+                <div class="absolute inset-0 bg-slate-800 rounded-[3rem] border border-slate-700 overflow-hidden shadow-2xl">
+                    <img src="https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?q=80&w=2000" class="w-full h-full object-cover opacity-60 group-hover:scale-110 transition duration-1000">
+                    <div class="absolute inset-0 bg-gradient-to-t from-slate-900 via-transparent to-transparent"></div>
+                    <div class="scan-line absolute top-0 left-0 w-full opacity-30"></div>
+                </div>
+                <div class="absolute -bottom-10 -right-10 bg-amber-500 p-8 rounded-[2.5rem] shadow-2xl animate-bounce [animation-duration:4s]">
+                    <div class="text-slate-900 font-black text-4xl bebas">+4.2M</div>
+                    <div class="text-slate-900 text-xs font-bold uppercase tracking-tighter">متر مربع تخزين متاح</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Global Hubs Section -->
+    <section id="global-depots" class="py-32">
+        <div class="container mx-auto px-6">
+            <div class="flex flex-col lg:flex-row items-end justify-between mb-24 gap-8">
+                <div>
+                    <h2 class="text-5xl font-black mb-6">أشهر عواصم <span class="text-amber-500 italic">التخزين</span> عالمياً</h2>
+                    <p class="text-slate-400 font-bold max-w-2xl">نظرة على أكبر المراكز اللوجستية التي تدير عصب التجارة العالمية وتتحكم في تدفق البضائع بين القارات.</p>
+                </div>
+                <div class="flex bg-slate-800 p-1 rounded-2xl border border-slate-700">
+                    <button class="px-8 py-2.5 rounded-xl bg-amber-500 text-slate-900 font-black text-sm">الكل</button>
+                    <button class="px-8 py-2.5 rounded-xl text-slate-400 font-black text-sm hover:text-white transition">آسيا</button>
+                    <button class="px-8 py-2.5 rounded-xl text-slate-400 font-black text-sm hover:text-white transition">أوروبا</button>
+                    <button class="px-8 py-2.5 rounded-xl text-slate-400 font-black text-sm hover:text-white transition">أمريكا</button>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-10" id="global-grid">
+                <!-- Injected via JS -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Egypt Hubs Map Section -->
+    <section id="egypt-hubs" class="py-32 bg-slate-900/50 relative overflow-hidden">
+        <div class="container mx-auto px-6">
+            <div class="text-center mb-24">
+                <h2 class="text-5xl font-black mb-6">خريطة اللوجستيات <span class="text-amber-500">المصرية</span></h2>
+                <p class="text-slate-500 font-bold">مصر ليست مجرد موقع جغرافي، بل هي مخزن العالم الرابط بين قاراته الثلاث.</p>
+            </div>
+
+            <div class="grid lg:grid-cols-12 gap-10 items-start">
+                <div class="lg:col-span-4 space-y-6">
+                    <div class="bg-slate-800 p-8 rounded-[2rem] border-r-4 border-amber-500 cursor-pointer hover:bg-slate-700 transition" onclick="showRegion('sczone')">
+                        <h4 class="text-2xl font-black mb-2 text-white">المنطقة الاقتصادية لقناة السويس</h4>
+                        <p class="text-slate-400 text-sm">أكبر تجمع للمخازن الجمركية ومنطقة التجارة الحرة العالمية.</p>
+                    </div>
+                    <div class="bg-slate-800 p-8 rounded-[2rem] border-r-4 border-slate-700 cursor-pointer hover:bg-slate-700 transition" onclick="showRegion('6oct')">
+                        <h4 class="text-2xl font-black mb-2 text-white">مدينة 6 أكتوبر</h4>
+                        <p class="text-slate-400 text-sm">المركز الرئيسي للمخازن الجافة والتبريد لخدمة القاهرة الكبرى.</p>
+                    </div>
+                    <div class="bg-slate-800 p-8 rounded-[2rem] border-r-4 border-slate-700 cursor-pointer hover:bg-slate-700 transition" onclick="showRegion('obour')">
+                        <h4 class="text-2xl font-black mb-2 text-white">مدينة العبور وبدر</h4>
+                        <p class="text-slate-400 text-sm">التجمع اللوجستي الأقرب لميناء القاهرة الجوي والمناطق الصناعية.</p>
+                    </div>
+                    <div class="bg-slate-800 p-8 rounded-[2rem] border-r-4 border-slate-700 cursor-pointer hover:bg-slate-700 transition" onclick="showRegion('alex')">
+                        <h4 class="text-2xl font-black mb-2 text-white">ميناء الإسكندرية والدخيلة</h4>
+                        <p class="text-slate-400 text-sm">مخازن الحبوب والسلع الاستراتيجية الأقدم والأكثر كفاءة.</p>
+                    </div>
+                </div>
+                
+                <div class="lg:col-span-8 bg-slate-800 rounded-[3rem] p-4 border border-slate-700 relative h-[600px] group overflow-hidden shadow-2xl">
+                    <div id="region-info" class="absolute top-10 right-10 z-20 bg-amber-500 text-slate-900 p-8 rounded-[2.5rem] max-w-xs shadow-2xl animate-in zoom-in duration-500">
+                        <h5 class="text-2xl font-black mb-2">SCZONE</h5>
+                        <p class="text-sm font-bold">تضم أكثر من 250 مستودعاً عالمياً بمساحات تتخطى مليون متر مربع، مع تسهيلات جمركية غير مسبوقة.</p>
+                    </div>
+                    <img src="https://images.unsplash.com/photo-1493946740624-77ba6944333c?w=1600" class="w-full h-full object-cover rounded-[2.5rem] opacity-30 group-hover:scale-105 transition duration-[3s]">
+                    <div class="absolute inset-0 flex items-center justify-center">
+                        <div class="w-full max-w-2xl h-96 border-2 border-dashed border-slate-600 rounded-full flex items-center justify-center animate-pulse">
+                            <i data-lucide="map" class="w-24 h-24 text-slate-600"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- AI Advisor Section -->
+    <section id="ai-advisor" class="py-32">
+        <div class="container mx-auto px-6">
+            <div class="bg-amber-500 rounded-[4rem] p-12 lg:p-24 relative overflow-hidden flex flex-col lg:flex-row items-center gap-20 shadow-2xl shadow-amber-500/20">
+                <div class="lg:w-1/2 relative z-10 text-slate-900">
+                    <div class="w-20 h-20 bg-white rounded-3xl flex items-center justify-center mb-10 shadow-xl">
+                        <i data-lucide="brain-circuit" class="w-10 h-10 text-amber-500"></i>
+                    </div>
+                    <h2 class="text-5xl lg:text-6xl font-black mb-8 leading-tight">مستشار التخزين <br> الذكي (AI Brain)</h2>
+                    <p class="text-slate-800 text-xl mb-12 font-bold leading-relaxed">
+                        أخبرنا بما تريد تخزينه، وسأقوم بتحليل آلاف البيانات لأقترح عليك أفضل موقع بأقل تكلفة وأسرع زمن توصيل.
+                    </p>
+                    
+                    <div class="bg-white/30 backdrop-blur-xl p-10 rounded-[2.5rem] border border-white/40 mb-10 min-h-[180px]">
+                        <p id="ai-response" class="font-black text-lg leading-relaxed">أهلاً بك في المستقبل! كيف أخطط لك مساحتك التخزينية اليوم؟</p>
+                        <div id="ai-loading" class="hidden flex gap-2 mt-4">
+                            <span class="w-3 h-3 bg-slate-900 rounded-full animate-bounce"></span>
+                            <span class="w-3 h-3 bg-slate-900 rounded-full animate-bounce [animation-delay:0.2s]"></span>
+                            <span class="w-3 h-3 bg-slate-900 rounded-full animate-bounce [animation-delay:0.4s]"></span>
+                        </div>
+                    </div>
+                    
+                    <div class="relative">
+                        <input type="text" id="ai-input" placeholder="مثال: أحتاج مخزن لـ 500 طن سمك مجمد في الإسكندرية..." class="w-full bg-white text-slate-900 p-8 rounded-3xl pr-20 outline-none font-black text-lg shadow-2xl focus:ring-4 ring-amber-400 transition-all">
+                        <button onclick="askAI()" class="absolute left-4 top-4 bottom-4 bg-slate-900 text-white px-12 rounded-2xl hover:bg-blue-600 transition font-black text-xl">حلل لي</button>
+                    </div>
+                </div>
+
+                <div class="lg:w-1/2 relative z-10 group">
+                    <div class="bg-slate-900 p-2 rounded-[4rem] border border-white/20 shadow-2xl transform rotate-3 group-hover:rotate-0 transition duration-700">
+                        <img src="https://images.unsplash.com/photo-1553413077-190dd305871c?q=80&w=800" class="rounded-[3.8rem]">
+                    </div>
+                    <div class="absolute -top-10 -right-10 bg-white p-8 rounded-3xl shadow-2xl text-slate-900 animate-pulse">
+                        <div class="font-black text-4xl bebas tracking-widest">98.5%</div>
+                        <div class="text-[10px] font-bold uppercase">دقة التحليل الجغرافي</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Stats Section -->
+    <section id="stats" class="py-32 container mx-auto px-6">
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12">
+            <div class="text-center group">
+                <div class="w-32 h-32 mx-auto mb-8 bg-slate-800 rounded-full flex items-center justify-center border-2 border-slate-700 group-hover:border-amber-500 transition-all duration-500">
+                    <i data-lucide="globe" class="w-12 h-12 text-slate-500 group-hover:text-amber-500"></i>
+                </div>
+                <h6 class="text-4xl font-black mb-2">120+</h6>
+                <p class="text-slate-500 font-bold uppercase text-xs tracking-widest">منطقة لوجستية حرة</p>
+            </div>
+            <div class="text-center group">
+                <div class="w-32 h-32 mx-auto mb-8 bg-slate-800 rounded-full flex items-center justify-center border-2 border-slate-700 group-hover:border-amber-500 transition-all duration-500">
+                    <i data-lucide="database" class="w-12 h-12 text-slate-500 group-hover:text-amber-500"></i>
+                </div>
+                <h6 class="text-4xl font-black mb-2">45k</h6>
+                <p class="text-slate-500 font-bold uppercase text-xs tracking-widest">مستودع موثق</p>
+            </div>
+            <div class="text-center group">
+                <div class="w-32 h-32 mx-auto mb-8 bg-slate-800 rounded-full flex items-center justify-center border-2 border-slate-700 group-hover:border-amber-500 transition-all duration-500">
+                    <i data-lucide="trending-up" class="w-12 h-12 text-slate-500 group-hover:text-amber-500"></i>
+                </div>
+                <h6 class="text-4xl font-black mb-2">99%</h6>
+                <p class="text-slate-500 font-bold uppercase text-xs tracking-widest">معدل الإشغال السنوي</p>
+            </div>
+            <div class="text-center group">
+                <div class="w-32 h-32 mx-auto mb-8 bg-slate-800 rounded-full flex items-center justify-center border-2 border-slate-700 group-hover:border-amber-500 transition-all duration-500">
+                    <i data-lucide="clock" class="w-12 h-12 text-slate-500 group-hover:text-amber-500"></i>
+                </div>
+                <h6 class="text-4xl font-black mb-2">24/7</h6>
+                <p class="text-slate-500 font-bold uppercase text-xs tracking-widest">تحديثات بيانات المخزون</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-slate-950 py-32 border-t border-slate-800">
+        <div class="container mx-auto px-6">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-20 mb-24">
+                <div class="col-span-1 md:col-span-1">
+                    <div class="flex items-center gap-3 mb-10">
+                        <div class="w-10 h-10 bg-amber-500 rounded-xl flex items-center justify-center">
+                            <i data-lucide="package-search" class="text-slate-900"></i>
+                        </div>
+                        <span class="text-2xl font-black bebas tracking-wider">Depot<span class="text-amber-500">Atlas</span></span>
+                    </div>
+                    <p class="text-slate-500 font-medium leading-relaxed">أكبر دليل رقمي لخدمات التخزين واللوجستيات في العالم، نربط الشركات بالمساحات المناسبة بأذكى الطرق.</p>
+                </div>
+                <div>
+                    <h6 class="text-white font-black mb-8 uppercase tracking-widest text-sm">أقسام الموقع</h6>
+                    <ul class="space-y-4 text-slate-500 font-bold">
+                        <li><a href="#" class="hover:text-amber-500 transition">المخازن المبردة</a></li>
+                        <li><a href="#" class="hover:text-amber-500 transition">مناطق التجارة الحرة</a></li>
+                        <li><a href="#" class="hover:text-amber-500 transition">مراكز التوزيع السريع</a></li>
+                        <li><a href="#" class="hover:text-amber-500 transition">تخزين المواد الخطرة</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h6 class="text-white font-black mb-8 uppercase tracking-widest text-sm">المناطق اللوجستية</h6>
+                    <ul class="space-y-4 text-slate-500 font-bold">
+                        <li><a href="#" class="hover:text-amber-500 transition">روتردام - هولندا</a></li>
+                        <li><a href="#" class="hover:text-amber-500 transition">جبل علي - دبي</a></li>
+                        <li><a href="#" class="hover:text-amber-500 transition">بورت لويس - موريشيوس</a></li>
+                        <li><a href="#" class="hover:text-amber-500 transition">المنطقة الحرة بسنغافورة</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h6 class="text-white font-black mb-8 uppercase tracking-widest text-sm">نشرة اللوجستيات</h6>
+                    <p class="text-slate-500 text-xs mb-6 font-bold">اشترك ليصلك تقرير شهري عن أسعار التخزين العالمية.</p>
+                    <div class="flex gap-2">
+                        <input type="email" placeholder="بريدك الإلكتروني" class="bg-slate-900 border border-slate-800 p-4 rounded-xl flex-grow outline-none focus:border-amber-500">
+                        <button class="bg-amber-500 p-4 rounded-xl hover:bg-white transition text-slate-900"><i data-lucide="mail"></i></button>
+                    </div>
+                </div>
+            </div>
+            <div class="pt-12 border-t border-slate-900 text-center text-slate-600 text-xs font-bold uppercase tracking-[0.2em]">
+                © 2025 DepotAtlas Global. All logistical units verified.
+            </div>
+        </div>
+    </footer>
+
+    <!-- JavaScript -->
+    <script type="importmap">
+    {
+      "imports": {
+        "@google/genai": "https://esm.sh/@google/genai@^1.37.0"
+      }
+    }
+    </script>
+    <script type="module">
+        import { GoogleGenAI } from "@google/genai";
+
+        // Global Depots Database (Famous Worldwide)
+        const GLOBAL_DEPOTS = [
+            { name: "Jebel Ali Free Zone", loc: "دبي، الإمارات", size: "57M sqm", type: "Hub", img: "https://images.unsplash.com/photo-1578575437130-527eed3abbec?w=800" },
+            { name: "Port of Singapore", loc: "سنغافورة", size: "15M sqm", type: "Mega Port", img: "https://images.unsplash.com/photo-1544924202-79fc734e5659?w=800" },
+            { name: "Rotterdam Maasvlakte", loc: "هولندا", size: "10M sqm", type: "Gateway", img: "https://images.unsplash.com/photo-1516216628859-9bccecab13ca?w=800" },
+            { name: "Amazon Fulfillment BHX4", loc: "كوفنتري، بريطانيا", size: "2M sqm", type: "E-commerce", img: "https://images.unsplash.com/photo-1553413077-190dd305871c?w=800" },
+            { name: "Suez Canal Logistics Hub", loc: "مصر", size: "12M sqm", type: "Strategic", img: "https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?w=800" },
+            { name: "Prologis Park", loc: "طوكيو، اليابان", size: "5M sqm", type: "Automated", img: "https://images.unsplash.com/photo-1493946740624-77ba6944333c?w=800" }
+        ];
+
+        const REGIONS = {
+            sczone: { title: "SCZONE", desc: "محور اللوجستيات العالمي الأول في مصر، يضم مخازن لشركات مثل مرسيدس وسيمينز، ويتمتع بإعفاءات ضريبية وجمركية كاملة." },
+            '6oct': { title: "6th of October", desc: "الرئة الصناعية لمصر، تضم أكبر تجمع للمخازن المبردة والجافة لخدمة سلاسل التجزئة والمصانع الغذائية." },
+            obour: { title: "Obour City", desc: "المركز اللوجستي الأسرع نمواً، يتميز بالقرب من شبكة الطرق الدائرية الجديدة ومطار القاهرة الدولي." },
+            alex: { title: "Alexandria Port", desc: "أقدم وأهم منطقة تخزينية للحبوب والنفط في البحر المتوسط، بطاقة تخزينية تتعدى 2 مليون طن سنوياً." }
+        };
+
+        // Initialize Lucide
+        lucide.createIcons();
+
+        // Render Global Depots
+        window.renderGlobal = () => {
+            const grid = document.getElementById('global-grid');
+            grid.innerHTML = GLOBAL_DEPOTS.map(d => `
+                <div class="warehouse-card rounded-[2.5rem] overflow-hidden group cursor-pointer animate-in fade-in slide-in-from-bottom duration-700">
+                    <div class="h-64 relative overflow-hidden">
+                        <img src="${d.img}" class="w-full h-full object-cover group-hover:scale-110 transition duration-700 opacity-60">
+                        <div class="absolute top-6 left-6 bg-amber-500 text-slate-900 px-4 py-1.5 rounded-xl font-black text-[10px] uppercase tracking-widest">${d.type}</div>
+                    </div>
+                    <div class="p-10">
+                        <div class="flex items-center gap-2 text-amber-500 text-[10px] font-black uppercase tracking-widest mb-4">
+                            <i data-lucide="globe" class="w-3 h-3"></i> ${d.loc}
+                        </div>
+                        <h4 class="text-2xl font-black mb-6 group-hover:text-amber-500 transition">${d.name}</h4>
+                        <div class="flex items-center justify-between pt-6 border-t border-slate-800">
+                            <div class="text-slate-500 font-bold text-xs uppercase">المساحة الإجمالية</div>
+                            <div class="text-white font-black text-xl bebas tracking-wider">${d.size}</div>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+            lucide.createIcons();
+        };
+
+        // Egypt Region Info Switcher
+        window.showRegion = (key) => {
+            const info = document.getElementById('region-info');
+            info.innerHTML = `
+                <h5 class="text-2xl font-black mb-2">${REGIONS[key].title}</h5>
+                <p class="text-sm font-bold">${REGIONS[key].desc}</p>
+            `;
+            // Re-trigger animation
+            info.classList.remove('animate-in', 'zoom-in');
+            void info.offsetWidth; 
+            info.classList.add('animate-in', 'zoom-in');
+        };
+
+        // AI Feature
+        window.askAI = async () => {
+            const input = document.getElementById('ai-input');
+            const responseText = document.getElementById('ai-response');
+            const loading = document.getElementById('ai-loading');
+            
+            if (!input.value.trim()) return;
+
+            const userQuestion = input.value;
+            input.value = "";
+            responseText.classList.add('opacity-40');
+            loading.classList.remove('hidden');
+
+            try {
+                const ai = new GoogleGenAI({ apiKey: 'process.env.API_KEY' });
+                const result = await ai.models.generateContent({
+                    model: "gemini-3-flash-preview",
+                    contents: `أنت خبير لوجستيات ومستشار تخزين عالمي متخصص في منصة "DepotAtlas".
+                    أجب على الطلب التالي بأسلوب احترافي وعلمي: "${userQuestion}".
+                    تعليمات الإجابة:
+                    1. إذا كان السؤال عن موقع تخزين، اقترح أفضل مناطق في مصر (مثل العبور أو 6 أكتوبر) أو العالم.
+                    2. تحدث عن أنواع المخازن المناسبة (تبريد، جاف، كيميائي).
+                    3. اذكر بعض الموانئ أو المناطق الحرة المشهورة.
+                    4. اجعل الرد باللغة العربية بأسلوب راقٍ ومختصر.`
+                });
+                
+                responseText.innerText = result.text;
+            } catch (error) {
+                responseText.innerText = "عذراً، نظام التحليل منشغل حالياً بجدولة آلاف الشحنات. بشكل عام، نحن ننصح بمناطق SCZONE للتخزين الجمركي العالمي، و6 أكتوبر للمنتجات المحلية.";
+            } finally {
+                loading.classList.add('hidden');
+                responseText.classList.remove('opacity-40');
+            }
+        };
+
+        // Init
+        renderGlobal();
+    </script>
+</body>
+</html>

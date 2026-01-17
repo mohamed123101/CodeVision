@@ -1,0 +1,450 @@
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>أكاديميا | Academia - صرح العلم والمعرفة</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;900&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        :root {
+            --edu-blue: #2563eb;
+            --edu-gold: #d4af37;
+            --pure-white: #ffffff;
+            --soft-gray: #f8fafc;
+        }
+        body { 
+            font-family: 'Cairo', sans-serif; 
+            background-color: var(--pure-white);
+            color: #1e293b;
+            scroll-behavior: smooth;
+        }
+        .clean-card {
+            background: white;
+            border: 1px solid #e2e8f0;
+            border-radius: 24px;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .clean-card:hover {
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.03);
+            transform: translateY(-8px);
+            border-color: var(--edu-blue);
+        }
+        .hero-gradient {
+            background: radial-gradient(circle at top right, #eff6ff 0%, #ffffff 50%);
+        }
+        .nav-blur {
+            background: rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(12px);
+        }
+        .text-academic {
+            font-family: 'Playfair Display', serif;
+        }
+        .stage-pill {
+            padding: 8px 20px;
+            border-radius: 100px;
+            font-weight: 700;
+            font-size: 0.8rem;
+            border: 1px solid #e2e8f0;
+            transition: all 0.3s;
+        }
+        .stage-pill:hover, .stage-pill.active {
+            background-color: var(--edu-blue);
+            color: white;
+            border-color: var(--edu-blue);
+        }
+        .floating-input {
+            border: 2px solid #f1f5f9;
+            transition: all 0.3s;
+        }
+        .floating-input:focus {
+            border-color: var(--edu-blue);
+            background: white;
+            box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.1);
+        }
+        ::-webkit-scrollbar { width: 6px; }
+        ::-webkit-scrollbar-track { background: white; }
+        ::-webkit-scrollbar-thumb { background: #e2e8f0; border-radius: 10px; }
+        ::-webkit-scrollbar-thumb:hover { background: var(--edu-blue); }
+    </style>
+</head>
+<body class="selection:bg-blue-100">
+
+    <!-- Navbar -->
+    <nav class="fixed top-0 w-full z-50 nav-blur border-b border-slate-100 h-20 flex items-center">
+        <div class="container mx-auto px-6 flex justify-between items-center">
+            <div class="flex items-center gap-12">
+                <div class="flex items-center gap-3 cursor-pointer" onclick="location.reload()">
+                    <div class="w-10 h-10 bg-blue-600 rounded-xl flex items-center justify-center shadow-lg shadow-blue-200">
+                        <i data-lucide="graduation-cap" class="text-white"></i>
+                    </div>
+                    <span class="text-2xl font-black tracking-tight text-slate-800">أكاديميا<span class="text-blue-600">.</span></span>
+                </div>
+                <div class="hidden lg:flex items-center gap-8 text-sm font-bold text-slate-500">
+                    <a href="#about" class="hover:text-blue-600 transition">عن المدرسة</a>
+                    <a href="#stages" class="hover:text-blue-600 transition">المراحل التعليمية</a>
+                    <a href="#facilities" class="hover:text-blue-600 transition">المرافق</a>
+                    <a href="#admission" class="hover:text-blue-600 transition">التسجيل</a>
+                </div>
+            </div>
+            <div class="flex items-center gap-4">
+                <button onclick="document.getElementById('ai-advisor').scrollIntoView()" class="hidden md:flex items-center gap-2 text-sm font-bold text-blue-600 bg-blue-50 px-5 py-2.5 rounded-full hover:bg-blue-100 transition">
+                    <i data-lucide="sparkles" class="w-4 h-4"></i> المستشار الأكاديمي
+                </button>
+                <button class="bg-slate-900 text-white px-7 py-2.5 rounded-full font-bold text-sm hover:shadow-xl transition">بوابة الطلاب</button>
+                <button class="lg:hidden p-2 text-slate-600"><i data-lucide="menu"></i></button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="relative pt-40 pb-32 overflow-hidden hero-gradient">
+        <div class="container mx-auto px-6 text-center relative z-10">
+            <div class="inline-flex items-center gap-2 bg-white border border-slate-200 px-4 py-2 rounded-full mb-10 shadow-sm">
+                <span class="w-2 h-2 bg-green-500 rounded-full animate-pulse"></span>
+                <span class="text-[11px] font-black uppercase tracking-widest text-slate-500">باب القبول مفتوح لعام 2025/2026</span>
+            </div>
+            <h1 class="text-6xl lg:text-8xl font-black mb-10 leading-[1.1] text-slate-900">نصنع <span class="text-blue-600 underline decoration-blue-100">المستقبل</span> <br> بحب ومعرفة.</h1>
+            <p class="text-slate-500 text-lg lg:text-xl max-w-2xl mx-auto mb-16 font-medium leading-relaxed">
+                في أكاديميا، نؤمن أن التعليم ليس مجرد مناهج، بل هو رحلة استكشافية نبني فيها شخصية الطالب ليصبح قائداً ومبدعاً في مجتمعه.
+            </p>
+            <div class="flex flex-wrap justify-center gap-6">
+                <button onclick="document.getElementById('admission').scrollIntoView()" class="bg-blue-600 text-white px-12 py-5 rounded-full font-black text-lg hover:bg-slate-900 transition-all shadow-2xl shadow-blue-100 flex items-center gap-3">
+                    سجل ابنك الآن <i data-lucide="arrow-left"></i>
+                </button>
+                <button class="bg-white text-slate-700 px-12 py-5 rounded-full font-black text-lg border border-slate-200 hover:bg-slate-50 transition">
+                    جولة افتراضية
+                </button>
+            </div>
+            
+            <div class="mt-24 grid grid-cols-2 md:grid-cols-4 gap-8 max-w-4xl mx-auto">
+                <div class="text-center">
+                    <div class="text-4xl font-black text-slate-900 mb-1">1500+</div>
+                    <div class="text-xs font-bold text-slate-400 uppercase tracking-widest">طالب متميز</div>
+                </div>
+                <div class="text-center">
+                    <div class="text-4xl font-black text-slate-900 mb-1">120+</div>
+                    <div class="text-xs font-bold text-slate-400 uppercase tracking-widest">معلم خبير</div>
+                </div>
+                <div class="text-center">
+                    <div class="text-4xl font-black text-slate-900 mb-1">45+</div>
+                    <div class="text-xs font-bold text-slate-400 uppercase tracking-widest">مختبر حديث</div>
+                </div>
+                <div class="text-center">
+                    <div class="text-4xl font-black text-slate-900 mb-1">98%</div>
+                    <div class="text-xs font-bold text-slate-400 uppercase tracking-widest">نسبة النجاح</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Academic Stages -->
+    <section id="stages" class="py-32 bg-soft-gray">
+        <div class="container mx-auto px-6">
+            <div class="text-center mb-20">
+                <h2 class="text-4xl font-black mb-4">المراحل <span class="text-blue-600">التعليمية</span></h2>
+                <p class="text-slate-500 font-bold">برامج تعليمية متكاملة تناسب كل مرحلة عمرية.</p>
+            </div>
+
+            <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-8">
+                <!-- KG -->
+                <div class="clean-card p-10 group">
+                    <div class="w-16 h-16 bg-pink-50 text-pink-500 rounded-2xl flex items-center justify-center mb-8 group-hover:bg-pink-500 group-hover:text-white transition-all">
+                        <i data-lucide="palette"></i>
+                    </div>
+                    <h4 class="text-xl font-black mb-4">رياض الأطفال</h4>
+                    <p class="text-slate-500 text-sm font-medium mb-8 leading-relaxed">بيئة آمنة ومحفزة تركز على اللعب والتعلم التفاعلي لتنمية مهارات الطفل الأولى.</p>
+                    <a href="#" class="text-pink-500 font-black text-xs flex items-center gap-2">عرض المنهج <i data-lucide="chevron-left" class="w-4 h-4"></i></a>
+                </div>
+
+                <!-- Primary -->
+                <div class="clean-card p-10 group">
+                    <div class="w-16 h-16 bg-blue-50 text-blue-600 rounded-2xl flex items-center justify-center mb-8 group-hover:bg-blue-600 group-hover:text-white transition-all">
+                        <i data-lucide="book-open"></i>
+                    </div>
+                    <h4 class="text-xl font-black mb-4">المرحلة الابتدائية</h4>
+                    <p class="text-slate-500 text-sm font-medium mb-8 leading-relaxed">تأسيس أكاديمي قوي في القراءة، الحساب، والعلوم مع التركيز على القيم والأخلاق.</p>
+                    <a href="#" class="text-blue-600 font-black text-xs flex items-center gap-2">عرض المنهج <i data-lucide="chevron-left" class="w-4 h-4"></i></a>
+                </div>
+
+                <!-- Prep -->
+                <div class="clean-card p-10 group">
+                    <div class="w-16 h-16 bg-amber-50 text-amber-600 rounded-2xl flex items-center justify-center mb-8 group-hover:bg-amber-600 group-hover:text-white transition-all">
+                        <i data-lucide="microscope"></i>
+                    </div>
+                    <h4 class="text-xl font-black mb-4">المرحلة الإعدادية</h4>
+                    <p class="text-slate-500 text-sm font-medium mb-8 leading-relaxed">توسيع الآفاق المعرفية وتعزيز مهارات التفكير النقدي والبحث العلمي المستقل.</p>
+                    <a href="#" class="text-amber-600 font-black text-xs flex items-center gap-2">عرض المنهج <i data-lucide="chevron-left" class="w-4 h-4"></i></a>
+                </div>
+
+                <!-- Secondary -->
+                <div class="clean-card p-10 group">
+                    <div class="w-16 h-16 bg-emerald-50 text-emerald-600 rounded-2xl flex items-center justify-center mb-8 group-hover:bg-emerald-600 group-hover:text-white transition-all">
+                        <i data-lucide="award"></i>
+                    </div>
+                    <h4 class="text-xl font-black mb-4">المرحلة الثانوية</h4>
+                    <p class="text-slate-500 text-sm font-medium mb-8 leading-relaxed">إعداد شامل للمستقبل الجامعي مع توفير مسارات تعليمية دولية ومحلية متميزة.</p>
+                    <a href="#" class="text-emerald-600 font-black text-xs flex items-center gap-2">عرض المنهج <i data-lucide="chevron-left" class="w-4 h-4"></i></a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Facilities -->
+    <section id="facilities" class="py-32 bg-white">
+        <div class="container mx-auto px-6">
+            <div class="grid lg:grid-cols-2 gap-20 items-center">
+                <div>
+                    <h2 class="text-4xl font-black mb-8 leading-tight">مرافق <span class="text-blue-600">عالمية</span> تخدم تطلعات طلابنا.</h2>
+                    <p class="text-slate-500 text-lg mb-12 font-medium">نحن نوفر بيئة مدرسية متكاملة تدعم التفوق في جميع المجالات الرياضية، العلمية، والفنية.</p>
+                    
+                    <div class="space-y-6">
+                        <div class="flex gap-6 items-start">
+                            <div class="w-12 h-12 bg-blue-50 text-blue-600 rounded-full flex-shrink-0 flex items-center justify-center">
+                                <i data-lucide="library" class="w-5 h-5"></i>
+                            </div>
+                            <div>
+                                <h5 class="font-black text-lg mb-2">المكتبة الرقمية</h5>
+                                <p class="text-slate-400 text-sm">أكثر من 50 ألف مصدر تعليمي ورقمي متاح للطلاب على مدار الساعة.</p>
+                            </div>
+                        </div>
+                        <div class="flex gap-6 items-start">
+                            <div class="w-12 h-12 bg-blue-50 text-blue-600 rounded-full flex-shrink-0 flex items-center justify-center">
+                                <i data-lucide="clapperboard" class="w-5 h-5"></i>
+                            </div>
+                            <div>
+                                <h5 class="font-black text-lg mb-2">المسرح المدرسي</h5>
+                                <p class="text-slate-400 text-sm">مسرح مجهز بأحدث تقنيات الإضاءة والصوت لتنمية المواهب الفنية والخطابة.</p>
+                            </div>
+                        </div>
+                        <div class="flex gap-6 items-start">
+                            <div class="w-12 h-12 bg-blue-50 text-blue-600 rounded-full flex-shrink-0 flex items-center justify-center">
+                                <i data-lucide="dumbbell" class="w-5 h-5"></i>
+                            </div>
+                            <div>
+                                <h5 class="font-black text-lg mb-2">المجمع الرياضي</h5>
+                                <p class="text-slate-400 text-sm">ملاعب أولمبية، حمام سباحة مغطى، وصالات تدريب متخصصة.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="relative">
+                    <div class="absolute -top-10 -right-10 w-64 h-64 bg-blue-100 rounded-full blur-3xl opacity-50"></div>
+                    <img src="https://images.unsplash.com/photo-1541339907198-e08756ebafe3?q=80&w=1600" class="rounded-[3rem] shadow-2xl relative z-10">
+                    <div class="absolute -bottom-8 -left-8 bg-white p-8 rounded-3xl shadow-xl z-20 border border-slate-100 max-w-[240px]">
+                        <div class="flex items-center gap-4 mb-4">
+                            <div class="w-12 h-12 bg-emerald-500 rounded-full flex items-center justify-center text-white">
+                                <i data-lucide="check" class="w-6 h-6"></i>
+                            </div>
+                            <span class="font-black text-slate-800 uppercase tracking-tighter text-sm">بيئة تعليمية معتمدة دولياً</span>
+                        </div>
+                        <p class="text-[10px] font-bold text-slate-400 leading-relaxed">نحن حاصلون على اعتماد Cognia و CIS للجودة التعليمية.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- AI Academic Advisor -->
+    <section id="ai-advisor" class="py-32 bg-slate-900 text-white rounded-[4rem] mx-6 lg:mx-20 mb-32 overflow-hidden relative">
+        <div class="absolute top-0 right-0 w-[500px] h-[500px] bg-blue-600/20 blur-[120px] rounded-full"></div>
+        <div class="container mx-auto px-6 relative z-10 flex flex-col lg:flex-row items-center gap-16">
+            <div class="lg:w-1/2">
+                <div class="inline-flex items-center gap-2 bg-blue-600/20 text-blue-400 px-4 py-1.5 rounded-full mb-8 border border-blue-500/20">
+                    <i data-lucide="cpu" class="w-4 h-4"></i>
+                    <span class="text-[10px] font-black uppercase tracking-widest">تكنولوجيا التعليم الذكية</span>
+                </div>
+                <h2 class="text-5xl font-black mb-8 leading-tight">المساعد الأكاديمي <br> <span class="text-blue-500">الذكي.</span></h2>
+                <p class="text-slate-400 text-lg mb-12 font-medium">هل لديك سؤال عن المناهج؟ شروط التسجيل؟ أو تريد نصيحة دراسية؟ مساعدنا الذكي متاح للإجابة عليك فوراً.</p>
+                
+                <div id="ai-chat-container" class="bg-slate-800/50 backdrop-blur-xl border border-slate-700 p-8 rounded-[2.5rem] mb-8 min-h-[160px]">
+                    <p id="ai-message" class="text-slate-200 font-bold leading-relaxed italic">مرحباً! أنا هنا لمساعدتك في رحلتك التعليمية. اسألني عن أي شيء يخص أكاديميا.</p>
+                    <div id="ai-loading" class="hidden space-y-3 mt-4">
+                        <div class="h-2 bg-blue-500/20 rounded-full w-full animate-pulse"></div>
+                        <div class="h-2 bg-blue-500/20 rounded-full w-4/5 animate-pulse"></div>
+                    </div>
+                </div>
+
+                <div class="relative">
+                    <input type="text" id="ai-input" placeholder="اكتب سؤالك هنا..." class="w-full bg-slate-800 border border-slate-700 text-white p-6 rounded-2xl pr-16 outline-none focus:border-blue-500 transition font-bold">
+                    <button onclick="askAcademicAI()" class="absolute left-3 top-3 bottom-3 bg-blue-600 text-white px-8 rounded-xl hover:bg-blue-700 transition flex items-center gap-2 font-black">
+                        اسأل <i data-lucide="send" class="w-4 h-4"></i>
+                    </button>
+                </div>
+            </div>
+            <div class="lg:w-1/2">
+                <img src="https://images.unsplash.com/photo-1523240795612-9a054b0db644?q=80&w=800" class="rounded-[3rem] shadow-2xl border-8 border-slate-800">
+            </div>
+        </div>
+    </section>
+
+    <!-- Admission Section -->
+    <section id="admission" class="py-32 container mx-auto px-6">
+        <div class="max-w-5xl mx-auto bg-white border border-slate-100 rounded-[3rem] p-12 lg:p-20 shadow-2xl shadow-slate-100 flex flex-col lg:flex-row gap-20">
+            <div class="lg:w-2/5">
+                <h3 class="text-4xl font-black mb-6">طلب <span class="text-blue-600">الالتحاق</span></h3>
+                <p class="text-slate-500 font-medium mb-12">يسعدنا انضمامكم لأسرة أكاديميا. يرجى ملء البيانات التالية وسيقوم قسم القبول بالتواصل معكم خلال 24 ساعة.</p>
+                
+                <div class="space-y-8">
+                    <div class="flex gap-4 items-center">
+                        <div class="w-10 h-10 bg-blue-50 rounded-full flex items-center justify-center text-blue-600"><i data-lucide="phone"></i></div>
+                        <div class="text-sm font-bold text-slate-700">0123 456 7890</div>
+                    </div>
+                    <div class="flex gap-4 items-center">
+                        <div class="w-10 h-10 bg-blue-50 rounded-full flex items-center justify-center text-blue-600"><i data-lucide="mail"></i></div>
+                        <div class="text-sm font-bold text-slate-700">admissions@academia.edu</div>
+                    </div>
+                    <div class="flex gap-4 items-center">
+                        <div class="w-10 h-10 bg-blue-50 rounded-full flex items-center justify-center text-blue-600"><i data-lucide="map-pin"></i></div>
+                        <div class="text-sm font-bold text-slate-700">القاهرة، مدينة المعرفة، بلوك 7</div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="lg:w-3/5 space-y-6">
+                <div class="grid grid-cols-2 gap-6">
+                    <div class="space-y-2">
+                        <label class="text-xs font-black text-slate-400 uppercase tracking-widest">اسم الطالب</label>
+                        <input type="text" placeholder="الاسم ثلاثي" class="w-full bg-slate-50 p-4 rounded-xl outline-none floating-input font-bold">
+                    </div>
+                    <div class="space-y-2">
+                        <label class="text-xs font-black text-slate-400 uppercase tracking-widest">المرحلة الدراسية</label>
+                        <select class="w-full bg-slate-50 p-4 rounded-xl outline-none floating-input font-bold">
+                            <option>ابتدائي</option>
+                            <option>إعدادي</option>
+                            <option>ثانوي</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="space-y-2">
+                    <label class="text-xs font-black text-slate-400 uppercase tracking-widest">البريد الإلكتروني لولي الأمر</label>
+                    <input type="email" placeholder="example@mail.com" class="w-full bg-slate-50 p-4 rounded-xl outline-none floating-input font-bold">
+                </div>
+                <div class="space-y-2">
+                    <label class="text-xs font-black text-slate-400 uppercase tracking-widest">ملاحظات إضافية</label>
+                    <textarea rows="4" placeholder="هل هناك أي تفاصيل تود إعلامنا بها؟" class="w-full bg-slate-50 p-4 rounded-xl outline-none floating-input font-bold"></textarea>
+                </div>
+                <button class="w-full bg-blue-600 text-white py-5 rounded-2xl font-black text-lg hover:bg-slate-900 transition shadow-xl shadow-blue-100">إرسال الطلب</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-white border-t border-slate-100 py-24">
+        <div class="container mx-auto px-6">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-16 mb-20">
+                <div class="col-span-1 md:col-span-1">
+                    <div class="flex items-center gap-3 mb-8">
+                        <div class="w-10 h-10 bg-blue-600 rounded-xl flex items-center justify-center">
+                            <i data-lucide="graduation-cap" class="text-white"></i>
+                        </div>
+                        <span class="text-2xl font-black tracking-tight text-slate-800">أكاديميا<span class="text-blue-600">.</span></span>
+                    </div>
+                    <p class="text-slate-400 text-sm font-medium leading-relaxed">نبني العقول ونغرس القيم لنخرج أجيالاً قادرة على قيادة المستقبل بكل ثقة ومعرفة.</p>
+                </div>
+                <div>
+                    <h6 class="text-slate-900 font-black mb-8 uppercase tracking-widest text-xs">روابط سريعة</h6>
+                    <ul class="space-y-4 text-slate-500 font-bold text-sm">
+                        <li><a href="#" class="hover:text-blue-600 transition">التقويم المدرسي</a></li>
+                        <li><a href="#" class="hover:text-blue-600 transition">الزي المدرسي</a></li>
+                        <li><a href="#" class="hover:text-blue-600 transition">الأتوبيس المدرسي</a></li>
+                        <li><a href="#" class="hover:text-blue-600 transition">بوابة الدفع</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h6 class="text-slate-900 font-black mb-8 uppercase tracking-widest text-xs">الأقسام الأكاديمية</h6>
+                    <ul class="space-y-4 text-slate-500 font-bold text-sm">
+                        <li><a href="#" class="hover:text-blue-600 transition">قسم اللغات</a></li>
+                        <li><a href="#" class="hover:text-blue-600 transition">مركز الابتكار (STEAM)</a></li>
+                        <li><a href="#" class="hover:text-blue-600 transition">قسم التربية البدنية</a></li>
+                        <li><a href="#" class="hover:text-blue-600 transition">الفنون والموسيقى</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h6 class="text-slate-900 font-black mb-8 uppercase tracking-widest text-xs">تواصل معنا</h6>
+                    <div class="flex gap-4">
+                        <a href="#" class="w-10 h-10 bg-slate-50 rounded-full flex items-center justify-center text-slate-400 hover:text-blue-600 transition"><i data-lucide="facebook" class="w-5 h-5"></i></a>
+                        <a href="#" class="w-10 h-10 bg-slate-50 rounded-full flex items-center justify-center text-slate-400 hover:text-blue-400 transition"><i data-lucide="twitter" class="w-5 h-5"></i></a>
+                        <a href="#" class="w-10 h-10 bg-slate-50 rounded-full flex items-center justify-center text-slate-400 hover:text-pink-500 transition"><i data-lucide="instagram" class="w-5 h-5"></i></a>
+                        <a href="#" class="w-10 h-10 bg-slate-50 rounded-full flex items-center justify-center text-slate-400 hover:text-red-600 transition"><i data-lucide="youtube" class="w-5 h-5"></i></a>
+                    </div>
+                </div>
+            </div>
+            <div class="pt-12 border-t border-slate-50 text-center text-slate-400 text-[10px] font-bold uppercase tracking-[0.2em]">
+                © 2025 Academia Global Schools. Education for the next billion.
+            </div>
+        </div>
+    </footer>
+
+    <!-- JavaScript -->
+    <script type="importmap">
+    {
+      "imports": {
+        "@google/genai": "https://esm.sh/@google/genai@^1.37.0"
+      }
+    }
+    </script>
+    <script type="module">
+        import { GoogleGenAI } from "@google/genai";
+
+        // Initialize Lucide
+        lucide.createIcons();
+
+        // Active Scroll
+        const nav = document.querySelector('nav');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 50) {
+                nav.classList.add('shadow-xl', 'shadow-slate-100/50');
+            } else {
+                nav.classList.remove('shadow-xl', 'shadow-slate-100/50');
+            }
+        });
+
+        // AI Feature
+        window.askAcademicAI = async () => {
+            const input = document.getElementById('ai-input');
+            const message = document.getElementById('ai-message');
+            const loading = document.getElementById('ai-loading');
+            
+            if (!input.value.trim()) return;
+
+            const userQuestion = input.value;
+            input.value = "";
+            message.classList.add('opacity-40');
+            loading.classList.remove('hidden');
+
+            try {
+                const ai = new GoogleGenAI({ apiKey: 'process.env.API_KEY' });
+                const result = await ai.models.generateContent({
+                    model: "gemini-3-flash-preview",
+                    contents: `أنت المستشار الأكاديمي لمدرسة "أكاديميا". مدرسة عصرية متميزة. 
+                    أجب على هذا الطلب المتعلق بالدراسة أو المدرسة: "${userQuestion}".
+                    تعليمات الإجابة:
+                    1. كن ودوداً جداً ومشجعاً للطلاب وأولياء الأمور.
+                    2. إذا كان السؤال عن المناهج، تحدث عن أهمية الابتكار واللغات.
+                    3. إذا كان عن التسجيل، وجّههم لقسم القبول في الموقع.
+                    4. اجعل الإجابة باللغة العربية بأسلوب راقٍ ومختصر.`
+                });
+                
+                message.innerText = result.text;
+            } catch (error) {
+                message.innerText = "أهلاً بك! حالياً أقوم بتحديث خطط الدروس، لكن يمكنني إخبارك أن أكاديميا هي المكان الأفضل لمستقبل ابنك. يرجى التواصل مع الإدارة للتفاصيل.";
+            } finally {
+                loading.classList.add('hidden');
+                message.classList.remove('opacity-40');
+            }
+        };
+
+        // Enter key to ask AI
+        document.getElementById('ai-input').addEventListener('keypress', (e) => {
+            if (e.key === 'Enter') askAcademicAI();
+        });
+    </script>
+</body>
+</html>

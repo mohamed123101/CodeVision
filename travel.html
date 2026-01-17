@@ -1,0 +1,553 @@
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>سفرك | Safarak - استكشف العالم بذكاء</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;900&display=swap" rel="stylesheet">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        body { font-family: 'Cairo', sans-serif; scroll-behavior: smooth; }
+        .destination-card:hover .info-overlay { opacity: 1; transform: translateY(0); }
+        .modal-bg { backdrop-filter: blur(8px); }
+        ::-webkit-scrollbar { width: 6px; }
+        ::-webkit-scrollbar-track { background: #f1f1f1; }
+        ::-webkit-scrollbar-thumb { background: #0284c7; border-radius: 10px; }
+        .line-clamp-2 { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+        .hero-gradient { background: linear-gradient(to bottom, rgba(0,0,0,0.6), rgba(0,0,0,0.2)); }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-900 overflow-x-hidden">
+
+    <!-- Navigation -->
+    <nav class="fixed top-0 w-full z-50 bg-white/80 backdrop-blur-xl border-b border-slate-100 shadow-sm">
+        <div class="container mx-auto px-4 h-20 flex items-center justify-between">
+            <div class="flex items-center gap-10">
+                <div class="flex items-center gap-2 cursor-pointer" onclick="location.reload()">
+                    <div class="bg-sky-600 text-white p-2 rounded-2xl shadow-lg shadow-sky-200">
+                        <i data-lucide="palmtree"></i>
+                    </div>
+                    <h1 class="text-2xl font-black tracking-tighter">سفرك<span class="text-sky-600">.كوم</span></h1>
+                </div>
+                <div class="hidden lg:flex items-center gap-8 text-sm font-bold text-slate-600">
+                    <button onclick="filterTours('all', event)" class="nav-btn active text-sky-600">الرئيسية</button>
+                    <button onclick="filterTours('beach', event)" class="nav-btn hover:text-sky-600 transition">شواطئ</button>
+                    <button onclick="filterTours('city', event)" class="nav-btn hover:text-sky-600 transition">مدن</button>
+                    <button onclick="filterTours('adventure', event)" class="nav-btn hover:text-sky-600 transition">مغامرات</button>
+                    <button onclick="filterTours('culture', event)" class="nav-btn hover:text-sky-600 transition">ثقافة</button>
+                </div>
+            </div>
+            
+            <div class="flex items-center gap-4">
+                <div class="hidden sm:flex items-center bg-slate-100 rounded-2xl px-4 py-2.5 gap-2 border border-transparent focus-within:border-sky-500 transition-all">
+                    <i data-lucide="search" class="w-4 h-4 text-slate-400"></i>
+                    <input type="text" id="searchInput" oninput="handleSearch()" placeholder="إلى أين تريد الذهاب؟" class="bg-transparent outline-none text-sm w-48 lg:w-64 font-medium">
+                </div>
+                <button class="p-2.5 hover:bg-slate-100 rounded-2xl transition relative" onclick="toggleCart(true)">
+                    <i data-lucide="briefcase"></i>
+                    <span id="cartCount" class="absolute -top-1 -right-1 bg-orange-500 text-white text-[10px] w-5 h-5 flex items-center justify-center rounded-full border-2 border-white hidden">0</span>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <header class="relative h-[85vh] flex items-center justify-center overflow-hidden">
+        <video autoplay muted loop class="absolute inset-0 w-full h-full object-cover">
+            <source src="https://assets.mixkit.co/videos/preview/mixkit-top-view-of-a-luxury-resort-and-ocean-1282-large.mp4" type="video/mp4">
+        </video>
+        <div class="absolute inset-0 bg-black/40 hero-gradient"></div>
+        <div class="container mx-auto px-4 relative z-10 text-center text-white">
+            <div class="inline-flex items-center gap-2 bg-white/20 backdrop-blur-md px-4 py-2 rounded-full mb-8 border border-white/30">
+                <i data-lucide="globe" class="w-4 h-4 text-sky-400"></i>
+                <span class="text-xs font-black uppercase tracking-widest">أكثر من 60 وجهة حول العالم</span>
+            </div>
+            <h2 class="text-5xl md:text-8xl font-black mb-8 leading-none">اصنع ذكريات <br> <span class="text-sky-400">لا تُنسى</span></h2>
+            <p class="text-lg md:text-xl text-slate-200 max-w-2xl mx-auto mb-12 font-medium">خطط لرحلتك القادمة بمساعدة الذكاء الاصطناعي واستكشف وجهات لم تحلم بها من قبل.</p>
+            <div class="flex flex-wrap justify-center gap-4">
+                <button onclick="document.getElementById('explore').scrollIntoView()" class="bg-sky-600 text-white px-10 py-5 rounded-2xl font-black hover:bg-sky-700 transition shadow-2xl shadow-sky-900/40 flex items-center gap-3">
+                    ابدأ الاستكشاف <i data-lucide="arrow-left"></i>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Quick Stats -->
+    <section class="container mx-auto px-4 -mt-16 relative z-20">
+        <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+            <div class="bg-white p-8 rounded-[2rem] shadow-xl text-center border border-slate-50">
+                <div class="text-sky-600 font-black text-3xl mb-2">60+</div>
+                <div class="text-slate-400 font-bold text-xs uppercase">وجهة سياحية</div>
+            </div>
+            <div class="bg-white p-8 rounded-[2rem] shadow-xl text-center border border-slate-50">
+                <div class="text-orange-500 font-black text-3xl mb-2">24/7</div>
+                <div class="text-slate-400 font-bold text-xs uppercase">دعم فني</div>
+            </div>
+            <div class="bg-white p-8 rounded-[2rem] shadow-xl text-center border border-slate-50">
+                <div class="text-emerald-500 font-black text-3xl mb-2">10k+</div>
+                <div class="text-slate-400 font-bold text-xs uppercase">مسافر سعيد</div>
+            </div>
+            <div class="bg-white p-8 rounded-[2rem] shadow-xl text-center border border-slate-50">
+                <div class="text-purple-500 font-black text-3xl mb-2">AI</div>
+                <div class="text-slate-400 font-bold text-xs uppercase">مرشد ذكي</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Filter Section -->
+    <main class="container mx-auto px-4 py-24" id="explore">
+        <div class="flex flex-col md:flex-row items-end justify-between mb-16 gap-8">
+            <div>
+                <h3 class="text-4xl font-black mb-4">وجهات <span class="text-sky-600">مقترحة</span></h3>
+                <p class="text-slate-500 font-bold max-w-md">اختر وجهتك القادمة من بين أفضل العروض الحصرية التي قمنا بتجهيزها لك.</p>
+            </div>
+            <div class="flex bg-white p-1.5 rounded-[1.5rem] shadow-sm border border-slate-100 overflow-x-auto max-w-full">
+                <button onclick="filterTours('all', event)" class="category-btn active px-8 py-3 rounded-2xl text-sm font-black transition-all bg-sky-600 text-white whitespace-nowrap">الكل</button>
+                <button onclick="filterTours('beach', event)" class="category-btn px-8 py-3 rounded-2xl text-sm font-black transition-all hover:bg-slate-50 text-slate-500 whitespace-nowrap">شواطئ</button>
+                <button onclick="filterTours('city', event)" class="category-btn px-8 py-3 rounded-2xl text-sm font-black transition-all hover:bg-slate-50 text-slate-500 whitespace-nowrap">مدن عالمية</button>
+                <button onclick="filterTours('adventure', event)" class="category-btn px-8 py-3 rounded-2xl text-sm font-black transition-all hover:bg-slate-50 text-slate-500 whitespace-nowrap">مغامرات</button>
+                <button onclick="filterTours('culture', event)" class="category-btn px-8 py-3 rounded-2xl text-sm font-black transition-all hover:bg-slate-50 text-slate-500 whitespace-nowrap">ثقافة</button>
+            </div>
+        </div>
+
+        <!-- Tours Grid -->
+        <div id="tourGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-8">
+            <!-- 60+ Tours injected here -->
+        </div>
+    </main>
+
+    <!-- My Bookings Sidebar -->
+    <div id="cartOverlay" class="fixed inset-0 bg-black/60 z-[100] hidden backdrop-blur-md transition-opacity opacity-0" onclick="toggleCart(false)"></div>
+    <div id="cartDrawer" class="fixed top-0 left-0 h-full w-full sm:w-[500px] bg-white z-[101] shadow-2xl -translate-x-full transition-transform duration-500 flex flex-col">
+        <div class="p-8 border-b flex items-center justify-between">
+            <div>
+                <h4 class="text-2xl font-black">رحلاتي المختارة</h4>
+                <p class="text-xs text-slate-400 font-bold">جاهز للانطلاق في مغامرتك؟</p>
+            </div>
+            <button onclick="toggleCart(false)" class="p-3 hover:bg-slate-100 rounded-2xl transition"><i data-lucide="x"></i></button>
+        </div>
+        <div id="cartItems" class="flex-grow overflow-y-auto p-8 space-y-8">
+            <!-- Cart items -->
+        </div>
+        <div class="p-8 border-t bg-slate-50/50 space-y-6">
+            <div class="flex items-center justify-between">
+                <span class="text-slate-500 font-bold">إجمالي التكلفة المتوقع:</span>
+                <span id="cartTotal" class="text-3xl font-black text-sky-600">0 $</span>
+            </div>
+            <button class="w-full bg-sky-600 text-white py-5 rounded-2xl font-black text-xl hover:bg-sky-700 transition shadow-xl shadow-sky-200">تأكيد الحجز المبدئي</button>
+        </div>
+    </div>
+
+    <!-- Tour Details Modal -->
+    <div id="tourModal" class="fixed inset-0 z-[110] hidden flex items-center justify-center p-4">
+        <div class="absolute inset-0 bg-black/70 modal-bg" onclick="closeModal()"></div>
+        <div class="bg-white w-full max-w-6xl max-h-[90vh] overflow-y-auto rounded-[3rem] shadow-2xl relative z-10 flex flex-col lg:flex-row animate-in fade-in zoom-in duration-300">
+            <button onclick="closeModal()" class="absolute top-8 right-8 p-3 bg-white/90 rounded-2xl shadow-xl hover:bg-white z-20 transition"><i data-lucide="x"></i></button>
+            <div class="lg:w-1/2 relative">
+                <img id="modalImg" src="" class="w-full h-full object-cover min-h-[400px]">
+                <div class="absolute bottom-8 left-8 right-8 flex gap-3">
+                    <span id="modalDuration" class="bg-white/90 backdrop-blur-md px-4 py-2 rounded-xl text-xs font-black shadow-lg flex items-center gap-2"><i data-lucide="clock" class="w-3 h-3 text-sky-600"></i> 7 أيام</span>
+                    <span id="modalRating" class="bg-white/90 backdrop-blur-md px-4 py-2 rounded-xl text-xs font-black shadow-lg flex items-center gap-2"><i data-lucide="star" class="w-3 h-3 text-orange-500 fill-current"></i> 4.9</span>
+                </div>
+            </div>
+            <div class="lg:w-1/2 p-10 lg:p-16 flex flex-col">
+                <div class="mb-10">
+                    <span id="modalCategory" class="text-sky-600 font-black text-xs uppercase tracking-widest mb-3 block"></span>
+                    <h2 id="modalTitle" class="text-4xl md:text-5xl font-black mb-6 leading-tight"></h2>
+                    <div id="modalPrice" class="text-3xl font-black text-slate-900 mb-8 underline decoration-sky-300 underline-offset-8"></div>
+                    <p id="modalDesc" class="text-slate-500 leading-relaxed text-lg mb-10 font-medium"></p>
+                </div>
+                
+                <!-- AI Tour Guide -->
+                <div class="bg-sky-50 rounded-[2rem] p-8 mb-10 border border-sky-100 relative overflow-hidden group">
+                    <div class="flex items-center gap-4 mb-4 text-sky-700">
+                        <div class="bg-white p-2 rounded-xl shadow-sm animate-bounce"><i data-lucide="sparkles" class="w-6 h-6"></i></div>
+                        <h5 class="font-black text-xl">مرشدك السياحي الذكي (AI)</h5>
+                    </div>
+                    <div id="aiLoading" class="hidden space-y-3">
+                        <div class="h-4 bg-sky-200/50 rounded-full animate-pulse w-full"></div>
+                        <div class="h-4 bg-sky-200/50 rounded-full animate-pulse w-5/6"></div>
+                        <div class="h-4 bg-sky-200/50 rounded-full animate-pulse w-4/6"></div>
+                    </div>
+                    <p id="aiContent" class="text-slate-600 italic leading-relaxed font-medium">دع الذكاء الاصطناعي يخطط لرحلتك.. سأخبرك بأفضل الأوقات للزيارة وأهم الأنشطة!</p>
+                    <button onclick="getAIAdvice()" id="aiBtn" class="mt-6 bg-sky-600 text-white px-8 py-3 rounded-2xl font-black text-sm hover:bg-sky-700 transition shadow-lg shadow-sky-200">تحدث مع المرشد</button>
+                    <div class="absolute -bottom-6 -left-6 w-24 h-24 bg-sky-200/20 rounded-full blur-2xl"></div>
+                </div>
+
+                <div class="mt-auto pt-8 border-t flex flex-col sm:flex-row items-center gap-4">
+                    <div class="w-full sm:w-1/3">
+                        <label class="block text-xs font-black mb-2 text-slate-400">تاريخ السفر المتوقع</label>
+                        <input type="date" class="w-full bg-slate-50 border-none rounded-xl p-4 font-bold outline-none focus:ring-2 focus:ring-sky-500 transition">
+                    </div>
+                    <button id="addToCartBtn" class="flex-grow w-full bg-slate-900 text-white py-5 rounded-2xl font-black text-xl hover:bg-sky-600 transition shadow-2xl flex items-center justify-center gap-4 group">
+                        إضافة لقائمة السفر <i data-lucide="plus-circle" class="group-hover:rotate-90 transition duration-500"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="bg-slate-950 text-white pt-32 pb-16">
+        <div class="container mx-auto px-4">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-16 mb-24">
+                <div class="col-span-1 md:col-span-1">
+                    <div class="flex items-center gap-2 mb-8">
+                        <div class="bg-sky-600 text-white p-2 rounded-xl"><i data-lucide="palmtree"></i></div>
+                        <h1 class="text-3xl font-black tracking-tighter">سفرك<span class="text-sky-600">.كوم</span></h1>
+                    </div>
+                    <p class="text-slate-400 font-medium leading-relaxed mb-8">نحن نؤمن بأن السفر هو الطريقة الوحيدة لشراء شيء يجعلك أكثر ثراءً. نأخذك إلى أبعد نقطة في خيالك.</p>
+                    <div class="flex gap-4">
+                        <a href="#" class="w-12 h-12 bg-white/5 hover:bg-sky-600 rounded-2xl flex items-center justify-center transition group"><i data-lucide="instagram" class="w-5 h-5 group-hover:scale-110 transition"></i></a>
+                        <a href="#" class="w-12 h-12 bg-white/5 hover:bg-sky-600 rounded-2xl flex items-center justify-center transition group"><i data-lucide="facebook" class="w-5 h-5 group-hover:scale-110 transition"></i></a>
+                        <a href="#" class="w-12 h-12 bg-white/5 hover:bg-sky-600 rounded-2xl flex items-center justify-center transition group"><i data-lucide="twitter" class="w-5 h-5 group-hover:scale-110 transition"></i></a>
+                    </div>
+                </div>
+                <div>
+                    <h6 class="text-xl font-black mb-8">استكشف</h6>
+                    <ul class="space-y-4 text-slate-400 font-bold">
+                        <li><a href="#" class="hover:text-white transition flex items-center gap-2"><i data-lucide="chevron-left" class="w-4 h-4"></i> العروض الموسمية</a></li>
+                        <li><a href="#" class="hover:text-white transition flex items-center gap-2"><i data-lucide="chevron-left" class="w-4 h-4"></i> رحلات شهر العسل</a></li>
+                        <li><a href="#" class="hover:text-white transition flex items-center gap-2"><i data-lucide="chevron-left" class="w-4 h-4"></i> سياحة المغامرات</a></li>
+                        <li><a href="#" class="hover:text-white transition flex items-center gap-2"><i data-lucide="chevron-left" class="w-4 h-4"></i> رحلات المجموعات</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h6 class="text-xl font-black mb-8">روابط تهمك</h6>
+                    <ul class="space-y-4 text-slate-400 font-bold">
+                        <li><a href="#" class="hover:text-white transition flex items-center gap-2"><i data-lucide="chevron-left" class="w-4 h-4"></i> الأسئلة الشائعة</a></li>
+                        <li><a href="#" class="hover:text-white transition flex items-center gap-2"><i data-lucide="chevron-left" class="w-4 h-4"></i> سياسة الإلغاء</a></li>
+                        <li><a href="#" class="hover:text-white transition flex items-center gap-2"><i data-lucide="chevron-left" class="w-4 h-4"></i> تأشيرات السفر</a></li>
+                        <li><a href="#" class="hover:text-white transition flex items-center gap-2"><i data-lucide="chevron-left" class="w-4 h-4"></i> المدونة</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h6 class="text-xl font-black mb-8">اشترك في عروضنا</h6>
+                    <p class="text-slate-400 mb-6 font-medium">احصل على خصومات حصرية تصل لـ 30% لبريدك مباشرة.</p>
+                    <div class="relative">
+                        <input type="email" placeholder="بريدك الإلكتروني" class="w-full bg-white/5 border border-white/10 rounded-2xl p-5 outline-none focus:border-sky-600 transition font-bold">
+                        <button class="absolute left-2 top-2 bottom-2 bg-sky-600 px-6 rounded-xl hover:bg-sky-700 transition"><i data-lucide="send" class="w-5 h-5"></i></button>
+                    </div>
+                </div>
+            </div>
+            <div class="text-center text-slate-500 text-sm font-bold border-t border-white/5 pt-12">
+                © 2025 سفرك لخدمات السياحة والسفر. جميع الحقوق محفوظة. صُنع بعشق للسفر والمغامرة.
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script type="importmap">
+    {
+      "imports": {
+        "@google/genai": "https://esm.sh/@google/genai@^1.37.0"
+      }
+    }
+    </script>
+    <script type="module">
+        import { GoogleGenAI } from "@google/genai";
+
+        // قاعدة بيانات ضخمة - 60+ وجهة سياحية
+        const TOURS = [
+            // BEACH (12)
+            { id: 1, name: "جزر المالديف - جنة الأرض", price: 1200, category: "beach", image: "https://images.unsplash.com/photo-1514282401047-d79a71a590e8?w=800", desc: "استرخ في أكواخ فوق المياه واستمتع بمياه كريستالية لا مثيل لها.", duration: "5 أيام", rating: 4.9 },
+            { id: 2, name: "بورا بورا - المنتجع الفاخر", price: 2500, category: "beach", image: "https://images.unsplash.com/photo-1500916434205-0c7742ddb608?w=800", desc: "الوجهة الأكثر رومانسية في العالم للعشاق وهواة الفخامة.", duration: "7 أيام", rating: 5.0 },
+            { id: 3, name: "بالي - سحر الطبيعة", price: 850, category: "beach", image: "https://images.unsplash.com/photo-1537996194471-e657df975ab4?w=800", desc: "مزيج بين الغابات الكثيفة والشواطئ الذهبية والروحانيات.", duration: "6 أيام", rating: 4.8 },
+            { id: 4, name: "الجونة - فينيسيا مصر", price: 450, category: "beach", image: "https://images.unsplash.com/photo-1590523277543-a94d2e4eb00b?w=800", desc: "استمتع بالبحر الأحمر والرياضات المائية في أرقى منتجع مصري.", duration: "4 أيام", rating: 4.7 },
+            { id: 5, name: "ميكونوس - الحفلات الصيفية", price: 1350, category: "beach", image: "https://images.unsplash.com/photo-1513581166391-887a96ddeafd?w=800", desc: "الشوارع البيضاء والحياة الليلية الصاخبة في اليونان.", duration: "5 أيام", rating: 4.6 },
+            { id: 6, name: "سيشل - الطبيعة العذراء", price: 1800, category: "beach", image: "https://images.unsplash.com/photo-1589394815804-964ed9be2eb3?w=800", desc: "شواطئ صخرية مميزة وسلاحف عملاقة في قلب المحيط الهندي.", duration: "6 أيام", rating: 4.9 },
+            { id: 7, name: "كرابي - تايلاند الهادئة", price: 600, category: "beach", image: "https://images.unsplash.com/photo-1528181304800-2f140819ad52?w=800", desc: "رحلات بالقوارب الطويلة وكهوف بحرية مذهلة.", duration: "5 أيام", rating: 4.5 },
+            { id: 8, name: "هاواي - جزيرة أواهو", price: 2100, category: "beach", image: "https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=800", desc: "موطن ركوب الأمواج والبراكين النشطة.", duration: "8 أيام", rating: 4.7 },
+            { id: 9, name: "مورشيوس - لؤلؤة المحيط", price: 1100, category: "beach", image: "https://images.unsplash.com/photo-1543731068-7e0f5beff43a?w=800", desc: "تنوع ثقافي وشلالات طبيعية تصب في البحر.", duration: "7 أيام", rating: 4.8 },
+            { id: 10, name: "جزر الكناري - ربيع دائم", price: 950, category: "beach", image: "https://images.unsplash.com/photo-1506461883276-594a12b11cf3?w=800", desc: "طقس رائع طوال العام وطبيعة بركانية فريدة.", duration: "6 أيام", rating: 4.4 },
+            { id: 11, name: "شرم الشيخ - عالم البحار", price: 350, category: "beach", image: "https://images.unsplash.com/photo-1534067783941-51c9c23ceff3?w=800", desc: "أفضل أماكن الغوص في العالم بأسعار ممتازة.", duration: "4 أيام", rating: 4.7 },
+            { id: 12, name: "أمالفي - الساحل الإيطالي", price: 1600, category: "beach", image: "https://images.unsplash.com/photo-1533903345306-15d1c30952de?w=800", desc: "بيوت ملونة معلقة على الجبال فوق البحر المتوسط.", duration: "5 أيام", rating: 4.9 },
+
+            // CITY (15)
+            { id: 13, name: "باريس - مدينة الأضواء", price: 1400, category: "city", image: "https://images.unsplash.com/photo-1502602898657-3e91760cbb34?w=800", desc: "برج إيفل، اللوفر، وشوارع الموضة الراقية.", duration: "5 أيام", rating: 4.8 },
+            { id: 14, name: "نيويورك - المدينة التي لا تنام", price: 1900, category: "city", image: "https://images.unsplash.com/photo-1496442226666-8d4d0e62e6e9?w=800", desc: "ناطحات السحاب، تايمز سكوير، وسنترال بارك.", duration: "7 أيام", rating: 4.7 },
+            { id: 15, name: "دبي - المستقبل اليوم", price: 1100, category: "city", image: "https://images.unsplash.com/photo-1512453979798-5ea266f8880c?w=800", desc: "برج خليفة، التسوق الفاخر، والتجارب العصرية.", duration: "4 أيام", rating: 4.9 },
+            { id: 16, name: "طوكيو - مزيج التكنولوجيا والتقاليد", price: 1750, category: "city", image: "https://images.unsplash.com/photo-1540959733332-eab4deabeeaf?w=800", desc: "استكشف أحدث الاختراعات بجانب المعابد القديمة.", duration: "6 أيام", rating: 4.8 },
+            { id: 17, name: "لندن - فخامة التاريخ", price: 1300, category: "city", image: "https://images.unsplash.com/photo-1513635269975-59663e0ac1ad?w=800", desc: "ساعة بيج بن، عين لندن، والقصور الملكية.", duration: "5 أيام", rating: 4.6 },
+            { id: 18, name: "إسطنبول - ملتقى القارات", price: 550, category: "city", image: "https://images.unsplash.com/photo-1524231757912-21f4fe3a7200?w=800", desc: "التاريخ البيزنطي والعثماني في مدينة ساحرة.", duration: "5 أيام", rating: 4.8 },
+            { id: 19, name: "برشلونة - فن العمارة", price: 950, category: "city", image: "https://images.unsplash.com/photo-1583422409516-2895a77efded?w=800", desc: "أعمال غاودي، الشواطئ، وحياة الشارع النابضة.", duration: "6 أيام", rating: 4.7 },
+            { id: 20, name: "روما - المتحف المفتوح", price: 1150, category: "city", image: "https://images.unsplash.com/photo-1552832230-c0197dd311b5?w=800", desc: "الكولوسيوم، البيتزا الإيطالية، ونافورة تريفي.", duration: "5 أيام", rating: 4.9 },
+            { id: 21, name: "سنغافورة - مدينة الحديقة", price: 1500, category: "city", image: "https://images.unsplash.com/photo-1525625239513-94c947523285?w=800", desc: "التقدم الحضري مع مساحات خضراء مذهلة.", duration: "5 أيام", rating: 4.8 },
+            { id: 22, name: "فيينا - عاصمة الموسيقى", price: 1050, category: "city", image: "https://images.unsplash.com/photo-1516550893923-42d28e5677af?w=800", desc: "دار الأوبرا، القصور الإمبراطورية، والقهوة النمساوية.", duration: "4 أيام", rating: 4.5 },
+            { id: 23, name: "أمستردام - مدينة القنوات", price: 850, category: "city", image: "https://images.unsplash.com/photo-1512470876302-972faa2aa9a4?w=800", desc: "ركوب الدراجات، الزهور، والمتاحف الفنية العالمية.", duration: "4 أيام", rating: 4.4 },
+            { id: 24, name: "القاهرة - أم الدنيا", price: 300, category: "city", image: "https://images.unsplash.com/photo-1572252009286-268acec5ca0a?w=800", desc: "الأهرامات، النيل، والقاهرة الإسلامية العريقة.", duration: "4 أيام", rating: 4.8 },
+            { id: 25, name: "سيدني - أيقونة أستراليا", price: 2200, category: "city", image: "https://images.unsplash.com/photo-1506973035872-a4ec16b8e8d9?w=800", desc: "دار الأوبرا، جسر الميناء، وشاطئ بوندي.", duration: "8 أيام", rating: 4.7 },
+            { id: 26, name: "مدريد - قلب إسبانيا", price: 880, category: "city", image: "https://images.unsplash.com/photo-1539037116277-4db20889f2d4?w=800", desc: "المتاحف، المطاعم الفاخرة، وحب كرة القدم.", duration: "5 أيام", rating: 4.5 },
+            { id: 27, name: "سيول - التطور الكوري", price: 1400, category: "city", image: "https://images.unsplash.com/photo-1538481199705-c710c4e965fc?w=800", desc: "أحياء التسوق الحديثة والقصور التاريخية الكورية.", duration: "6 أيام", rating: 4.8 },
+
+            // ADVENTURE (15)
+            { id: 28, name: "سفاري كينيا - عالم الحيوان", price: 1650, category: "adventure", image: "https://images.unsplash.com/photo-1516422213484-214229552149?w=800", desc: "شاهد الهجرة الكبرى للحيوانات في ماساي مارا.", duration: "6 أيام", rating: 4.9 },
+            { id: 29, name: "جبال الهيمالايا - نيبال", price: 1300, category: "adventure", image: "https://images.unsplash.com/photo-1544735716-392fe2489ffa?w=800", desc: "مغامرة التسلق والوصول لمخيم إيفرست الأساسي.", duration: "12 يوم", rating: 4.7 },
+            { id: 30, name: "آيسلندا - أرض الجليد والنار", price: 2100, category: "adventure", image: "https://images.unsplash.com/photo-1476610182048-b716b8518aae?w=800", desc: "البراكين، الشلالات، والأضواء الشمالية المذهلة.", duration: "7 أيام", rating: 5.0 },
+            { id: 31, name: "باتاغونيا - تشيلي والأرجنتين", price: 2400, category: "adventure", image: "https://images.unsplash.com/photo-1513032733479-ad3999905d7f?w=800", desc: "المناظر الجبلية الأكثر إدهاشاً في أمريكا الجنوبية.", duration: "10 أيام", rating: 4.9 },
+            { id: 32, name: "كوستاريكا - الغابة المطيرة", price: 950, category: "adventure", image: "https://images.unsplash.com/photo-1518709268805-4e9042af9f23?w=800", desc: "الانزلاق بالحبال، ركوب الأمواج، والتنوع البيولوجي.", duration: "6 أيام", rating: 4.6 },
+            { id: 33, name: "نيوزيلندا - كوينزتاون", price: 2800, category: "adventure", image: "https://images.unsplash.com/photo-1469854523086-cc02fe5d8800?w=800", desc: "عاصمة المغامرات العالمية: القفز المظلي والبنجي.", duration: "9 أيام", rating: 4.8 },
+            { id: 34, name: "الأمازون - رحلة استكشاف", price: 1550, category: "adventure", image: "https://images.unsplash.com/photo-1516422213484-214229552149?w=800", desc: "رحلة بالقارب في أكبر غابة في العالم.", duration: "5 أيام", rating: 4.5 },
+            { id: 35, name: "ماتشو بيتشو - بيرو", price: 1200, category: "adventure", image: "https://images.unsplash.com/photo-1526392060635-9d6019884377?w=800", desc: "استكشاف حضارة الإنكا المفقودة فوق السحاب.", duration: "7 أيام", rating: 4.9 },
+            { id: 36, name: "الأخدود العظيم - أمريكا", price: 800, category: "adventure", image: "https://images.unsplash.com/photo-1502134249126-9f3755a50d78?w=800", desc: "رحلات التخييم والطيران بالهليكوبتر فوق الأخدود.", duration: "4 أيام", rating: 4.7 },
+            { id: 37, name: "المغرب - الصحراء الكبرى", price: 500, category: "adventure", image: "https://images.unsplash.com/photo-1539020140153-e479b8c22e70?w=800", desc: "ركوب الجمال والتخييم تحت النجوم في مرزوقة.", duration: "4 أيام", rating: 4.8 },
+            { id: 38, name: "جبال الألب - سويسرا", price: 2300, category: "adventure", image: "https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=800", desc: "التزلج على الجليد وتسلق الجبال العالية.", duration: "6 أيام", rating: 4.9 },
+            { id: 39, name: "فيجي - استكشاف الأعماق", price: 1400, category: "adventure", image: "https://images.unsplash.com/photo-1540202404-a2f290328295?w=800", desc: "الغوص مع القروش في مياه المحيط الهادئ.", duration: "5 أيام", rating: 4.4 },
+            { id: 40, name: "النرويج - رحلة الفيكنج", price: 1950, category: "adventure", image: "https://images.unsplash.com/photo-1531366930499-41f592124e12?w=800", desc: "الإبحار في الفيوردات والمشي لمسافات طويلة.", duration: "7 أيام", rating: 4.7 },
+            { id: 41, name: "تنزانيا - جبل كليمنجارو", price: 2100, category: "adventure", image: "https://images.unsplash.com/photo-1523805009345-7448845a9e53?w=800", desc: "تحدي تسلق أعلى قمة في أفريقيا.", duration: "9 أيام", rating: 4.9 },
+            { id: 42, name: "ناميبيا - الكثبان الحمراء", price: 1350, category: "adventure", image: "https://images.unsplash.com/photo-1501785888041-af3ef285b470?w=800", desc: "تصوير أجمل مناظر الصحراء في العالم.", duration: "6 أيام", rating: 4.8 },
+
+            // CULTURE (18)
+            { id: 43, name: "الأقصر وأسوان - مصر", price: 400, category: "culture", image: "https://images.unsplash.com/photo-1503177119275-0aa32b3a9368?w=800", desc: "رحلة نيلية لاستكشاف ثلث آثار العالم.", duration: "5 أيام", rating: 4.9 },
+            { id: 44, name: "كيوتو - اليابان القديمة", price: 1250, category: "culture", image: "https://images.unsplash.com/photo-1493976040374-85c8e12f0c0e?w=800", desc: "شاهد طقوس الشاي، الجيشا والمعابد الخشبية.", duration: "5 أيام", rating: 4.8 },
+            { id: 45, name: "البندقية - مدينة الحب", price: 950, category: "culture", image: "https://images.unsplash.com/photo-1514890547357-a9ee288728e0?w=800", desc: "الجندول، الكرنفال، والتاريخ المائي الفريد.", duration: "4 أيام", rating: 4.7 },
+            { id: 46, name: "براغ - المدينة الذهبية", price: 750, category: "culture", image: "https://images.unsplash.com/photo-1541849546-216549ae216d?w=800", desc: "أجمل معمار في أوروبا والجسور التاريخية.", duration: "5 أيام", rating: 4.6 },
+            { id: 47, name: "مراكش - السحر المغربي", price: 600, category: "culture", image: "https://images.unsplash.com/photo-1597212618440-806262de4fe1?w=800", desc: "جامع الفنا، الحدائق الملونة، والأسواق العتيقة.", duration: "5 أيام", rating: 4.8 },
+            { id: 48, name: "أثينا - مهد الديمقراطية", price: 800, category: "culture", image: "https://images.unsplash.com/photo-1503152394-c571994fd383?w=800", desc: "الاكروبوليس والآثار الإغريقية الخالدة.", duration: "5 أيام", rating: 4.5 },
+            { id: 49, name: "البتراء - الأردن", price: 550, category: "culture", image: "https://images.unsplash.com/photo-1579606035216-74621a084050?w=800", desc: "المدينة الوردية المنحوتة في الصخر.", duration: "3 أيام", rating: 4.9 },
+            { id: 50, name: "لشبونة - روح البرتغال", price: 780, category: "culture", image: "https://images.unsplash.com/photo-1512100356157-503bd2b55ff7?w=800", desc: "موسيقى الفادو، الترام القديم، والمعجنات اللذيذة.", duration: "4 أيام", rating: 4.4 },
+            { id: 51, name: "تاج محل - الهند", price: 650, category: "culture", image: "https://images.unsplash.com/photo-1524492412937-b28074a5d7da?w=800", desc: "زيارة أجمل رمز للحب في العالم في أغرا.", duration: "5 أيام", rating: 4.8 },
+            { id: 52, name: "أدنبرة - عاصمة القلاع", price: 920, category: "culture", image: "https://images.unsplash.com/photo-1506377247377-2a5b3b0ca7df?w=800", desc: "التاريخ الإسكتلندي والمهرجانات الفنية.", duration: "4 أيام", rating: 4.5 },
+            { id: 53, name: "سمرقند - أوزبكستان", price: 850, category: "culture", image: "https://images.unsplash.com/photo-1623861595085-3037f0236a25?w=800", desc: "قلب طريق الحرير والمساجد الفيروزية.", duration: "6 أيام", rating: 4.7 },
+            { id: 54, name: "سانت بطرسبرغ - روسيا", price: 1400, category: "culture", image: "https://images.unsplash.com/photo-1547448415-e9f5b28e570d?w=800", desc: "متحف الهيرميتاج وقصور القياصرة.", duration: "6 أيام", rating: 4.6 },
+            { id: 55, name: "مكسيكو سيتي - حضارة الأزتك", price: 1100, category: "culture", image: "https://images.unsplash.com/photo-1512813583141-e921960d8a5a?w=800", desc: "تاريخ عريق ومأكولات عالمية مشهورة.", duration: "6 أيام", rating: 4.7 },
+            { id: 56, name: "أصفهان - إيران", price: 700, category: "culture", image: "https://images.unsplash.com/photo-1534833215039-251c1445b23d?w=800", desc: "ساحة نقش جهان والجسور التاريخية المذهلة.", duration: "5 أيام", rating: 4.5 },
+            { id: 57, name: "القدس - المدينة المقدسة", price: 600, category: "culture", image: "https://images.unsplash.com/photo-1543336449-33827ec5087c?w=800", desc: "تاريخ الأديان والروحانية في كل ركن.", duration: "4 أيام", rating: 4.9 },
+            { id: 58, name: "فييتنام - خليج هالونج", price: 820, category: "culture", image: "https://images.unsplash.com/photo-1528127269322-539801943592?w=800", desc: "طبيعة خلابة وتاريخ نضالي ملهم.", duration: "6 أيام", rating: 4.7 },
+            { id: 59, name: "بودابست - لؤلؤة الدانوب", price: 740, category: "culture", image: "https://images.unsplash.com/photo-1551867633-194f125bddfa?w=800", desc: "الحمامات الحرارية ومبنى البرلمان المذهل.", duration: "4 أيام", rating: 4.6 },
+            { id: 60, name: "ميونخ - التقاليد البافارية", price: 980, category: "culture", image: "https://images.unsplash.com/photo-1534438327276-14e5300c3a48?w=800", desc: "تاريخ صناعة السيارات والقصور البافارية.", duration: "5 أيام", rating: 4.5 }
+        ];
+
+        let cart = JSON.parse(localStorage.getItem('safarak_cart')) || [];
+        let currentFilter = 'all';
+        let currentTour = null;
+
+        // Initialize Lucide Icons
+        lucide.createIcons();
+
+        // Render Tours
+        window.renderTours = (list = TOURS) => {
+            const grid = document.getElementById('tourGrid');
+            grid.innerHTML = list.map(t => `
+                <div class="bg-white rounded-[2.5rem] p-4 shadow-sm hover:shadow-2xl transition-all duration-500 destination-card group border border-transparent hover:border-sky-100 cursor-pointer overflow-hidden animate-in fade-in duration-700" onclick="openTour(${t.id})">
+                    <div class="relative h-[260px] mb-6 overflow-hidden rounded-[2rem] bg-slate-100">
+                        <img src="${t.image}" class="w-full h-full object-cover group-hover:scale-110 transition duration-700" loading="lazy">
+                        <div class="absolute inset-0 bg-black/10 opacity-0 group-hover:opacity-100 transition duration-300"></div>
+                        <div class="absolute top-4 left-4 bg-white/90 backdrop-blur-md px-3 py-1.5 rounded-xl text-[10px] font-black shadow-lg flex items-center gap-1.5">
+                           <i data-lucide="map-pin" class="w-3 h-3 text-sky-600"></i> ${t.category.toUpperCase()}
+                        </div>
+                        <div class="absolute bottom-4 left-4 right-4 translate-y-20 group-hover:translate-y-0 transition duration-500">
+                            <button class="w-full bg-sky-600 text-white py-3 rounded-2xl font-black shadow-xl text-sm">استعرض التفاصيل</button>
+                        </div>
+                    </div>
+                    <div class="px-2">
+                        <div class="flex justify-between items-center mb-2">
+                            <div class="flex items-center gap-2 text-slate-400 text-[10px] font-bold">
+                                <i data-lucide="clock" class="w-3 h-3"></i> ${t.duration}
+                            </div>
+                            <div class="flex items-center gap-1 text-orange-500 text-[10px] font-bold">
+                                <i data-lucide="star" class="w-3 h-3 fill-current"></i> ${t.rating}
+                            </div>
+                        </div>
+                        <h4 class="font-bold text-slate-900 mb-3 group-hover:text-sky-600 transition-colors line-clamp-1 text-lg">${t.name}</h4>
+                        <div class="flex items-center justify-between">
+                            <div class="flex flex-col">
+                                <span class="text-xs text-slate-400 font-bold">تبدأ من</span>
+                                <span class="text-xl font-black text-slate-900">${t.price} <small class="text-[10px] text-sky-600 font-black tracking-widest">$</small></span>
+                            </div>
+                            <div class="w-10 h-10 bg-slate-50 rounded-xl flex items-center justify-center group-hover:bg-sky-600 group-hover:text-white transition-all shadow-sm">
+                                <i data-lucide="chevron-left" class="w-5 h-5"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+            lucide.createIcons();
+        };
+
+        window.filterTours = (cat, e) => {
+            if(e) e.stopPropagation();
+            currentFilter = cat;
+            
+            document.querySelectorAll('.category-btn, .nav-btn').forEach(btn => {
+                btn.classList.remove('active', 'bg-sky-600', 'text-white', 'text-sky-600');
+                if (btn.classList.contains('category-btn')) btn.classList.add('text-slate-500');
+            });
+            
+            const target = e ? e.currentTarget : null;
+            if(target) {
+                target.classList.add('active');
+                if(target.classList.contains('category-btn')) {
+                    target.classList.add('bg-sky-600', 'text-white');
+                } else {
+                    target.classList.add('text-sky-600');
+                }
+            }
+            
+            const filtered = cat === 'all' ? TOURS : TOURS.filter(t => t.category === cat);
+            renderTours(filtered);
+        };
+
+        window.handleSearch = () => {
+            const query = document.getElementById('searchInput').value.toLowerCase();
+            const filtered = TOURS.filter(t => t.name.toLowerCase().includes(query) || t.desc.toLowerCase().includes(query));
+            renderTours(filtered);
+        };
+
+        // Modal Logic
+        window.openTour = (id) => {
+            currentTour = TOURS.find(t => t.id === id);
+            document.getElementById('modalImg').src = currentTour.image;
+            document.getElementById('modalTitle').innerText = currentTour.name;
+            document.getElementById('modalCategory').innerText = currentTour.category;
+            document.getElementById('modalPrice').innerText = `تبدأ من ${currentTour.price} دولار`;
+            document.getElementById('modalDesc').innerText = currentTour.desc;
+            document.getElementById('modalDuration').innerHTML = `<i data-lucide="clock" class="w-3 h-3 text-sky-600"></i> ${currentTour.duration}`;
+            document.getElementById('modalRating').innerHTML = `<i data-lucide="star" class="w-3 h-3 text-orange-500 fill-current"></i> ${currentTour.rating}`;
+            
+            document.getElementById('aiContent').innerText = "دع الذكاء الاصطناعي يخطط لرحلتك.. سأخبرك بأفضل الأوقات للزيارة وأهم الأنشطة!";
+            document.getElementById('aiLoading').classList.add('hidden');
+            document.getElementById('aiContent').classList.remove('hidden');
+            document.getElementById('tourModal').classList.remove('hidden');
+            document.body.classList.add('overflow-hidden');
+            
+            document.getElementById('addToCartBtn').onclick = (e) => {
+                e.stopPropagation();
+                addToCart(currentTour);
+            };
+            lucide.createIcons();
+        };
+
+        window.closeModal = () => {
+            document.getElementById('tourModal').classList.add('hidden');
+            document.body.classList.remove('overflow-hidden');
+        };
+
+        // AI Feature
+        window.getAIAdvice = async () => {
+            const btn = document.getElementById('aiBtn');
+            const content = document.getElementById('aiContent');
+            const loading = document.getElementById('aiLoading');
+            
+            btn.disabled = true;
+            btn.innerText = "جاري الاتصال بالسحابة...";
+            content.classList.add('hidden');
+            loading.classList.remove('hidden');
+
+            try {
+                const ai = new GoogleGenAI({ apiKey: 'process.env.API_KEY' });
+                const response = await ai.models.generateContent({
+                    model: "gemini-3-flash-preview",
+                    contents: `أنت مرشد سياحي ذكي لمنصة "سفرك". قدم نصيحة سفر احترافية ومغرية للوجهة التالية: "${currentTour.name}". الوصف: "${currentTour.desc}". 
+                    تحدث عن: 
+                    1. أفضل وقت للزيارة.
+                    2. أهم 3 أنشطة يجب القيام بها.
+                    3. نصيحة للملابس أو العملة.
+                    اجعل الرد باللغة العربية بأسلوب راقٍ ومختصر.`
+                });
+                content.innerText = response.text;
+            } catch (err) {
+                content.innerText = "يبدو أنني غير متصل الآن! لكن باختصار: هذه الوجهة رائعة جداً، ننصحك بحجز كاميرا جيدة لأن المناظر هناك لا تُصدق!";
+            } finally {
+                loading.classList.add('hidden');
+                content.classList.remove('hidden');
+                btn.innerText = "تحدث مع المرشد مجدداً";
+                btn.disabled = false;
+            }
+        };
+
+        // Cart Logic
+        window.toggleCart = (open) => {
+            const drawer = document.getElementById('cartDrawer');
+            const overlay = document.getElementById('cartOverlay');
+            if(open) {
+                drawer.classList.remove('-translate-x-full');
+                overlay.classList.remove('hidden');
+                setTimeout(() => overlay.classList.add('opacity-100'), 10);
+                renderCart();
+            } else {
+                drawer.classList.add('-translate-x-full');
+                overlay.classList.remove('opacity-100');
+                setTimeout(() => overlay.classList.add('hidden'), 500);
+            }
+        };
+
+        window.addToCart = (tour) => {
+            if (!cart.find(t => t.id === tour.id)) {
+                cart.push(tour);
+                updateCart();
+            }
+            closeModal();
+            toggleCart(true);
+        };
+
+        window.removeFromCart = (id) => {
+            cart = cart.filter(item => item.id !== id);
+            updateCart();
+            renderCart();
+        };
+
+        function updateCart() {
+            localStorage.setItem('safarak_cart', JSON.stringify(cart));
+            const count = cart.length;
+            const countBadge = document.getElementById('cartCount');
+            if(count > 0) {
+                countBadge.innerText = count;
+                countBadge.classList.remove('hidden');
+            } else {
+                countBadge.classList.add('hidden');
+            }
+        }
+
+        window.renderCart = () => {
+            const container = document.getElementById('cartItems');
+            const totalEl = document.getElementById('cartTotal');
+            
+            if(cart.length === 0) {
+                container.innerHTML = `
+                    <div class="text-center py-24 flex flex-col items-center">
+                        <div class="bg-slate-50 p-10 rounded-[3rem] mb-8">
+                            <i data-lucide="map" class="w-16 h-16 text-slate-200"></i>
+                        </div>
+                        <p class="text-slate-400 font-black text-xl mb-2">قائمتك فارغة</p>
+                        <p class="text-slate-300 text-sm font-bold">ابدأ بإضافة الوجهات التي تود زيارتها!</p>
+                    </div>
+                `;
+                totalEl.innerText = '0 $';
+            } else {
+                container.innerHTML = cart.map(item => `
+                    <div class="flex gap-6 items-center animate-in slide-in-from-right duration-500 bg-white group">
+                        <div class="relative w-24 h-24 shrink-0 rounded-[1.5rem] overflow-hidden shadow-lg">
+                            <img src="${item.image}" class="w-full h-full object-cover">
+                        </div>
+                        <div class="flex-grow">
+                            <h5 class="font-black text-slate-900 mb-1 leading-tight text-base">${item.name}</h5>
+                            <div class="flex items-center gap-3 text-[10px] font-bold text-slate-400 mb-2 uppercase">
+                                <span><i data-lucide="clock" class="w-3 h-3 inline"></i> ${item.duration}</span>
+                                <span class="text-sky-600">${item.category}</span>
+                            </div>
+                            <div class="flex items-center justify-between">
+                                <span class="font-black text-sky-600 text-lg">${item.price} $</span>
+                                <button onclick="removeFromCart(${item.id})" class="text-slate-200 hover:text-red-500 transition-colors p-2"><i data-lucide="trash-2" class="w-5 h-5"></i></button>
+                            </div>
+                        </div>
+                    </div>
+                `).join('');
+                
+                const total = cart.reduce((acc, curr) => acc + curr.price, 0);
+                totalEl.innerText = `${total} $`;
+            }
+            lucide.createIcons();
+        };
+
+        // Init
+        renderTours();
+        updateCart();
+    </script>
+</body>
+</html>

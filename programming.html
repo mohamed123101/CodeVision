@@ -1,0 +1,522 @@
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>كود نيفكس | CodeNivex - طريقك لاحتراف البرمجيات</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;900&family=Fira+Code:wght@400;500&display=swap" rel="stylesheet">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        :root {
+            --code-purple: #8b5cf6;
+            --code-cyan: #06b6d4;
+            --code-dark: #0a0a0a;
+            --code-slate: #171717;
+        }
+        body { 
+            font-family: 'Cairo', sans-serif; 
+            background-color: var(--code-dark);
+            color: #e5e7eb;
+            overflow-x: hidden;
+            scroll-behavior: smooth;
+        }
+        .fira { font-family: 'Fira Code', monospace; }
+        
+        .glass-nav {
+            background: rgba(10, 10, 10, 0.8);
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid #262626;
+        }
+
+        .path-card {
+            background: var(--code-slate);
+            border: 1px solid #262626;
+            transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .path-card:hover {
+            border-color: var(--code-purple);
+            transform: translateY(-10px) scale(1.02);
+            box-shadow: 0 20px 40px rgba(139, 92, 246, 0.1);
+        }
+
+        .glow-text {
+            text-shadow: 0 0 20px rgba(6, 182, 212, 0.5);
+        }
+
+        .code-bg {
+            background: linear-gradient(90deg, #171717 1px, transparent 1px) 0 0 / 40px 40px,
+                        linear-gradient(#171717 1px, transparent 1px) 0 0 / 40px 40px;
+            background-color: #0d0d0d;
+        }
+
+        .details-panel {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.8s ease-in-out, opacity 0.5s ease;
+            opacity: 0;
+        }
+        .details-panel.active {
+            max-height: 2000px;
+            opacity: 1;
+        }
+
+        .skill-badge {
+            background: rgba(139, 92, 246, 0.1);
+            border: 1px solid rgba(139, 92, 246, 0.2);
+            padding: 4px 12px;
+            border-radius: 8px;
+            font-size: 0.75rem;
+            font-weight: 700;
+        }
+
+        @keyframes pulse-border {
+            0% { border-color: #262626; }
+            50% { border-color: var(--code-cyan); }
+            100% { border-color: #262626; }
+        }
+        .animate-border { animation: pulse-border 3s infinite; }
+
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: var(--code-dark); }
+        ::-webkit-scrollbar-thumb { background: #333; border-radius: 10px; }
+        ::-webkit-scrollbar-thumb:hover { background: var(--code-purple); }
+    </style>
+</head>
+<body class="code-bg">
+
+    <!-- Navigation -->
+    <nav class="fixed top-0 w-full z-50 glass-nav h-20 flex items-center">
+        <div class="container mx-auto px-6 flex justify-between items-center">
+            <div class="flex items-center gap-12">
+                <div class="flex items-center gap-3 cursor-pointer" onclick="location.reload()">
+                    <div class="w-10 h-10 bg-gradient-to-tr from-purple-600 to-cyan-500 rounded-lg flex items-center justify-center rotate-3">
+                        <i data-lucide="terminal" class="text-white w-6 h-6"></i>
+                    </div>
+                    <span class="text-2xl font-black tracking-tighter fira text-white">CODE<span class="text-cyan-400">NIVEX</span></span>
+                </div>
+                <div class="hidden lg:flex items-center gap-8 text-sm font-bold text-gray-400">
+                    <a href="#paths" class="hover:text-white transition">مسارات التعلم</a>
+                    <a href="#projects" class="hover:text-white transition">بناء المشاريع</a>
+                    <a href="#ai-mentor" class="hover:text-white transition">مساعدك الذكي</a>
+                    <a href="#community" class="hover:text-white transition">المجتمع</a>
+                </div>
+            </div>
+            <div class="flex items-center gap-4">
+                <button class="bg-white/5 border border-white/10 text-white px-6 py-2.5 rounded-xl font-bold text-sm hover:bg-white/10 transition">تسجيل الدخول</button>
+                <button class="bg-gradient-to-r from-purple-600 to-cyan-600 text-white px-6 py-2.5 rounded-xl font-bold text-sm shadow-lg shadow-purple-600/20 hover:scale-105 transition">ابدأ الآن</button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="relative pt-48 pb-32 overflow-hidden">
+        <div class="container mx-auto px-6 text-center relative z-10">
+            <div class="inline-flex items-center gap-2 bg-purple-500/10 text-purple-400 px-4 py-2 rounded-full mb-8 border border-purple-500/20">
+                <i data-lucide="zap" class="w-4 h-4"></i>
+                <span class="text-[10px] font-black uppercase tracking-widest">مستقبلك يبدأ بسطر كود واحد</span>
+            </div>
+            <h1 class="text-6xl lg:text-8xl font-black mb-10 leading-tight tracking-tighter text-white">
+                حوّل أفكارك إلى <br> <span class="text-transparent bg-clip-text bg-gradient-to-r from-cyan-400 to-purple-600">واقع رقمي.</span>
+            </h1>
+            <p class="text-gray-400 text-lg lg:text-xl max-w-3xl mx-auto mb-16 font-medium leading-relaxed">
+                سواء كنت تريد بناء مواقع إلكترونية، تطبيقات موبايل، أو أنظمة ذكاء اصطناعي؛ نحن هنا لنعلمك لغة العصر من الصفر وحتى الاحتراف بأسلوب تفاعلي حديث.
+            </p>
+            
+            <div class="flex flex-wrap justify-center gap-6">
+                <button onclick="document.getElementById('paths').scrollIntoView()" class="bg-white text-black px-12 py-5 rounded-2xl font-black text-lg hover:bg-cyan-400 transition-all shadow-2xl flex items-center gap-3">
+                    تصفح المسارات <i data-lucide="code-2"></i>
+                </button>
+                <button class="bg-neutral-900 text-white px-12 py-5 rounded-2xl font-black text-lg border border-white/10 hover:bg-neutral-800 transition">
+                    مشاهدة العرض
+                </button>
+            </div>
+
+            <!-- Floating Tech Icons -->
+            <div class="mt-32 flex flex-wrap justify-center gap-12 opacity-30 grayscale hover:grayscale-0 transition duration-500">
+                <div class="flex flex-col items-center gap-2"><i data-lucide="globe" class="w-10 h-10"></i><span class="text-[10px] font-bold">WEB</span></div>
+                <div class="flex flex-col items-center gap-2"><i data-lucide="smartphone" class="w-10 h-10"></i><span class="text-[10px] font-bold">MOBILE</span></div>
+                <div class="flex flex-col items-center gap-2"><i data-lucide="cpu" class="w-10 h-10"></i><span class="text-[10px] font-bold">AI/ML</span></div>
+                <div class="flex flex-col items-center gap-2"><i data-lucide="shield-check" class="w-10 h-10"></i><span class="text-[10px] font-bold">SECURITY</span></div>
+                <div class="flex flex-col items-center gap-2"><i data-lucide="database" class="w-10 h-10"></i><span class="text-[10px] font-bold">DATA</span></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Interactive Learning Paths -->
+    <section id="paths" class="py-32 container mx-auto px-6">
+        <div class="flex flex-col md:flex-row items-end justify-between mb-20 gap-8">
+            <div>
+                <h2 class="text-4xl font-black mb-4">اختر مسارك <span class="text-cyan-400">الاحترافي</span></h2>
+                <p class="text-gray-500 font-bold max-w-xl">اضغط على أي مسار لعرض خارطة الطريق الكاملة واللغات التي ستتعلمها.</p>
+            </div>
+            <div class="flex gap-2">
+                <div class="w-12 h-1 bg-cyan-500 rounded-full"></div>
+                <div class="w-4 h-1 bg-gray-800 rounded-full"></div>
+            </div>
+        </div>
+
+        <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-8">
+            <!-- Path 1: Web -->
+            <div class="path-card p-10 rounded-[2.5rem] cursor-pointer" onclick="toggleDetails('web-dev')">
+                <div class="w-14 h-14 bg-cyan-500/10 text-cyan-400 rounded-2xl flex items-center justify-center mb-8">
+                    <i data-lucide="layout"></i>
+                </div>
+                <h4 class="text-2xl font-black mb-4 text-white">تطوير الويب</h4>
+                <p class="text-gray-500 text-sm font-medium mb-8 leading-relaxed">تعلم بناء المواقع من الواجهات الأمامية (Frontend) وحتى القواعد الخلفية (Backend).</p>
+                <div class="flex flex-wrap gap-2">
+                    <span class="skill-badge">HTML/CSS</span>
+                    <span class="skill-badge">React</span>
+                    <span class="skill-badge">Node.js</span>
+                </div>
+            </div>
+
+            <!-- Path 2: Mobile -->
+            <div class="path-card p-10 rounded-[2.5rem] cursor-pointer" onclick="toggleDetails('mobile-dev')">
+                <div class="w-14 h-14 bg-purple-500/10 text-purple-400 rounded-2xl flex items-center justify-center mb-8">
+                    <i data-lucide="smartphone"></i>
+                </div>
+                <h4 class="text-2xl font-black mb-4 text-white">تطبيقات الموبايل</h4>
+                <p class="text-gray-500 text-sm font-medium mb-8 leading-relaxed">برمجة تطبيقات ذكية تعمل على Android و iOS باستخدام أحدث الأطر العالمية.</p>
+                <div class="flex flex-wrap gap-2">
+                    <span class="skill-badge">Flutter</span>
+                    <span class="skill-badge">Swift</span>
+                    <span class="skill-badge">Kotlin</span>
+                </div>
+            </div>
+
+            <!-- Path 3: AI -->
+            <div class="path-card p-10 rounded-[2.5rem] cursor-pointer" onclick="toggleDetails('ai-dev')">
+                <div class="w-14 h-14 bg-amber-500/10 text-amber-400 rounded-2xl flex items-center justify-center mb-8">
+                    <i data-lucide="brain"></i>
+                </div>
+                <h4 class="text-2xl font-black mb-4 text-white">الذكاء الاصطناعي</h4>
+                <p class="text-gray-500 text-sm font-medium mb-8 leading-relaxed">تعلم كيف تفكر الآلة، علوم البيانات، وبناء نماذج تعلم عميق متطورة.</p>
+                <div class="flex flex-wrap gap-2">
+                    <span class="skill-badge">Python</span>
+                    <span class="skill-badge">PyTorch</span>
+                    <span class="skill-badge">SQL</span>
+                </div>
+            </div>
+
+            <!-- Path 4: Cyber -->
+            <div class="path-card p-10 rounded-[2.5rem] cursor-pointer" onclick="toggleDetails('cyber-dev')">
+                <div class="w-14 h-14 bg-emerald-500/10 text-emerald-400 rounded-2xl flex items-center justify-center mb-8">
+                    <i data-lucide="shield-alert"></i>
+                </div>
+                <h4 class="text-2xl font-black mb-4 text-white">الأمن السيبراني</h4>
+                <p class="text-gray-500 text-sm font-medium mb-8 leading-relaxed">احمِ البيانات والأنظمة وتعلم فنون الاختراق الأخلاقي والحماية المتقدمة.</p>
+                <div class="flex flex-wrap gap-2">
+                    <span class="skill-badge">Linux</span>
+                    <span class="skill-badge">Networking</span>
+                    <span class="skill-badge">Bash</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Dynamic Content Area -->
+        <div id="path-details" class="details-panel mt-12">
+            <div id="details-content" class="bg-neutral-900 border border-white/5 rounded-[3rem] p-12 lg:p-20 relative overflow-hidden">
+                <div class="absolute top-0 right-0 w-64 h-64 bg-cyan-500/10 blur-[100px]"></div>
+                <div id="inner-content">
+                    <!-- Content injected by JS -->
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- AI Mentor -->
+    <section id="ai-mentor" class="py-32 container mx-auto px-6">
+        <div class="bg-gradient-to-br from-purple-900/40 to-black rounded-[4rem] p-12 lg:p-24 border border-purple-500/20 relative overflow-hidden flex flex-col lg:flex-row items-center gap-16">
+            <div class="lg:w-1/2 relative z-10">
+                <div class="w-16 h-16 bg-purple-600 rounded-2xl flex items-center justify-center mb-10 shadow-2xl shadow-purple-600/50">
+                    <i data-lucide="bot-message-square" class="text-white w-8 h-8"></i>
+                </div>
+                <h2 class="text-5xl font-black mb-8 leading-tight">المعلم البرمجي <br> <span class="text-cyan-400">الذكي (Gemini).</span></h2>
+                <p class="text-gray-400 text-lg mb-12 font-medium">واجهتك مشكلة في الكود؟ تريد شرح مفهوم برمجي معقد؟ اسأل ذكاءنا الاصطناعي وسيعطيك الإجابة مع أمثلة كود جاهزة.</p>
+                
+                <div class="bg-black/40 backdrop-blur-xl border border-white/5 p-8 rounded-[2.5rem] mb-8 min-h-[160px] fira text-sm">
+                    <div id="ai-response" class="text-gray-300 leading-relaxed">مرحباً كودر! أنا مساعدك الشخصي. اسألني عن أي لغة برمجة أو تقنية...</div>
+                    <div id="ai-loading" class="hidden flex gap-2 mt-4">
+                        <span class="w-2 h-2 bg-cyan-500 rounded-full animate-bounce"></span>
+                        <span class="w-2 h-2 bg-cyan-500 rounded-full animate-bounce [animation-delay:0.2s]"></span>
+                        <span class="w-2 h-2 bg-cyan-500 rounded-full animate-bounce [animation-delay:0.4s]"></span>
+                    </div>
+                </div>
+
+                <div class="relative">
+                    <input type="text" id="ai-input" placeholder="مثال: كيف أربط React بقاعدة بيانات؟" class="w-full bg-neutral-900 border border-white/10 text-white p-6 rounded-2xl pr-20 outline-none focus:border-cyan-500 transition font-bold">
+                    <button onclick="askCodeAI()" class="absolute left-3 top-3 bottom-3 bg-cyan-600 text-white px-8 rounded-xl hover:bg-white hover:text-black transition flex items-center gap-2 font-black">
+                        شرح <i data-lucide="play" class="w-4 h-4"></i>
+                    </button>
+                </div>
+            </div>
+            
+            <div class="lg:w-1/2 relative z-10">
+                <div class="bg-neutral-900 rounded-[2.5rem] p-4 border border-white/10 shadow-2xl overflow-hidden group">
+                    <div class="flex items-center gap-2 mb-4 px-4 py-2 border-b border-white/5">
+                        <div class="w-3 h-3 bg-red-500 rounded-full"></div>
+                        <div class="w-3 h-3 bg-yellow-500 rounded-full"></div>
+                        <div class="w-3 h-3 bg-green-500 rounded-full"></div>
+                        <span class="text-[10px] text-gray-500 font-bold fira ml-4 uppercase">app.js</span>
+                    </div>
+                    <pre class="p-6 text-cyan-400 fira text-sm overflow-x-auto"><code>const CodeNivex = () => {
+  const [logic, setLogic] = useState('Build');
+  
+  return (
+    &lt;div&gt;
+      &lt;h1&gt;Welcome to Future&lt;/h1&gt;
+      &lt;p&gt;Start Coding Now&lt;/p&gt;
+    &lt;/div&gt;
+  );
+};</code></pre>
+                </div>
+                <div class="absolute -bottom-8 -right-8 bg-purple-600 p-8 rounded-3xl shadow-2xl animate-pulse">
+                    <i data-lucide="cpu" class="w-10 h-10 text-white"></i>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Project Showcase -->
+    <section id="projects" class="py-32 container mx-auto px-6">
+        <div class="text-center mb-20">
+            <h2 class="text-4xl font-black mb-4">ماذا ستتعلم <span class="text-purple-500 italic">بناءه؟</span></h2>
+            <p class="text-gray-500 font-bold">نحن نركز على المشاريع الحقيقية لتبني سيرة ذاتية (Portfolio) قوية.</p>
+        </div>
+
+        <div class="grid md:grid-cols-3 gap-10">
+            <div class="bg-neutral-900/50 p-8 rounded-[3rem] border border-white/5 hover:border-cyan-500/50 transition">
+                <img src="https://images.unsplash.com/photo-1551288049-bbbda536339a?w=800" class="w-full h-48 object-cover rounded-[2rem] mb-8">
+                <h5 class="text-xl font-black mb-4">لوحة تحكم بيانات (Dashboard)</h5>
+                <p class="text-gray-500 text-sm mb-6">بناء لوحة تحكم متكاملة تعرض البيانات اللحظية باستخدام React و D3.js.</p>
+                <button class="text-cyan-400 font-black text-xs flex items-center gap-2">شاهد التفاصيل <i data-lucide="external-link" class="w-4 h-4"></i></button>
+            </div>
+            <div class="bg-neutral-900/50 p-8 rounded-[3rem] border border-white/5 hover:border-purple-500/50 transition">
+                <img src="https://images.unsplash.com/photo-1512941937669-90a1b58e7e9c?w=800" class="w-full h-48 object-cover rounded-[2rem] mb-8">
+                <h5 class="text-xl font-black mb-4">تطبيق تواصل اجتماعي</h5>
+                <p class="text-gray-500 text-sm mb-6">تطبيق موبايل متكامل مع نظام دردشة لحظي ورفع صور باستخدام Flutter و Firebase.</p>
+                <button class="text-purple-400 font-black text-xs flex items-center gap-2">شاهد التفاصيل <i data-lucide="external-link" class="w-4 h-4"></i></button>
+            </div>
+            <div class="bg-neutral-900/50 p-8 rounded-[3rem] border border-white/5 hover:border-amber-500/50 transition">
+                <img src="https://images.unsplash.com/photo-1485827404703-89b55fcc595e?w=800" class="w-full h-48 object-cover rounded-[2rem] mb-8">
+                <h5 class="text-xl font-black mb-4">بوت ذكاء اصطناعي</h5>
+                <p class="text-gray-500 text-sm mb-6">محرك معالجة لغات طبيعية يفهم أوامر المستخدم ويحللها باستخدام Python.</p>
+                <button class="text-amber-400 font-black text-xs flex items-center gap-2">شاهد التفاصيل <i data-lucide="external-link" class="w-4 h-4"></i></button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-black py-24 border-t border-white/5">
+        <div class="container mx-auto px-6">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-20 mb-20">
+                <div class="col-span-1 md:col-span-1">
+                    <div class="flex items-center gap-3 mb-8">
+                        <div class="w-10 h-10 bg-gradient-to-tr from-purple-600 to-cyan-500 rounded-lg flex items-center justify-center">
+                            <i data-lucide="terminal" class="text-white"></i>
+                        </div>
+                        <span class="text-2xl font-black tracking-tighter fira text-white">CODE<span class="text-cyan-400">NIVEX</span></span>
+                    </div>
+                    <p class="text-gray-500 text-sm font-medium leading-relaxed">أكبر منصة عربية لتعلم لغات البرمجة الحديثة. نحن نؤمن أن الكود هو القوة التي ستحكم المستقبل.</p>
+                </div>
+                <div>
+                    <h6 class="text-white font-black mb-8 uppercase tracking-widest text-xs">المسارات</h6>
+                    <ul class="space-y-4 text-gray-500 font-bold text-sm">
+                        <li><a href="#" class="hover:text-cyan-400 transition">تطوير الويب</a></li>
+                        <li><a href="#" class="hover:text-cyan-400 transition">تطبيقات الموبايل</a></li>
+                        <li><a href="#" class="hover:text-cyan-400 transition">الذكاء الاصطناعي</a></li>
+                        <li><a href="#" class="hover:text-cyan-400 transition">الأمن السيبراني</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h6 class="text-white font-black mb-8 uppercase tracking-widest text-xs">الدعم</h6>
+                    <ul class="space-y-4 text-gray-500 font-bold text-sm">
+                        <li><a href="#" class="hover:text-purple-400 transition">مركز المساعدة</a></li>
+                        <li><a href="#" class="hover:text-purple-400 transition">الأسئلة الشائعة</a></li>
+                        <li><a href="#" class="hover:text-purple-400 transition">تواصل معنا</a></li>
+                        <li><a href="#" class="hover:text-purple-400 transition">سياسة الخصوصية</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h6 class="text-white font-black mb-8 uppercase tracking-widest text-xs">اشترك في النشرة</h6>
+                    <div class="flex gap-2">
+                        <input type="email" placeholder="بريدك الإلكتروني" class="bg-neutral-900 border border-white/10 p-4 rounded-xl flex-grow outline-none focus:border-purple-600 text-sm">
+                        <button class="bg-purple-600 p-4 rounded-xl hover:bg-cyan-500 transition text-white"><i data-lucide="send"></i></button>
+                    </div>
+                </div>
+            </div>
+            <div class="pt-12 border-t border-white/5 text-center text-gray-600 text-[10px] font-bold uppercase tracking-[0.2em] fira">
+                © 2025 CODENIVEX SYSTEMS. CODE IS ART. ALL SYSTEMS OPERATIONAL.
+            </div>
+        </div>
+    </footer>
+
+    <!-- JavaScript -->
+    <script type="importmap">
+    {
+      "imports": {
+        "@google/genai": "https://esm.sh/@google/genai@^1.37.0"
+      }
+    }
+    </script>
+    <script type="module">
+        import { GoogleGenAI } from "@google/genai";
+
+        // Initialize Lucide
+        lucide.createIcons();
+
+        // Paths Content Database
+        const PATH_DATA = {
+            'web-dev': {
+                title: "خارطة طريق تطوير الويب 2025",
+                desc: "المسار المتكامل لبناء المواقع الإلكترونية التفاعلية.",
+                steps: [
+                    { name: "Frontend الأساسيات", tech: "HTML5, CSS3, JavaScript (ES6+)" },
+                    { name: "أطر الواجهات", tech: "React, Vue.js, or Next.js" },
+                    { name: "Backend المخدم", tech: "Node.js, Express, Python Django" },
+                    { name: "قواعد البيانات", tech: "PostgreSQL, MongoDB" }
+                ],
+                icon: "layout",
+                color: "text-cyan-400"
+            },
+            'mobile-dev': {
+                title: "خارطة طريق تطبيقات الموبايل",
+                desc: "كيف تبني تطبيقات تعمل على كافة الأجهزة الذكية.",
+                steps: [
+                    { name: "Cross-Platform", tech: "Flutter (Dart) or React Native" },
+                    { name: "Native iOS", tech: "Swift & SwiftUI" },
+                    { name: "Native Android", tech: "Kotlin & Jetpack Compose" },
+                    { name: "API Integration", tech: "REST APIs, GraphQL" }
+                ],
+                icon: "smartphone",
+                color: "text-purple-400"
+            },
+            'ai-dev': {
+                title: "خارطة طريق الذكاء الاصطناعي",
+                desc: "تعلم كيف تصنع أنظمة ذكية تحاكي العقل البشري.",
+                steps: [
+                    { name: "الأساس البرمجي", tech: "Python for Data Science" },
+                    { name: "الرياضيات", tech: "Linear Algebra & Statistics" },
+                    { name: "Machine Learning", tech: "Scikit-Learn, Pandas" },
+                    { name: "Deep Learning", tech: "TensorFlow & Keras" }
+                ],
+                icon: "brain",
+                color: "text-amber-400"
+            },
+            'cyber-dev': {
+                title: "خارطة طريق الأمن السيبراني",
+                desc: "كن حارس البيانات الأول وتعلم الدفاع والهجوم الأخلاقي.",
+                steps: [
+                    { name: "الشبكات", tech: "TCP/IP, HTTP/S, DNS" },
+                    { name: "أنظمة التشغيل", tech: "Linux Mastery & Shell Scripting" },
+                    { name: "Ethical Hacking", tech: "Burp Suite, Metasploit" },
+                    { name: "SOC", tech: "Monitoring & Incident Response" }
+                ],
+                icon: "shield-alert",
+                color: "text-emerald-400"
+            }
+        };
+
+        // UI Toggle Details
+        let currentActive = null;
+        window.toggleDetails = (key) => {
+            const panel = document.getElementById('path-details');
+            const inner = document.getElementById('inner-content');
+            
+            if (currentActive === key) {
+                panel.classList.remove('active');
+                currentActive = null;
+                return;
+            }
+
+            const data = PATH_DATA[key];
+            inner.innerHTML = `
+                <div class="flex flex-col lg:flex-row gap-16 items-center">
+                    <div class="lg:w-1/2">
+                        <div class="flex items-center gap-4 mb-8">
+                            <i data-lucide="${data.icon}" class="w-10 h-10 ${data.color}"></i>
+                            <h3 class="text-4xl font-black text-white">${data.title}</h3>
+                        </div>
+                        <p class="text-gray-400 text-lg mb-12 font-medium">${data.desc}</p>
+                        
+                        <div class="space-y-8">
+                            ${data.steps.map((step, idx) => `
+                                <div class="flex gap-6 items-center group">
+                                    <div class="w-10 h-10 bg-white/5 rounded-full flex items-center justify-center text-xs font-black text-gray-500 border border-white/10 group-hover:bg-cyan-500 group-hover:text-white transition">
+                                        ${idx + 1}
+                                    </div>
+                                    <div>
+                                        <h5 class="font-black text-white mb-1">${step.name}</h5>
+                                        <p class="text-gray-500 text-xs fira">${step.tech}</p>
+                                    </div>
+                                </div>
+                            `).join('')}
+                        </div>
+                        
+                        <button class="mt-16 bg-white text-black px-10 py-4 rounded-xl font-black text-sm hover:bg-cyan-400 transition">ابدأ هذه الخطة مجاناً</button>
+                    </div>
+                    <div class="lg:w-1/2">
+                        <div class="bg-black/50 p-10 rounded-[3rem] border border-white/5 animate-pulse">
+                            <i data-lucide="map" class="w-32 h-32 text-gray-800 mx-auto"></i>
+                        </div>
+                    </div>
+                </div>
+            `;
+
+            panel.classList.add('active');
+            currentActive = key;
+            lucide.createIcons();
+            
+            // Scroll to view
+            setTimeout(() => {
+                panel.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            }, 100);
+        };
+
+        // AI Mentor Feature
+        window.askCodeAI = async () => {
+            const input = document.getElementById('ai-input');
+            const response = document.getElementById('ai-response');
+            const loading = document.getElementById('ai-loading');
+            
+            if (!input.value.trim()) return;
+
+            const userPrompt = input.value;
+            input.value = "";
+            response.classList.add('opacity-40');
+            loading.classList.remove('hidden');
+
+            try {
+                const ai = new GoogleGenAI({ apiKey: 'process.env.API_KEY' });
+                const result = await ai.models.generateContent({
+                    model: "gemini-3-flash-preview",
+                    contents: `أنت خبير برمجي ومعلم في منصة "CodeNivex".
+                    أجب على هذا الطلب البرمجي: "${userPrompt}".
+                    التعليمات:
+                    1. اشرح المفهوم ببساطة وبطريقة تقنية محترفة.
+                    2. إذا كان هناك كود، ضعه في قالب مخصص (markdown).
+                    3. استخدم اللغة العربية بأسلوب "سايبربنك" تقني.
+                    4. اجعل الإجابة مفصلة ولكن منظمة.`
+                });
+                
+                response.innerText = result.text;
+            } catch (err) {
+                response.innerText = "عذراً، الخادم البرمجي مشغول حالياً بتحليل البيانات الضخمة. جرب لاحقاً أو اسألني عن أساسيات لغة معينة.";
+            } finally {
+                loading.classList.add('hidden');
+                response.classList.remove('opacity-40');
+            }
+        };
+
+        // Enter key for AI
+        document.getElementById('ai-input').addEventListener('keypress', (e) => {
+            if (e.key === 'Enter') askCodeAI();
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Blogs | CodeVision</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- نفس ستايل الموقع -->
+    <link rel="stylesheet" href="styles.css">
+
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: linear-gradient(135deg, #071c49, #0e2c6e, #3d1f8d, #6a2caf);
+            color: #fff;
+        }
+
+        .policy-container {
+            max-width: 1100px;
+            margin: 80px auto;
+            padding: 40px;
+            background: rgba(255,255,255,0.08);
+            border-radius: 20px;
+            backdrop-filter: blur(10px);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.35);
+        }
+
+        .policy-container h1 {
+            text-align: center;
+            font-size: 36px;
+            margin-bottom: 10px;
+        }
+
+        .policy-container .subtitle {
+            text-align: center;
+            font-size: 16px;
+            opacity: 0.85;
+            margin-bottom: 50px;
+        }
+
+        .blogs-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 25px;
+        }
+
+        .blog-card {
+            background: rgba(255,255,255,0.1);
+            border-radius: 18px;
+            padding: 22px;
+            box-shadow: 0 6px 20px rgba(0,0,0,0.3);
+            transition: 0.3s;
+        }
+
+        .blog-card:hover {
+            transform: translateY(-6px);
+        }
+
+        .blog-card h2 {
+            font-size: 20px;
+            color: #d9b6ff;
+            margin-bottom: 10px;
+        }
+
+        .blog-card p {
+            font-size: 15px;
+            line-height: 1.7;
+            opacity: 0.9;
+        }
+
+        .blog-card .read-more {
+            display: inline-block;
+            margin-top: 15px;
+            color: #bfa4ff;
+            font-weight: bold;
+            text-decoration: underline;
+        }
+
+        .back-home {
+            display: inline-block;
+            margin-top: 50px;
+            padding: 12px 26px;
+            border-radius: 30px;
+            background: linear-gradient(135deg, #8a1cb8, #4c4cff);
+            color: #fff;
+            text-decoration: none;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+
+        .back-home:hover {
+            opacity: 0.85;
+            transform: translateY(-2px);
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="policy-container">
+
+    <h1>Our Blog</h1>
+    <p class="subtitle">
+        Insights, tips, and updates from the CodeVision team
+    </p>
+
+    <div class="blogs-grid">
+
+        <div class="blog-card">
+            <h2>How to Start a Successful Web Project</h2>
+            <p>
+                Learn the essential steps needed to plan, design,
+                and launch a professional website.
+            </p>
+       
+        </div>
+
+        <div class="blog-card">
+            <h2>Why UI/UX Design Matters</h2>
+            <p>
+                Discover how great user experience can increase
+                engagement and boost conversions.
+            </p>
+       
+        </div>
+
+        <div class="blog-card">
+            <h2>Frontend vs Backend Development</h2>
+            <p>
+                Understand the differences between frontend and
+                backend and why both are essential.
+            </p>
+     
+        </div>
+
+        <div class="blog-card">
+            <h2>Top Web Development Trends in 2025</h2>
+            <p>
+                Explore the latest technologies and trends shaping
+                the future of web development.
+            </p>
+ 
+        </div>
+
+    </div>
+
+    <a href="index.html" class="back-home">← Back to Home</a>
+
+</div>
+
+</body>
+</html>

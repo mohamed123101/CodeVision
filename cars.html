@@ -1,0 +1,450 @@
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>أوتو زون | AutoZone - صالة عرض السيارات الرقمية</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;900&family=Exo+2:wght@700;900&display=swap" rel="stylesheet">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        :root {
+            --car-blue: #1e3a8a;
+            --car-silver: #f1f5f9;
+            --car-gold: #b45309;
+            --car-dark: #0f172a;
+        }
+        body { 
+            font-family: 'Cairo', sans-serif; 
+            background-color: var(--car-silver);
+            color: var(--car-dark);
+            scroll-behavior: smooth;
+        }
+        .exo { font-family: 'Exo 2', sans-serif; }
+        
+        .glass-nav {
+            background: rgba(255, 255, 255, 0.9);
+            backdrop-filter: blur(15px);
+            border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+        }
+
+        .car-card {
+            background: white;
+            border-radius: 2rem;
+            transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+            border: 1px solid #e2e8f0;
+            overflow: hidden;
+        }
+        .car-card:hover {
+            transform: translateY(-15px) scale(1.02);
+            box-shadow: 0 25px 50px -12px rgba(30, 58, 138, 0.15);
+            border-color: var(--car-blue);
+        }
+
+        .hero-overlay {
+            background: linear-gradient(to left, rgba(15, 23, 42, 0.8), transparent);
+        }
+
+        .spec-tag {
+            background: #f8fafc;
+            padding: 6px 12px;
+            border-radius: 10px;
+            font-size: 0.75rem;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            gap: 4px;
+        }
+
+        .filter-btn {
+            transition: all 0.3s;
+            border: 1px solid #e2e8f0;
+        }
+        .filter-btn.active {
+            background-color: var(--car-blue);
+            color: white;
+            border-color: var(--car-blue);
+        }
+
+        .calc-input {
+            background: #f1f5f9;
+            border: 2px solid transparent;
+            transition: all 0.3s;
+        }
+        .calc-input:focus {
+            border-color: var(--car-blue);
+            background: white;
+            outline: none;
+        }
+
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: #f1f5f9; }
+        ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 10px; }
+        ::-webkit-scrollbar-thumb:hover { background: var(--car-blue); }
+
+        @keyframes slideIn {
+            from { transform: translateX(50px); opacity: 0; }
+            to { transform: translateX(0); opacity: 1; }
+        }
+        .animate-slide { animation: slideIn 0.8s ease-out forwards; }
+    </style>
+</head>
+<body>
+
+    <!-- Navigation -->
+    <nav class="fixed top-0 w-full z-50 glass-nav py-4">
+        <div class="container mx-auto px-6 flex justify-between items-center">
+            <div class="flex items-center gap-12">
+                <div class="flex items-center gap-2 cursor-pointer" onclick="location.reload()">
+                    <div class="w-12 h-12 bg-blue-900 rounded-xl flex items-center justify-center text-white shadow-lg shadow-blue-900/20">
+                        <i data-lucide="car-front"></i>
+                    </div>
+                    <span class="text-3xl font-black exo tracking-tighter text-blue-900">AUTO<span class="text-gray-400">ZONE</span></span>
+                </div>
+                <div class="hidden lg:flex items-center gap-8 text-sm font-bold text-slate-500">
+                    <a href="#inventory" class="hover:text-blue-900 transition">المخزون</a>
+                    <a href="#sell" class="hover:text-blue-900 transition">بع سيارتك</a>
+                    <a href="#calculator" class="hover:text-blue-900 transition">حاسبة التمويل</a>
+                    <a href="#ai-finder" class="hover:text-blue-900 transition">المساعد الذكي</a>
+                </div>
+            </div>
+            <div class="flex items-center gap-4">
+                <div class="relative hidden md:block">
+                    <input type="text" placeholder="ابحث عن سيارة أحلامك..." class="bg-slate-100 border-none rounded-full py-2.5 px-10 text-sm focus:ring-2 ring-blue-900 outline-none w-64 transition-all">
+                    <i data-lucide="search" class="absolute right-4 top-1/2 -translate-y-1/2 w-4 h-4 text-slate-400"></i>
+                </div>
+                <button class="bg-blue-900 text-white px-8 py-2.5 rounded-full font-black text-sm hover:bg-slate-800 transition shadow-lg shadow-blue-900/20">دخول</button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="relative h-screen flex items-center overflow-hidden">
+        <div class="absolute inset-0">
+            <img src="https://images.unsplash.com/photo-1503376780353-7e6692767b70?q=80&w=2000" class="w-full h-full object-cover">
+            <div class="absolute inset-0 hero-overlay"></div>
+        </div>
+        
+        <div class="container mx-auto px-6 relative z-10">
+            <div class="max-w-3xl animate-slide">
+                <div class="inline-flex items-center gap-2 bg-blue-600/20 backdrop-blur-md text-blue-100 px-4 py-2 rounded-full mb-8 border border-white/10">
+                    <i data-lucide="sparkles" class="w-4 h-4"></i>
+                    <span class="text-[11px] font-black uppercase tracking-widest">مجموعة 2025 وصلت الآن</span>
+                </div>
+                <h1 class="text-7xl lg:text-9xl font-black mb-10 leading-none text-white exo tracking-tighter">
+                    قيادة <br> <span class="text-transparent bg-clip-text bg-gradient-to-r from-blue-400 to-white">بلا حدود.</span>
+                </h1>
+                <p class="text-gray-300 text-xl lg:text-2xl max-w-xl mb-12 font-medium leading-relaxed">
+                    اكتشف أفخم السيارات العالمية بأفضل الأسعار. نوفر لك تجربة شراء فريدة تجمع بين الرفاهية والأمان والذكاء.
+                </p>
+                <div class="flex flex-wrap gap-6">
+                    <button onclick="document.getElementById('inventory').scrollIntoView()" class="bg-white text-blue-900 px-12 py-5 rounded-2xl font-black text-lg hover:bg-blue-400 hover:text-white transition-all shadow-2xl flex items-center gap-3">
+                        تصفح السيارات <i data-lucide="chevron-left"></i>
+                    </button>
+                    <button class="bg-transparent text-white px-12 py-5 rounded-2xl font-black text-lg border border-white/20 hover:bg-white/10 transition">
+                        حجز موعد فحص
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Quick Search Bar Overlay -->
+        <div class="absolute bottom-10 left-1/2 -translate-x-1/2 w-full max-w-5xl px-6 hidden lg:block">
+            <div class="bg-white/80 backdrop-blur-2xl p-6 rounded-[2.5rem] shadow-2xl border border-white grid grid-cols-4 gap-4">
+                <div class="space-y-1">
+                    <label class="text-[10px] font-black text-slate-400 uppercase tracking-widest px-4">الماركة</label>
+                    <select class="w-full bg-transparent p-4 font-bold outline-none cursor-pointer"><option>الكل</option><option>مرسيدس</option><option>بي إم دبليو</option><option>تسلا</option></select>
+                </div>
+                <div class="space-y-1 border-r border-slate-200">
+                    <label class="text-[10px] font-black text-slate-400 uppercase tracking-widest px-4">نوع السيارة</label>
+                    <select class="w-full bg-transparent p-4 font-bold outline-none cursor-pointer"><option>SUV</option><option>سيدان</option><option>رياضية</option><option>كهربائية</option></select>
+                </div>
+                <div class="space-y-1 border-r border-slate-200">
+                    <label class="text-[10px] font-black text-slate-400 uppercase tracking-widest px-4">نطاق السعر</label>
+                    <select class="w-full bg-transparent p-4 font-bold outline-none cursor-pointer"><option>أقل من 50ألف $</option><option>50ألف - 100ألف $</option><option>+100ألف $</option></select>
+                </div>
+                <button class="bg-blue-900 text-white rounded-[1.5rem] font-black hover:bg-black transition">بحث متقدم</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Main Inventory Section -->
+    <section id="inventory" class="py-32 container mx-auto px-6">
+        <div class="flex flex-col md:flex-row items-end justify-between mb-20 gap-8">
+            <div>
+                <h2 class="text-5xl font-black mb-4">المخزون <span class="text-blue-900">الحالي</span></h2>
+                <p class="text-slate-500 font-bold max-w-xl">اختر من بين مئات السيارات المتوفرة في صالات عرضنا حول المملكة.</p>
+            </div>
+            <div class="flex bg-white p-1.5 rounded-2xl border border-slate-200 shadow-sm" id="category-filters">
+                <button class="filter-btn active px-8 py-3 rounded-xl font-bold text-sm" data-cat="all">الكل</button>
+                <button class="filter-btn px-8 py-3 rounded-xl font-bold text-sm" data-cat="luxury">فاخرة</button>
+                <button class="filter-btn px-8 py-3 rounded-xl font-bold text-sm" data-cat="electric">كهربائية</button>
+                <button class="filter-btn px-8 py-3 rounded-xl font-bold text-sm" data-cat="sport">رياضية</button>
+            </div>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-12" id="cars-grid">
+            <!-- Cars injected by JS -->
+        </div>
+    </section>
+
+    <!-- AI Car Finder -->
+    <section id="ai-finder" class="py-32 bg-slate-900 text-white rounded-[4rem] mx-6 lg:mx-20 mb-32 relative overflow-hidden">
+        <div class="absolute top-0 right-0 w-96 h-96 bg-blue-600/20 blur-[100px] rounded-full"></div>
+        <div class="container mx-auto px-6 relative z-10 flex flex-col lg:flex-row items-center gap-20">
+            <div class="lg:w-1/2">
+                <div class="w-16 h-16 bg-blue-600 rounded-2xl flex items-center justify-center mb-10 shadow-2xl">
+                    <i data-lucide="bot" class="w-8 h-8 text-white"></i>
+                </div>
+                <h2 class="text-5xl lg:text-6xl font-black mb-8 leading-tight">مستشارك <br> <span class="text-blue-400">الذكي (AutoBot)</span></h2>
+                <p class="text-slate-400 text-xl mb-12 font-medium">لا تعرف أي سيارة تختار؟ أخبرني عن ميزانيتك، عدد أفراد عائلتك، وطبيعة استخدامك (مدينة/سفر)، وسأقترح عليك الأفضل فوراً.</p>
+                
+                <div class="bg-white/5 backdrop-blur-xl border border-white/10 p-10 rounded-[3rem] mb-10">
+                    <div id="ai-response" class="text-slate-200 font-bold leading-relaxed text-lg italic">"أهلاً بك! أنا هنا لأساعدك في العثور على سيارة أحلامك."</div>
+                    <div id="ai-loading" class="hidden flex gap-2 mt-4">
+                        <span class="w-3 h-3 bg-blue-500 rounded-full animate-bounce"></span>
+                        <span class="w-3 h-3 bg-blue-500 rounded-full animate-bounce [animation-delay:0.2s]"></span>
+                        <span class="w-3 h-3 bg-blue-500 rounded-full animate-bounce [animation-delay:0.4s]"></span>
+                    </div>
+                </div>
+                
+                <div class="relative">
+                    <input type="text" id="ai-input" placeholder="مثال: أحتاج سيارة عائلية بحدود 40 ألف دولار موفرة للوقود..." class="w-full bg-slate-800 border border-slate-700 text-white p-8 rounded-3xl pr-20 outline-none focus:border-blue-500 transition-all font-bold text-lg">
+                    <button onclick="askAutoAI()" class="absolute left-4 top-4 bottom-4 bg-blue-600 text-white px-10 rounded-2xl hover:bg-white hover:text-blue-900 transition-all font-black text-xl">حلل احتياجاتي</button>
+                </div>
+            </div>
+            
+            <div class="lg:w-1/2 relative">
+                <img src="https://images.unsplash.com/photo-1617788138017-80ad40651399?q=80&w=800" class="rounded-[4rem] shadow-2xl border-4 border-white/10 rotate-2">
+                <div class="absolute -bottom-10 -left-10 bg-white p-10 rounded-3xl shadow-2xl text-blue-900 animate-bounce">
+                    <div class="text-5xl font-black exo">99%</div>
+                    <div class="text-[10px] font-bold uppercase tracking-widest">نسبة رضا العملاء</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Financing Calculator -->
+    <section id="calculator" class="py-32 container mx-auto px-6">
+        <div class="bg-white rounded-[3rem] p-12 lg:p-24 shadow-2xl border border-slate-100 grid lg:grid-cols-2 gap-20">
+            <div>
+                <h3 class="text-4xl font-black mb-8">حاسبة <span class="text-blue-900">الأقساط</span></h3>
+                <p class="text-slate-500 font-bold mb-12">خطط لميزانيتك بسهولة. أدخل بيانات السيارة وسنحسب لك القسط الشهري التقريبي.</p>
+                
+                <div class="space-y-8">
+                    <div class="space-y-2">
+                        <label class="text-xs font-black text-slate-400 uppercase tracking-widest px-4">سعر السيارة ($)</label>
+                        <input type="number" id="calc-price" value="50000" class="w-full p-6 rounded-2xl calc-input font-black text-xl">
+                    </div>
+                    <div class="grid grid-cols-2 gap-6">
+                        <div class="space-y-2">
+                            <label class="text-xs font-black text-slate-400 uppercase tracking-widest px-4">الدفعة المقدمة ($)</label>
+                            <input type="number" id="calc-down" value="10000" class="w-full p-6 rounded-2xl calc-input font-black text-xl">
+                        </div>
+                        <div class="space-y-2">
+                            <label class="text-xs font-black text-slate-400 uppercase tracking-widest px-4">مدة التمويل (سنوات)</label>
+                            <select id="calc-years" class="w-full p-6 rounded-2xl calc-input font-black text-xl">
+                                <option value="1">سنة واحدة</option>
+                                <option value="3">3 سنوات</option>
+                                <option value="5" selected>5 سنوات</option>
+                            </select>
+                        </div>
+                    </div>
+                    <button onclick="calculateFinance()" class="w-full bg-blue-900 text-white py-6 rounded-2xl font-black text-xl hover:bg-black transition shadow-xl shadow-blue-900/10">احسب القسط</button>
+                </div>
+            </div>
+            
+            <div class="bg-blue-900 rounded-[3rem] p-12 text-white flex flex-col justify-center items-center text-center">
+                <div class="w-20 h-20 bg-white/10 rounded-full flex items-center justify-center mb-10">
+                    <i data-lucide="calculator" class="w-10 h-10"></i>
+                </div>
+                <h4 class="text-xl font-bold mb-4">قسطك الشهري المتوقع</h4>
+                <div class="text-7xl font-black exo mb-4" id="monthly-result">$850</div>
+                <p class="text-blue-300 text-sm font-bold">بمعدل فائدة سنوي 4.5% شامل التأمين</p>
+                <div class="mt-12 pt-12 border-t border-white/10 w-full text-xs text-blue-200">
+                    * هذه الحسابات تقريبية وتعتمد على السجل الائتماني وشروط البنك الممول.
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-slate-950 py-32 border-t border-slate-900">
+        <div class="container mx-auto px-6">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-20 mb-24 text-white">
+                <div class="col-span-1 md:col-span-1">
+                    <div class="flex items-center gap-2 mb-10">
+                        <div class="w-10 h-10 bg-blue-600 rounded-xl flex items-center justify-center">
+                            <i data-lucide="car-front"></i>
+                        </div>
+                        <span class="text-2xl font-black exo tracking-tighter">AUTO<span class="text-gray-500">ZONE</span></span>
+                    </div>
+                    <p class="text-slate-500 font-medium leading-relaxed">أكبر شبكة لبيع السيارات في الشرق الأوسط. نلتزم بالشفافية والجودة لضمان أفضل تجربة لعملائنا.</p>
+                </div>
+                <div>
+                    <h6 class="text-white font-black mb-8 uppercase tracking-widest text-xs">روابط سريعة</h6>
+                    <ul class="space-y-4 text-slate-500 font-bold text-sm">
+                        <li><a href="#" class="hover:text-blue-400 transition">كل السيارات</a></li>
+                        <li><a href="#" class="hover:text-blue-400 transition">السيارات الكهربائية</a></li>
+                        <li><a href="#" class="hover:text-blue-400 transition">تقييم سيارتك</a></li>
+                        <li><a href="#" class="hover:text-blue-400 transition">تجارب القيادة</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h6 class="text-white font-black mb-8 uppercase tracking-widest text-xs">خدمة العملاء</h6>
+                    <ul class="space-y-4 text-slate-500 font-bold text-sm">
+                        <li><a href="#" class="hover:text-blue-400 transition">التمويل والقروض</a></li>
+                        <li><a href="#" class="hover:text-blue-400 transition">مركز الصيانة</a></li>
+                        <li><a href="#" class="hover:text-blue-400 transition">سياسة الضمان</a></li>
+                        <li><a href="#" class="hover:text-blue-400 transition">الأسئلة الشائعة</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h6 class="text-white font-black mb-8 uppercase tracking-widest text-xs">اتصل بنا</h6>
+                    <p class="text-slate-500 text-sm mb-6 font-bold">اشترك ليصلك تنبيه عند وصول سيارات جديدة.</p>
+                    <div class="flex gap-2">
+                        <input type="email" placeholder="بريدك الإلكتروني" class="bg-slate-900 border border-slate-800 p-4 rounded-xl flex-grow outline-none focus:border-blue-600">
+                        <button class="bg-blue-600 p-4 rounded-xl hover:bg-white transition text-white hover:text-blue-900"><i data-lucide="mail"></i></button>
+                    </div>
+                </div>
+            </div>
+            <div class="pt-12 border-t border-slate-900 text-center text-slate-600 text-[10px] font-bold uppercase tracking-[0.2em] exo">
+                © 2025 AUTOZONE PREMIUM AUTOMOTIVE GROUP. ALL RIGHTS RESERVED.
+            </div>
+        </div>
+    </footer>
+
+    <!-- JavaScript -->
+    <script type="importmap">
+    {
+      "imports": {
+        "@google/genai": "https://esm.sh/@google/genai@^1.37.0"
+      }
+    }
+    </script>
+    <script type="module">
+        import { GoogleGenAI } from "@google/genai";
+
+        // Car Database
+        const CARS = [
+            { id: 1, name: "Mercedes-Benz G-Class", cat: "luxury", price: "180,000", year: "2024", engine: "V8 4.0L", km: "0 km", img: "https://images.unsplash.com/photo-1520031441872-265e4ff70366?w=800" },
+            { id: 2, name: "Tesla Model S Plaid", cat: "electric", price: "95,000", year: "2025", engine: "Electric", km: "0 km", img: "https://images.unsplash.com/photo-1560958089-b8a1929cea89?w=800" },
+            { id: 3, name: "Porsche 911 GT3", cat: "sport", price: "210,000", year: "2024", engine: "Flat-6 4.0L", km: "1,200 km", img: "https://images.unsplash.com/photo-1503376780353-7e6692767b70?w=800" },
+            { id: 4, name: "BMW X7 M60i", cat: "luxury", price: "115,000", year: "2025", engine: "V8 4.4L", km: "0 km", img: "https://images.unsplash.com/photo-1555215695-3004980ad54e?w=800" },
+            { id: 5, name: "Audi RS e-tron GT", cat: "electric", price: "120,000", year: "2024", engine: "Electric", km: "500 km", img: "https://images.unsplash.com/photo-1614200187524-dc4b892acf16?w=800" },
+            { id: 6, name: "Range Rover Autobiography", cat: "luxury", price: "165,000", year: "2025", engine: "V8 4.4L", km: "0 km", img: "https://images.unsplash.com/photo-1627230485011-85b467ec5018?w=800" }
+        ];
+
+        // Init Lucide
+        lucide.createIcons();
+
+        // Render Cars
+        function renderCars(filter = 'all') {
+            const grid = document.getElementById('cars-grid');
+            const filtered = filter === 'all' ? CARS : CARS.filter(c => c.cat === filter);
+            
+            grid.innerHTML = filtered.map(c => `
+                <div class="car-card group animate-in fade-in slide-in-from-bottom duration-500">
+                    <div class="h-64 relative overflow-hidden">
+                        <img src="${c.img}" class="w-full h-full object-cover group-hover:scale-110 transition duration-700">
+                        <div class="absolute top-6 left-6 bg-blue-900 text-white px-4 py-1.5 rounded-xl font-black text-[10px] uppercase tracking-widest">${c.cat}</div>
+                        <div class="absolute bottom-6 right-6 bg-white/90 backdrop-blur text-blue-900 px-5 py-2 rounded-2xl font-black text-lg exo shadow-xl">$${c.price}</div>
+                    </div>
+                    <div class="p-10">
+                        <div class="flex items-center gap-2 text-slate-400 text-[10px] font-black uppercase tracking-widest mb-4">
+                            <i data-lucide="calendar" class="w-3 h-3"></i> موديل ${c.year}
+                        </div>
+                        <h4 class="text-2xl font-black mb-8 group-hover:text-blue-900 transition">${c.name}</h4>
+                        <div class="grid grid-cols-2 gap-4 mb-10">
+                            <div class="spec-tag"><i data-lucide="gauge" class="w-3.5 h-3.5"></i> ${c.km}</div>
+                            <div class="spec-tag"><i data-lucide="zap" class="w-3.5 h-3.5"></i> ${c.engine}</div>
+                        </div>
+                        <button class="w-full bg-slate-100 text-blue-900 py-4 rounded-2xl font-black text-sm hover:bg-blue-900 hover:text-white transition flex items-center justify-center gap-3">
+                            عرض كامل المواصفات <i data-lucide="arrow-left" class="w-4 h-4"></i>
+                        </button>
+                    </div>
+                </div>
+            `).join('');
+            lucide.createIcons();
+        }
+
+        // Filtering Logic
+        document.querySelectorAll('.filter-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+                btn.classList.add('active');
+                renderCars(btn.dataset.cat);
+            });
+        });
+
+        // Finance Calculation
+        window.calculateFinance = () => {
+            const price = parseFloat(document.getElementById('calc-price').value);
+            const down = parseFloat(document.getElementById('calc-down').value);
+            const years = parseInt(document.getElementById('calc-years').value);
+            const resultDisplay = document.getElementById('monthly-result');
+
+            if (isNaN(price) || isNaN(down) || price <= down) {
+                alert("يرجى التأكد من إدخال مبالغ صحيحة.");
+                return;
+            }
+
+            const principal = price - down;
+            const interestRate = 0.045 / 12; // 4.5% annual
+            const payments = years * 12;
+            
+            const monthly = (principal * interestRate * Math.pow(1 + interestRate, payments)) / (Math.pow(1 + interestRate, payments) - 1);
+            
+            resultDisplay.innerText = `$${Math.round(monthly).toLocaleString()}`;
+            resultDisplay.classList.add('animate-pulse');
+            setTimeout(() => resultDisplay.classList.remove('animate-pulse'), 1000);
+        };
+
+        // AI Assistant Feature
+        window.askAutoAI = async () => {
+            const input = document.getElementById('ai-input');
+            const response = document.getElementById('ai-response');
+            const loading = document.getElementById('ai-loading');
+            
+            if (!input.value.trim()) return;
+
+            const userPrompt = input.value;
+            input.value = "";
+            response.classList.add('opacity-40');
+            loading.classList.remove('hidden');
+
+            try {
+                const ai = new GoogleGenAI({ apiKey: 'process.env.API_KEY' });
+                const result = await ai.models.generateContent({
+                    model: "gemini-3-flash-preview",
+                    contents: `أنت خبير سيارات عالمي ومستشار في صالة عرض "أوتو زون". 
+                    أجب على طلب العميل التالي: "${userPrompt}".
+                    التعليمات:
+                    1. كن محترفاً وودوداً جداً.
+                    2. اقترح سيارات محددة (مثل تويوتا كامري، مرسيدس، تسلا) بناءً على ما طلبه.
+                    3. اذكر مميزات وعيوب الخيارات المقترحة.
+                    4. تحدث باللغة العربية بأسلوب فخم ومقنع.
+                    5. اجعل الإجابة مختصرة ومركزة.`
+                });
+                
+                response.innerText = result.text;
+            } catch (err) {
+                response.innerText = "عذراً، نظام التحليل منشغل حالياً بجدولة مواعيد القيادة. بشكل عام، إذا كنت تبحث عن سيارة عائلية اقتصادية، ننصح بـ تويوتا راف 4 أو هيونداي توسان.";
+            } finally {
+                loading.classList.add('hidden');
+                response.classList.remove('opacity-40');
+            }
+        };
+
+        // Init
+        renderCars();
+        document.getElementById('ai-input').addEventListener('keypress', (e) => {
+            if (e.key === 'Enter') askAutoAI();
+        });
+    </script>
+</body>
+</html>

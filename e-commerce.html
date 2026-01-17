@@ -1,0 +1,478 @@
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>إليت ستور | EliteStore - وجهة التسوق العالمية</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;900&family=Playfair+Display:wght@700;900&display=swap" rel="stylesheet">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        :root {
+            --elite-gold: #c5a059;
+            --elite-dark: #121212;
+            --elite-gray: #f4f4f7;
+        }
+        body { 
+            font-family: 'Cairo', sans-serif; 
+            background-color: white;
+            color: var(--elite-dark);
+            scroll-behavior: smooth;
+        }
+        .playfair { font-family: 'Playfair Display', serif; }
+        
+        .nav-blur {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid rgba(0,0,0,0.05);
+        }
+
+        .product-card {
+            background: white;
+            border-radius: 1.5rem;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            border: 1px solid #f0f0f0;
+        }
+        .product-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 30px 60px -15px rgba(0,0,0,0.08);
+            border-color: var(--elite-gold);
+        }
+
+        .mega-menu {
+            display: none;
+            position: absolute;
+            top: 100%;
+            right: 0;
+            width: 100vw;
+            background: white;
+            box-shadow: 0 40px 80px rgba(0,0,0,0.1);
+            z-index: 1000;
+        }
+        .nav-item:hover .mega-menu { display: block; }
+
+        .ai-chat-gradient {
+            background: linear-gradient(135deg, #121212 0%, #2c2c2c 100%);
+        }
+
+        .cart-badge {
+            background: var(--elite-gold);
+            color: white;
+            font-size: 10px;
+            font-weight: 900;
+            width: 18px;
+            height: 18px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            position: absolute;
+            top: -5px;
+            right: -5px;
+        }
+
+        .scroll-hide::-webkit-scrollbar { display: none; }
+        
+        @keyframes float {
+            0% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+            100% { transform: translateY(0px); }
+        }
+        .animate-float { animation: float 4s ease-in-out infinite; }
+    </style>
+</head>
+<body class="selection:bg-yellow-100">
+
+    <!-- Top Notice -->
+    <div class="bg-black text-white py-2.5 text-center text-[11px] font-bold uppercase tracking-[0.2em]">
+        شحن مجاني للطلبات الأكثر من 500 ريال • استمتع بخصم 15% باستخدام كود ELITE15
+    </div>
+
+    <!-- Navigation -->
+    <nav class="sticky top-0 z-50 nav-blur h-24 flex items-center">
+        <div class="w-full px-6 lg:px-12 flex justify-between items-center">
+            <div class="flex items-center gap-12">
+                <!-- Logo -->
+                <div class="flex items-center gap-2 cursor-pointer" onclick="location.reload()">
+                    <div class="w-10 h-10 bg-black rounded-full flex items-center justify-center text-white">
+                        <i data-lucide="shield-check" class="w-6 h-6"></i>
+                    </div>
+                    <span class="text-3xl font-black playfair tracking-tighter uppercase">Elite<span class="text-amber-600">Store</span></span>
+                </div>
+
+                <!-- Main Menu -->
+                <div class="hidden lg:flex items-center gap-10 text-sm font-black uppercase tracking-widest text-gray-500">
+                    <div class="nav-item relative py-8 cursor-pointer hover:text-black">
+                        الموضة
+                        <div class="mega-menu p-12 grid grid-cols-4 gap-12 border-t">
+                            <div class="space-y-4">
+                                <h6 class="text-black font-black">رجالي</h6>
+                                <ul class="space-y-2 text-gray-400"><li>قمصان</li><li>بدلات فاخرة</li><li>أحذية</li></ul>
+                            </div>
+                            <div class="space-y-4">
+                                <h6 class="text-black font-black">حريمي</h6>
+                                <ul class="space-y-2 text-gray-400"><li>فساتين</li><li>حقائب يد</li><li>إكسسوارات</li></ul>
+                            </div>
+                            <div class="space-y-4">
+                                <h6 class="text-black font-black">الأطفال</h6>
+                                <ul class="space-y-2 text-gray-400"><li>أزياء مدرسية</li><li>ألعاب</li></ul>
+                            </div>
+                            <div><img src="https://images.unsplash.com/photo-1441984904996-e0b6ba687e04?w=400" class="rounded-2xl"></div>
+                        </div>
+                    </div>
+                    <a href="#electronics" class="hover:text-black transition">الإلكترونيات</a>
+                    <a href="#home" class="hover:text-black transition">المنزل والذكور</a>
+                    <a href="#beauty" class="hover:text-black transition">الجمال</a>
+                </div>
+            </div>
+
+            <!-- Nav Actions -->
+            <div class="flex items-center gap-6">
+                <div class="relative hidden md:block">
+                    <input type="text" placeholder="ماذا تبحث عنه اليوم؟" class="bg-gray-100 border-none rounded-full py-3 px-12 text-sm focus:ring-1 ring-amber-600 outline-none w-80 transition-all font-bold">
+                    <i data-lucide="search" class="absolute right-5 top-1/2 -translate-y-1/2 w-4 h-4 text-gray-400"></i>
+                </div>
+                <div class="flex items-center gap-4">
+                    <button class="p-2.5 hover:bg-gray-50 rounded-full transition"><i data-lucide="heart"></i></button>
+                    <button onclick="toggleCart()" class="p-2.5 hover:bg-gray-50 rounded-full transition relative">
+                        <i data-lucide="shopping-bag"></i>
+                        <span id="cart-count" class="cart-badge">0</span>
+                    </button>
+                    <button class="p-2.5 hover:bg-gray-50 rounded-full transition"><i data-lucide="user"></i></button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <header class="relative h-[85vh] w-full overflow-hidden bg-gray-50">
+        <div class="absolute inset-0 flex">
+            <div class="w-1/2 h-full bg-white flex flex-col justify-center px-6 lg:px-24 z-10">
+                <div class="animate-in fade-in slide-in-from-right duration-1000">
+                    <h5 class="text-amber-600 font-black uppercase tracking-[0.4em] mb-6 text-xs">مجموعة صيف 2025</h5>
+                    <h1 class="text-7xl lg:text-9xl font-black leading-[0.9] mb-10 playfair">الرقي <br>في كل <span class="italic underline decoration-amber-100">تفصيلة.</span></h1>
+                    <p class="text-gray-400 text-xl max-w-xl mb-12 font-medium leading-relaxed">اكتشف التشكيلة الجديدة من الأزياء والإلكترونيات الفاخرة التي تم اختيارها بعناية لتناسب أسلوب حياتك المتميز.</p>
+                    <div class="flex gap-6">
+                        <button class="bg-black text-white px-12 py-5 rounded-full font-black text-lg hover:bg-amber-600 transition-all flex items-center gap-3">
+                            تسوق الآن <i data-lucide="arrow-left"></i>
+                        </button>
+                        <button class="bg-white border border-gray-200 text-black px-12 py-5 rounded-full font-black text-lg hover:bg-gray-50 transition">
+                            كتالوج المجموعة
+                        </button>
+                    </div>
+                </div>
+            </div>
+            <div class="w-1/2 h-full relative">
+                <img src="https://images.unsplash.com/photo-1490481651871-ab68de25d43d?q=80&w=2000" class="w-full h-full object-cover">
+                <div class="absolute inset-0 bg-gradient-to-r from-white via-transparent to-transparent"></div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Brands Scroll -->
+    <section class="py-12 border-b border-gray-100">
+        <div class="w-full px-6 flex flex-wrap justify-between items-center opacity-30 grayscale hover:grayscale-0 transition duration-1000">
+            <span class="text-3xl font-black playfair">ROLEX</span>
+            <span class="text-3xl font-black playfair">GUCCI</span>
+            <span class="text-3xl font-black playfair">APPLE</span>
+            <span class="text-3xl font-black playfair">SONY</span>
+            <span class="text-3xl font-black playfair">CHANEL</span>
+            <span class="text-3xl font-black playfair">TESLA</span>
+        </div>
+    </section>
+
+    <!-- AI Shopping Assistant (Integrated) -->
+    <section class="py-24 w-full px-6 lg:px-12">
+        <div class="ai-chat-gradient rounded-[3rem] p-12 lg:p-20 text-white flex flex-col lg:flex-row items-center gap-16 overflow-hidden relative">
+            <div class="absolute top-0 right-0 w-[600px] h-[600px] bg-amber-600/10 blur-[120px] rounded-full"></div>
+            <div class="lg:w-1/2 relative z-10">
+                <div class="w-14 h-14 bg-amber-600 rounded-2xl flex items-center justify-center mb-10 shadow-2xl">
+                    <i data-lucide="sparkles" class="w-7 h-7"></i>
+                </div>
+                <h2 class="text-5xl lg:text-6xl font-black mb-8 leading-tight playfair">مساعد التسوق <br> <span class="text-amber-500 italic text-4xl">بالذكاء الاصطناعي</span></h2>
+                <p class="text-gray-400 text-xl mb-12 font-medium">لا تضيع وقتك في البحث! أخبر مساعدنا "إليت بوت" عما تحتاجه وسوف يختار لك المنتجات المثالية فوراً.</p>
+                
+                <div class="bg-white/5 backdrop-blur-xl border border-white/10 p-8 rounded-[2.5rem] mb-10">
+                    <div id="ai-response" class="text-gray-200 font-bold leading-relaxed text-lg">"أهلاً بك في إليت ستور. كيف يمكنني مساعدتك في العثور على ما تبحث عنه اليوم؟"</div>
+                    <div id="ai-loading" class="hidden flex gap-2 mt-4">
+                        <span class="w-2 h-2 bg-amber-500 rounded-full animate-bounce"></span>
+                        <span class="w-2 h-2 bg-amber-500 rounded-full animate-bounce [animation-delay:0.2s]"></span>
+                        <span class="w-2 h-2 bg-amber-500 rounded-full animate-bounce [animation-delay:0.4s]"></span>
+                    </div>
+                </div>
+
+                <div class="relative">
+                    <input type="text" id="ai-input" placeholder="مثال: أحتاج طقم رسمي مناسب لحفل زفاف في الصيف..." class="w-full bg-white/5 border border-white/10 text-white p-6 rounded-2xl pr-20 outline-none focus:border-amber-600 transition-all font-bold">
+                    <button onclick="askShoppingAI()" class="absolute left-3 top-3 bottom-3 bg-amber-600 text-white px-8 rounded-xl hover:bg-white hover:text-black transition-all font-black">ابحث لي</button>
+                </div>
+            </div>
+            <div class="lg:w-1/2 relative z-10">
+                <img src="https://images.unsplash.com/photo-1549439602-43ebca2327af?w=800" class="rounded-[3rem] shadow-2xl animate-float">
+            </div>
+        </div>
+    </section>
+
+    <!-- Main Product Grid -->
+    <section id="products" class="py-24 w-full px-6 lg:px-12">
+        <div class="flex flex-col md:flex-row items-end justify-between mb-20 gap-8">
+            <div class="max-w-xl">
+                <h2 class="text-5xl font-black mb-6 playfair">المختارات <span class="text-amber-600 italic">الحصرية</span></h2>
+                <p class="text-gray-400 font-bold">تصفح مجموعة من أرقى المنتجات المختارة عالمياً خصيصاً لعملائنا.</p>
+            </div>
+            <div class="flex gap-4">
+                <button class="w-14 h-14 rounded-full border border-gray-200 flex items-center justify-center hover:bg-black hover:text-white transition"><i data-lucide="arrow-right"></i></button>
+                <button class="w-14 h-14 rounded-full border border-gray-200 flex items-center justify-center hover:bg-black hover:text-white transition"><i data-lucide="arrow-left"></i></button>
+            </div>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12" id="product-grid">
+            <!-- Products will be injected here -->
+        </div>
+    </section>
+
+    <!-- Flash Sales -->
+    <section class="py-24 bg-gray-50">
+        <div class="w-full px-6 lg:px-12 grid lg:grid-cols-3 gap-12">
+            <div class="bg-amber-600 text-white p-12 rounded-[3rem] flex flex-col justify-between">
+                <div>
+                    <h3 class="text-4xl font-black mb-4">عروض الفلاش</h3>
+                    <p class="font-bold mb-8">خصومات تصل إلى 50% تنتهي قريباً جداً.</p>
+                </div>
+                <div class="flex gap-4 text-center">
+                    <div class="bg-black/20 p-4 rounded-2xl flex-grow"><span class="text-2xl font-black block">04</span>ساعة</div>
+                    <div class="bg-black/20 p-4 rounded-2xl flex-grow"><span class="text-2xl font-black block">12</span>دقيقة</div>
+                    <div class="bg-black/20 p-4 rounded-2xl flex-grow"><span class="text-2xl font-black block">59</span>ثانية</div>
+                </div>
+            </div>
+            <div class="lg:col-span-2 grid md:grid-cols-2 gap-8">
+                <div class="bg-white p-8 rounded-[3rem] border border-gray-100 flex gap-6 items-center">
+                    <img src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=200" class="w-32 rounded-2xl">
+                    <div>
+                        <h6 class="font-black text-lg">سنيكرز نايك المحدود</h6>
+                        <span class="text-amber-600 font-black">240 ريال</span>
+                        <p class="text-xs text-gray-400 line-through">400 ريال</p>
+                    </div>
+                </div>
+                <div class="bg-white p-8 rounded-[3rem] border border-gray-100 flex gap-6 items-center">
+                    <img src="https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=200" class="w-32 rounded-2xl">
+                    <div>
+                        <h6 class="font-black text-lg">ساعة ذكية ألترا</h6>
+                        <span class="text-amber-600 font-black">1200 ريال</span>
+                        <p class="text-xs text-gray-400 line-through">1800 ريال</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-white pt-32 pb-12 border-t border-gray-100">
+        <div class="w-full px-6 lg:px-12 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-16 mb-24">
+            <div class="lg:col-span-2">
+                <div class="flex items-center gap-2 mb-8">
+                    <div class="w-8 h-8 bg-black rounded-full flex items-center justify-center text-white">
+                        <i data-lucide="shield-check" class="w-5 h-5"></i>
+                    </div>
+                    <span class="text-2xl font-black playfair uppercase">EliteStore</span>
+                </div>
+                <p class="text-gray-400 font-medium max-w-sm mb-10 leading-relaxed">إليت ستور هي الوجهة الأولى عالمياً لعشاق الفخامة والجودة. نحن نجمع بين التكنولوجيا والذوق الرفيع لنقدم لك الأفضل دائماً.</p>
+                <div class="flex gap-4">
+                    <a href="#" class="w-12 h-12 bg-gray-50 rounded-full flex items-center justify-center hover:bg-black hover:text-white transition"><i data-lucide="instagram" class="w-5 h-5"></i></a>
+                    <a href="#" class="w-12 h-12 bg-gray-50 rounded-full flex items-center justify-center hover:bg-black hover:text-white transition"><i data-lucide="twitter" class="w-5 h-5"></i></a>
+                    <a href="#" class="w-12 h-12 bg-gray-50 rounded-full flex items-center justify-center hover:bg-black hover:text-white transition"><i data-lucide="facebook" class="w-5 h-5"></i></a>
+                </div>
+            </div>
+            <div>
+                <h6 class="font-black mb-8 uppercase tracking-widest text-xs">روابط سريعة</h6>
+                <ul class="space-y-4 text-gray-400 font-bold text-sm">
+                    <li><a href="#" class="hover:text-black transition">عن الشركة</a></li>
+                    <li><a href="#" class="hover:text-black transition">المسار المهني</a></li>
+                    <li><a href="#" class="hover:text-black transition">المدونة</a></li>
+                    <li><a href="#" class="hover:text-black transition">اتصل بنا</a></li>
+                </ul>
+            </div>
+            <div>
+                <h6 class="font-black mb-8 uppercase tracking-widest text-xs">المساعدة</h6>
+                <ul class="space-y-4 text-gray-400 font-bold text-sm">
+                    <li><a href="#" class="hover:text-black transition">تتبع الطلبات</a></li>
+                    <li><a href="#" class="hover:text-black transition">سياسة الإرجاع</a></li>
+                    <li><a href="#" class="hover:text-black transition">خيارات الشحن</a></li>
+                    <li><a href="#" class="hover:text-black transition">الأسئلة الشائعة</a></li>
+                </ul>
+            </div>
+            <div>
+                <h6 class="font-black mb-8 uppercase tracking-widest text-xs">النشرة الإخبارية</h6>
+                <p class="text-xs text-gray-400 mb-6 font-bold uppercase tracking-tighter">اشترك ليصلك جديدنا من المجموعات الحصرية</p>
+                <div class="flex gap-2">
+                    <input type="email" placeholder="بريدك الإلكتروني" class="bg-gray-50 border border-gray-100 p-4 rounded-xl flex-grow outline-none focus:border-amber-600 text-sm">
+                    <button class="bg-black text-white px-6 rounded-xl hover:bg-amber-600 transition"><i data-lucide="send" class="w-4 h-4"></i></button>
+                </div>
+            </div>
+        </div>
+        <div class="w-full px-6 lg:px-12 pt-12 border-t border-gray-50 text-center text-[10px] font-black uppercase tracking-[0.3em] text-gray-400">
+            © 2025 ELITE STORE GLOBAL • CRAFTED FOR EXCELLENCE • ALL RIGHTS RESERVED
+        </div>
+    </footer>
+
+    <!-- Shopping Cart Sidebar (Overlay) -->
+    <div id="cart-overlay" class="fixed inset-0 bg-black/50 z-[100] hidden backdrop-blur-sm" onclick="toggleCart()"></div>
+    <div id="cart-sidebar" class="fixed left-0 top-0 h-full w-[450px] bg-white z-[101] translate-x-[-100%] transition-transform duration-500 p-12 flex flex-col shadow-2xl">
+        <div class="flex justify-between items-center mb-12">
+            <h2 class="text-3xl font-black playfair">حقيبة <span class="text-amber-600">التسوق</span></h2>
+            <button onclick="toggleCart()" class="p-2 hover:bg-gray-100 rounded-full transition"><i data-lucide="x"></i></button>
+        </div>
+        <div id="cart-items" class="flex-grow overflow-y-auto space-y-8 scroll-hide">
+            <!-- Cart items injected by JS -->
+        </div>
+        <div class="pt-12 border-t border-gray-100">
+            <div class="flex justify-between items-center mb-8">
+                <span class="text-gray-400 font-bold uppercase tracking-widest text-xs">المجموع الإجمالي</span>
+                <span id="cart-total" class="text-3xl font-black">0 ريال</span>
+            </div>
+            <button class="w-full bg-black text-white py-6 rounded-2xl font-black text-lg hover:bg-amber-600 transition shadow-2xl shadow-amber-600/10">إتمام عملية الشراء</button>
+        </div>
+    </div>
+
+    <!-- JavaScript -->
+    <script type="importmap">
+    {
+      "imports": {
+        "@google/genai": "https://esm.sh/@google/genai@^1.37.0"
+      }
+    }
+    </script>
+    <script type="module">
+        import { GoogleGenAI } from "@google/genai";
+
+        // Products Database
+        const PRODUCTS = [
+            { id: 1, name: "كاميرا سوني Alpha A7 IV", cat: "electronics", price: 9500, img: "https://images.unsplash.com/photo-1516035069371-29a1b244cc32?w=500" },
+            { id: 2, name: "حقيبة لوي فيتون - كلاسيك", cat: "fashion", price: 12400, img: "https://images.unsplash.com/photo-1584917033950-e7e17158020b?w=500" },
+            { id: 3, name: "سماعات آبل AirPods Max", cat: "electronics", price: 2200, img: "https://images.unsplash.com/photo-1613040809024-b4ef7ba99bc3?w=500" },
+            { id: 4, name: "عطر شانيل N°5 النسائي", cat: "beauty", price: 850, img: "https://images.unsplash.com/photo-1541643600914-78b084683601?w=500" },
+            { id: 5, name: "ساعة رولكس ديت جست", cat: "fashion", price: 42000, img: "https://images.unsplash.com/photo-1587836374828-4dbaba94cf0e?w=500" },
+            { id: 6, name: "ماك بوك برو M3 Max", cat: "electronics", price: 14500, img: "https://images.unsplash.com/photo-1517336714731-489689fd1ca8?w=500" },
+            { id: 7, name: "طقم أريكة مودرن - مخمل", cat: "home", price: 7800, img: "https://images.unsplash.com/photo-1555041469-a586c61ea9bc?w=500" },
+            { id: 8, name: "نظارات ري بان Aviator", cat: "fashion", price: 950, img: "https://images.unsplash.com/photo-1572635196237-14b3f281503f?w=500" }
+        ];
+
+        let cart = [];
+
+        // Init Lucide
+        lucide.createIcons();
+
+        // Render Products
+        function renderProducts() {
+            const grid = document.getElementById('product-grid');
+            grid.innerHTML = PRODUCTS.map(p => `
+                <div class="product-card group p-6">
+                    <div class="h-80 relative overflow-hidden rounded-2xl mb-8">
+                        <img src="${p.img}" class="w-full h-full object-cover group-hover:scale-110 transition duration-1000">
+                        <button onclick="addToCart(${p.id})" class="absolute bottom-6 left-6 bg-white text-black w-14 h-14 rounded-full shadow-2xl flex items-center justify-center opacity-0 translate-y-10 group-hover:opacity-100 group-hover:translate-y-0 transition-all duration-500 hover:bg-black hover:text-white">
+                            <i data-lucide="plus"></i>
+                        </button>
+                    </div>
+                    <div class="space-y-2">
+                        <span class="text-[10px] font-black text-amber-600 uppercase tracking-widest">${p.cat}</span>
+                        <h4 class="text-xl font-black group-hover:text-amber-600 transition truncate">${p.name}</h4>
+                        <div class="text-2xl font-black playfair">${p.price} ريال</div>
+                    </div>
+                </div>
+            `).join('');
+            lucide.createIcons();
+        }
+
+        // Cart Functions
+        window.addToCart = (id) => {
+            const product = PRODUCTS.find(p => p.id === id);
+            cart.push(product);
+            updateCart();
+            // Show toast or animation
+            document.getElementById('cart-count').classList.add('animate-bounce');
+            setTimeout(() => document.getElementById('cart-count').classList.remove('animate-bounce'), 1000);
+        };
+
+        window.toggleCart = () => {
+            const sidebar = document.getElementById('cart-sidebar');
+            const overlay = document.getElementById('cart-overlay');
+            sidebar.classList.toggle('translate-x-[0]');
+            overlay.classList.toggle('hidden');
+        };
+
+        function updateCart() {
+            const items = document.getElementById('cart-items');
+            const count = document.getElementById('cart-count');
+            const total = document.getElementById('cart-total');
+
+            count.innerText = cart.length;
+            
+            items.innerHTML = cart.map((item, idx) => `
+                <div class="flex gap-6 animate-in slide-in-from-left duration-300">
+                    <img src="${item.img}" class="w-24 h-24 object-cover rounded-xl">
+                    <div class="flex-grow">
+                        <h6 class="font-black">${item.name}</h6>
+                        <span class="text-amber-600 font-black">${item.price} ريال</span>
+                    </div>
+                    <button onclick="removeFromCart(${idx})" class="text-gray-300 hover:text-red-500 transition"><i data-lucide="trash-2" class="w-4 h-4"></i></button>
+                </div>
+            `).join('');
+
+            const sum = cart.reduce((acc, curr) => acc + curr.price, 0);
+            total.innerText = `${sum.toLocaleString()} ريال`;
+            lucide.createIcons();
+        }
+
+        window.removeFromCart = (idx) => {
+            cart.splice(idx, 1);
+            updateCart();
+        };
+
+        // AI Shopping Concierge
+        window.askShoppingAI = async () => {
+            const input = document.getElementById('ai-input');
+            const response = document.getElementById('ai-response');
+            const loading = document.getElementById('ai-loading');
+            
+            if (!input.value.trim()) return;
+
+            const userPrompt = input.value;
+            input.value = "";
+            response.classList.add('opacity-40');
+            loading.classList.remove('hidden');
+
+            try {
+                const ai = new GoogleGenAI({ apiKey: 'process.env.API_KEY' });
+                const result = await ai.models.generateContent({
+                    model: "gemini-3-flash-preview",
+                    contents: `أنت خبير مبيعات ومستشار تسوق شخصي في متجر "EliteStore" العالمي.
+                    المتجر يبيع: إلكترونيات (سوني، آبل)، أزياء (لوي فيتون، رولكس)، منتجات جمال، وأثاث منزلي.
+                    أجب على طلب العميل التالي بطريقة احترافية وفاخرة ومقنعة: "${userPrompt}".
+                    التعليمات:
+                    1. كن مهذباً جداً واستخدم لغة راقية.
+                    2. اقترح منتجات محددة من تصنيفاتنا (حتى لو لم تكن في القائمة الحالية، افترض توفرها).
+                    3. اذكر مميزات المنتجات ولماذا تناسب طلب العميل.
+                    4. تحدث باللغة العربية.
+                    5. اجعل الإجابة مختصرة ومركزة.`
+                });
+                
+                response.innerText = result.text;
+            } catch (err) {
+                response.innerText = "أهلاً بك! حالياً نقوم بتحديث مخزوننا الفاخر، ولكن يمكنني إخبارك أننا نوفر أرقى الساعات والحقائب العالمية. هل تود أن أساعدك في اختيار هدية مميزة؟";
+            } finally {
+                loading.classList.add('hidden');
+                response.classList.remove('opacity-40');
+            }
+        };
+
+        // Init
+        renderProducts();
+        document.getElementById('ai-input').addEventListener('keypress', (e) => {
+            if (e.key === 'Enter') askShoppingAI();
+        });
+    </script>
+</body>
+</html>

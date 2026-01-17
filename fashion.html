@@ -1,0 +1,477 @@
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>أناقة هب | Anaqa Hub - متجر الملابس العصري</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;900&display=swap" rel="stylesheet">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        body { font-family: 'Cairo', sans-serif; scroll-behavior: smooth; }
+        .product-card:hover .quick-add { transform: translateY(0); opacity: 1; }
+        .cart-drawer { transition: transform 0.3s ease-in-out; }
+        .cart-open .cart-drawer { transform: translateX(0); }
+        .cart-closed .cart-drawer { transform: translateX(100%); }
+        .modal-bg { backdrop-filter: blur(5px); }
+        ::-webkit-scrollbar { width: 6px; }
+        ::-webkit-scrollbar-track { background: #f1f1f1; }
+        ::-webkit-scrollbar-thumb { background: #4f46e5; border-radius: 10px; }
+        .line-clamp-2 { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+    </style>
+</head>
+<body class="bg-gray-50 text-gray-900 overflow-x-hidden">
+
+    <!-- Navigation -->
+    <nav class="fixed top-0 w-full z-50 bg-white/90 backdrop-blur-md border-b border-gray-100 shadow-sm">
+        <div class="container mx-auto px-4 h-20 flex items-center justify-between">
+            <div class="flex items-center gap-8">
+                <div class="flex items-center gap-2 cursor-pointer" onclick="location.reload()">
+                    <div class="bg-indigo-600 text-white p-2 rounded-xl">
+                        <i data-lucide="shopping-bag"></i>
+                    </div>
+                    <h1 class="text-2xl font-black tracking-tight">أناقة<span class="text-indigo-600">هب</span></h1>
+                </div>
+                <div class="hidden md:flex items-center gap-6 text-sm font-bold text-gray-600">
+                    <button onclick="filterProducts('all', event)" class="nav-btn active hover:text-indigo-600 transition text-indigo-600">الكل</button>
+                    <button onclick="filterProducts('men', event)" class="nav-btn hover:text-indigo-600 transition">رجالي</button>
+                    <button onclick="filterProducts('women', event)" class="nav-btn hover:text-indigo-600 transition">نسائي</button>
+                    <button onclick="filterProducts('kids', event)" class="nav-btn hover:text-indigo-600 transition">أطفال</button>
+                    <button onclick="filterProducts('accessories', event)" class="nav-btn hover:text-indigo-600 transition">إكسسوارات</button>
+                </div>
+            </div>
+            
+            <div class="flex items-center gap-4">
+                <div class="hidden sm:flex items-center bg-gray-100 rounded-full px-4 py-2 gap-2 border border-transparent focus-within:border-indigo-500 transition-all">
+                    <i data-lucide="search" class="w-4 h-4 text-gray-400"></i>
+                    <input type="text" id="searchInput" oninput="handleSearch()" placeholder="ابحث عن أناقتك..." class="bg-transparent outline-none text-sm w-32 md:w-48">
+                </div>
+                <button class="p-2 hover:bg-gray-100 rounded-full transition relative" onclick="toggleCart(true)">
+                    <i data-lucide="shopping-cart"></i>
+                    <span id="cartCount" class="absolute -top-1 -right-1 bg-red-500 text-white text-[10px] w-5 h-5 flex items-center justify-center rounded-full border-2 border-white hidden">0</span>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <header class="relative pt-32 pb-20 bg-gray-900 overflow-hidden">
+        <div class="absolute inset-0 opacity-40">
+            <img src="https://images.unsplash.com/photo-1490481651871-ab68de25d43d?auto=format&fit=crop&q=80&w=2000" class="w-full h-full object-cover">
+        </div>
+        <div class="container mx-auto px-4 relative z-10 text-center">
+            <span class="inline-block bg-indigo-600 text-white text-xs font-black px-4 py-2 rounded-full mb-6 uppercase tracking-widest animate-pulse">مجموعة عام 2025</span>
+            <h2 class="text-5xl md:text-7xl font-black text-white mb-8 leading-tight">أناقتك تعكس <span class="text-indigo-500">شخصيتك</span></h2>
+            <p class="text-gray-300 text-lg max-w-2xl mx-auto mb-10 font-medium">أكبر تشكيلة ملابس في مصر والوطن العربي بمقاسات وألوان تناسب الجميع.</p>
+            <div class="flex flex-wrap justify-center gap-4">
+                <button onclick="document.getElementById('products').scrollIntoView()" class="bg-white text-black px-10 py-4 rounded-2xl font-black hover:bg-indigo-500 hover:text-white transition shadow-2xl">تسوق الـ 60 موديل الآن</button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="container mx-auto px-4 py-16" id="products">
+        <div class="flex flex-col md:flex-row items-center justify-between mb-12 gap-6">
+            <div>
+                <h3 class="text-3xl font-black mb-2">كتالوج المنتجات</h3>
+                <p class="text-gray-500 font-bold">تصفح أكثر من 60 قطعة فريدة في متجرنا.</p>
+            </div>
+            <div class="flex bg-white p-1 rounded-2xl shadow-sm border border-gray-100 overflow-x-auto max-w-full">
+                <button onclick="filterProducts('all', event)" class="category-btn active px-6 py-2 rounded-xl text-sm font-bold transition-all bg-indigo-600 text-white whitespace-nowrap">الكل</button>
+                <button onclick="filterProducts('men', event)" class="category-btn px-6 py-2 rounded-xl text-sm font-bold transition-all hover:bg-gray-50 text-gray-500 whitespace-nowrap">رجالي</button>
+                <button onclick="filterProducts('women', event)" class="category-btn px-6 py-2 rounded-xl text-sm font-bold transition-all hover:bg-gray-50 text-gray-500 whitespace-nowrap">نسائي</button>
+                <button onclick="filterProducts('kids', event)" class="category-btn px-6 py-2 rounded-xl text-sm font-bold transition-all hover:bg-gray-50 text-gray-500 whitespace-nowrap">أطفال</button>
+                <button onclick="filterProducts('accessories', event)" class="category-btn px-6 py-2 rounded-xl text-sm font-bold transition-all hover:bg-gray-50 text-gray-500 whitespace-nowrap">إكسسوارات</button>
+            </div>
+        </div>
+
+        <!-- Product Grid -->
+        <div id="productGrid" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-8">
+            <!-- Products will be injected here by JS -->
+        </div>
+    </main>
+
+    <!-- Cart Sidebar -->
+    <div id="cartOverlay" class="fixed inset-0 bg-black/50 z-[100] hidden backdrop-blur-sm transition-opacity opacity-0" onclick="toggleCart(false)"></div>
+    <div id="cartDrawer" class="fixed top-0 right-0 h-full w-full sm:w-[450px] bg-white z-[101] shadow-2xl translate-x-full transition-transform duration-300 flex flex-col">
+        <div class="p-6 border-b flex items-center justify-between">
+            <h4 class="text-2xl font-black">سلة الأناقة</h4>
+            <button onclick="toggleCart(false)" class="p-2 hover:bg-gray-100 rounded-full"><i data-lucide="x"></i></button>
+        </div>
+        <div id="cartItems" class="flex-grow overflow-y-auto p-6 space-y-6">
+            <!-- Cart items will be injected here -->
+        </div>
+        <div class="p-6 border-t space-y-4">
+            <div class="flex items-center justify-between text-xl font-black">
+                <span>الإجمالي:</span>
+                <span id="cartTotal" class="text-indigo-600">0 ج.م</span>
+            </div>
+            <button class="w-full bg-black text-white py-5 rounded-2xl font-black text-lg hover:bg-indigo-600 transition shadow-xl active:scale-95">إتمام الطلب الآن</button>
+        </div>
+    </div>
+
+    <!-- Product Details Modal -->
+    <div id="productModal" class="fixed inset-0 z-[110] hidden flex items-center justify-center p-4">
+        <div class="absolute inset-0 bg-black/60 modal-bg" onclick="closeModal()"></div>
+        <div class="bg-white w-full max-w-5xl max-h-[90vh] overflow-y-auto rounded-[2rem] shadow-2xl relative z-10 flex flex-col md:flex-row animate-in fade-in zoom-in duration-300">
+            <button onclick="closeModal()" class="absolute top-6 right-6 p-2 bg-white/80 rounded-full shadow-lg hover:bg-white z-20"><i data-lucide="x"></i></button>
+            <div class="md:w-1/2 bg-gray-100">
+                <img id="modalImg" src="" class="w-full h-full object-cover min-h-[400px]">
+            </div>
+            <div class="md:w-1/2 p-8 md:p-12">
+                <span id="modalCategory" class="text-indigo-600 font-bold text-xs uppercase tracking-widest mb-2 block"></span>
+                <h2 id="modalTitle" class="text-4xl font-black mb-4"></h2>
+                <div id="modalPrice" class="text-3xl font-bold mb-6 text-gray-900"></div>
+                <p id="modalDesc" class="text-gray-500 leading-relaxed mb-8"></p>
+                
+                <!-- AI Feature -->
+                <div class="bg-indigo-50 rounded-2xl p-6 mb-8 border border-indigo-100 relative overflow-hidden group">
+                    <div class="flex items-center gap-3 mb-3 text-indigo-700">
+                        <i data-lucide="sparkles" class="w-5 h-5 animate-pulse"></i>
+                        <h5 class="font-bold">مستشارك الذكي</h5>
+                    </div>
+                    <p id="aiContent" class="text-sm text-gray-600 italic leading-relaxed">بصفتي خبير الموضة الخاص بك، يمكنني مساعدتك في تنسيق هذه القطعة...</p>
+                    <button onclick="getAIAdvice()" id="aiBtn" class="mt-4 text-xs bg-indigo-600 text-white px-4 py-2 rounded-lg font-bold hover:bg-indigo-700 transition">طلب نصيحة AI</button>
+                </div>
+
+                <div class="grid grid-cols-2 gap-4 mb-8">
+                    <div>
+                        <label class="block text-xs font-black mb-2">المقاس</label>
+                        <select id="sizeSelect" class="w-full bg-gray-50 border-none rounded-xl p-3 font-bold outline-none focus:ring-2 focus:ring-indigo-500 transition">
+                            <option>S</option><option>M</option><option>L</option><option>XL</option><option>XXL</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-xs font-black mb-2">الكمية</label>
+                        <input type="number" id="qtyInput" value="1" min="1" class="w-full bg-gray-50 border-none rounded-xl p-3 font-bold outline-none">
+                    </div>
+                </div>
+
+                <button id="addToCartBtn" class="w-full bg-black text-white py-5 rounded-2xl font-black text-xl hover:bg-indigo-600 transition shadow-xl flex items-center justify-center gap-4 group">
+                    أضف إلى السلة <i data-lucide="shopping-cart" class="group-hover:translate-x-[-4px] transition"></i>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="bg-white border-t border-gray-100 pt-20 pb-10">
+        <div class="container mx-auto px-4 text-center">
+            <div class="flex items-center justify-center gap-2 mb-8">
+                <div class="bg-black text-white p-2 rounded-lg"><i data-lucide="shopping-bag"></i></div>
+                <h1 class="text-3xl font-black">أناقة<span class="text-indigo-600">هب</span></h1>
+            </div>
+            <p class="text-gray-500 max-w-xl mx-auto mb-12 font-bold leading-relaxed">وجهتك الموثوقة لأكبر مجموعة ملابس عصرية في الشرق الأوسط. جودة، أناقة، وسرعة في التوصيل.</p>
+            <div class="flex justify-center gap-8 mb-12">
+                <i data-lucide="instagram" class="w-6 h-6 text-gray-400 hover:text-pink-600 cursor-pointer transition"></i>
+                <i data-lucide="facebook" class="w-6 h-6 text-gray-400 hover:text-blue-600 cursor-pointer transition"></i>
+                <i data-lucide="twitter" class="w-6 h-6 text-gray-400 hover:text-sky-500 cursor-pointer transition"></i>
+            </div>
+            <div class="text-center text-gray-400 text-xs font-bold border-t border-gray-50 pt-8">
+                © 2025 أناقة هب. جميع الحقوق محفوظة.
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script type="importmap">
+    {
+      "imports": {
+        "@google/genai": "https://esm.sh/@google/genai@^1.37.0"
+      }
+    }
+    </script>
+    <script type="module">
+        import { GoogleGenAI } from "@google/genai";
+
+        // قاعدة بيانات ضخمة - 60 منتجاً
+        const PRODUCTS = [
+            // MEN (15 items)
+            { id: 1, name: "قميص كتان بيج عصري", price: 450, category: "men", image: "https://images.unsplash.com/photo-1596755094514-f87e34085b2c?w=500", desc: "قميص مريح وفخم للصيف." },
+            { id: 2, name: "بليزر رسمي كحلي", price: 1850, category: "men", image: "https://images.unsplash.com/photo-1594932224828-b4b059b6f68d?w=500", desc: "بليزر عالي الجودة للمناسبات الرسمية والعمل." },
+            { id: 3, name: "تيشيرت بولو أبيض", price: 380, category: "men", image: "https://images.unsplash.com/photo-1581655353564-df123a1eb820?w=500", desc: "بولو قطن 100% مريح جداً." },
+            { id: 4, name: "بنطلون جينز كلاسيكي", price: 650, category: "men", image: "https://images.unsplash.com/photo-1542272604-787c3835535d?w=500", desc: "جينز متين بتصميم مريح لكل يوم." },
+            { id: 5, name: "جاكيت جلد أسود", price: 2200, category: "men", image: "https://images.unsplash.com/photo-1551028719-00167b16eac5?w=500", desc: "جاكيت جلد طبيعي بتصميم عصري جريء." },
+            { id: 6, name: "سويتشيرت رمادي مريح", price: 420, category: "men", image: "https://images.unsplash.com/photo-1556821840-3a63f95609a7?w=500", desc: "مثالي للتمارين أو الطلعات الكاجوال." },
+            { id: 7, name: "بدلة زفاف رمادية", price: 4500, category: "men", image: "https://images.unsplash.com/photo-1592844334882-33d360f701bc?w=500", desc: "بدلة كاملة بتفاصيل إيطالية راقية." },
+            { id: 8, name: "شورت كتان صيفي", price: 290, category: "men", image: "https://images.unsplash.com/photo-1591195853828-11db59a44f6b?w=500", desc: "لإطلالة بحرية منعشة." },
+            { id: 9, name: "قميص كاروهات أحمر", price: 410, category: "men", image: "https://images.unsplash.com/photo-1594932224828-b4b059b6f68d?w=500", desc: "تصميم كلاسيكي لا يخرج عن الموضة." },
+            { id: 10, name: "جاكيت بافر شتوي", price: 1550, category: "men", image: "https://images.unsplash.com/photo-1591047139829-d91aecb6caea?w=500", desc: "دفء تام في أقسى الظروف الجوية." },
+            { id: 11, name: "تيشيرت مطبوع عصري", price: 250, category: "men", image: "https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?w=500", desc: "قطن مصري عالي الجودة برسومات مميزة." },
+            { id: 12, name: "بنطلون تشينو زيتي", price: 580, category: "men", image: "https://images.unsplash.com/photo-1473966968600-fa801b869a1a?w=500", desc: "يجمع بين الراحة والأناقة شبه الرسمية." },
+            { id: 13, name: "بدلة سموكينج سوداء", price: 5200, category: "men", image: "https://images.unsplash.com/photo-1507679799987-c73779587ccf?w=500", desc: "لإطلالة جيمس بوند في السهرات." },
+            { id: 14, name: "كارديجان صوف رمادي", price: 850, category: "men", image: "https://images.unsplash.com/photo-1620799140408-edc6dcb6d633?w=500", desc: "أناقة شتوية هادئة ومريحة." },
+            { id: 15, name: "فيست (صديري) كاجوال", price: 620, category: "men", image: "https://images.unsplash.com/photo-1617137968427-85924c800a22?w=500", desc: "قطعة إضافية تزيد إطلالتك تميزاً." },
+
+            // WOMEN (15 items)
+            { id: 16, name: "فستان سهرة ملكي", price: 3200, category: "women", image: "https://images.unsplash.com/photo-1595777457583-95e059d581b8?w=500", desc: "فستان مطرز يجعلك نجمة الحفل." },
+            { id: 17, name: "بلوزة ستان ناعمة", price: 750, category: "women", image: "https://images.unsplash.com/photo-1551163943-3f6a855d1153?w=500", desc: "ملمس ناعم كالحرير وألوان جذابة." },
+            { id: 18, name: "فستان صيفي منقوش", price: 890, category: "women", image: "https://images.unsplash.com/photo-1572804013309-59a88b7e92f1?w=500", desc: "خفيف ومنعش لرحلات الصيف والبحر." },
+            { id: 19, name: "طقم كاجوال قطعتين", price: 1200, category: "women", image: "https://images.unsplash.com/photo-1564584217132-2271feaeb3c5?w=500", desc: "تنسيق جاهز وعصري للخروجات اليومية." },
+            { id: 20, name: "جاكيت جينز نسائي", price: 820, category: "women", image: "https://images.unsplash.com/photo-1543076447-215ad9ba6923?w=500", desc: "قصة مريحة تناسب كل الإطلالات." },
+            { id: 21, name: "بنطلون واسع (بالازو)", price: 540, category: "women", image: "https://images.unsplash.com/photo-1509551388413-e18d0ac5d495?w=500", desc: "أناقة وحرية في الحركة." },
+            { id: 22, name: "معطف شتوي طويل", price: 2800, category: "women", image: "https://images.unsplash.com/photo-1539533377285-bb41e5c4753c?w=500", desc: "صوف فاخر يوفر دفء وأناقة باريسية." },
+            { id: 23, name: "تنورة ميدي كسرات", price: 460, category: "women", image: "https://images.unsplash.com/photo-1583496661160-fb5886a0aaaa?w=500", desc: "لمسة أنثوية رقيقة تناسب العمل والطلعات." },
+            { id: 24, name: "جمبسوت أسود أنيق", price: 1450, category: "women", image: "https://images.unsplash.com/photo-1523359327827-44aa187afda5?w=500", desc: "تصميم عصري يغنيك عن التنسيق الطويل." },
+            { id: 25, name: "كارديجان صوف ملون", price: 680, category: "women", image: "https://images.unsplash.com/photo-1434389677669-e08b4cac3105?w=500", desc: "ألوان زاهية لتدفئة أيام الشتاء." },
+            { id: 26, name: "بليزر نسائي رسمي", price: 1100, category: "women", image: "https://images.unsplash.com/photo-1548142813-c348350df52b?w=500", desc: "للمرأة القوية والعملية." },
+            { id: 27, name: "فستان زفاف دانتيل", price: 12000, category: "women", image: "https://images.unsplash.com/photo-1594553423282-293f473bcdd1?w=500", desc: "أحلامك في فستان لليلة العمر." },
+            { id: 28, name: "سويتر شتوي بياقة عالية", price: 520, category: "women", image: "https://images.unsplash.com/photo-1584273143981-43c26a09881a?w=500", desc: "كلاسيكية الشتاء بلمسة ناعمة." },
+            { id: 29, name: "فستان ميدي وردي", price: 950, category: "women", image: "https://images.unsplash.com/photo-1585487000160-6ebcfceb0d03?w=500", desc: "لون منعش وقصة جذابة." },
+            { id: 30, name: "كيمونو شاطئ رقيق", price: 340, category: "women", image: "https://images.unsplash.com/photo-1496747611176-843222e1e57c?w=500", desc: "أكملي إطلالة البحر بأناقة." },
+
+            // KIDS (15 items)
+            { id: 31, name: "طقم ولادي كاجوال", price: 420, category: "kids", image: "https://images.unsplash.com/photo-1519235106638-30cc49b5fcfe?w=500", desc: "تيشيرت وشورت مريح للعب." },
+            { id: 32, name: "فستان بناتي رقيق", price: 380, category: "kids", image: "https://images.unsplash.com/photo-1518831959646-742c3a14ebf7?w=500", desc: "ألوان زاهية وقطن ناعم." },
+            { id: 33, name: "بدلة أطفال رسمية", price: 1100, category: "kids", image: "https://images.unsplash.com/photo-1519457431-75514b723b93?w=500", desc: "ليكون طفلك كبيراً في المناسبات." },
+            { id: 34, name: "بيجامة شتوية دافئة", price: 290, category: "kids", image: "https://images.unsplash.com/photo-1522771935877-53787d821fa4?w=500", desc: "رسومات كرتونية ونعومة فائقة." },
+            { id: 35, name: "جاكيت بافر للأطفال", price: 750, category: "kids", image: "https://images.unsplash.com/photo-1519457431-75514b723b93?w=500", desc: "حماية من البرد بأسلوب طفولي." },
+            { id: 36, name: "تيشيرت خارق (سوبر)", price: 180, category: "kids", image: "https://images.unsplash.com/photo-1503944583220-79d8926ad5e2?w=500", desc: "للأبطال الصغار." },
+            { id: 37, name: "فستان حفلة تنكرية", price: 480, category: "kids", image: "https://images.unsplash.com/photo-1515518533042-7c570e90c65a?w=500", desc: "لأميرة البيت الصغيرة." },
+            { id: 38, name: "سالوبيت مواليد ناعم", price: 220, category: "kids", image: "https://images.unsplash.com/photo-1522771935877-53787d821fa4?w=500", desc: "أفضل بداية لبشرة طفلك." },
+            { id: 39, name: "بنطلون رياضي للأطفال", price: 260, category: "kids", image: "https://images.unsplash.com/photo-1503919005304-4c614577ef32?w=500", desc: "متانة وقوة لتحمل الحركة الكثيرة." },
+            { id: 40, name: "قبعة وقفازات أطفال", price: 150, category: "kids", image: "https://images.unsplash.com/photo-1481841589433-61ef10389308?w=500", desc: "أكسسوارات شتوية لطيفة." },
+            { id: 41, name: "هودي بناتي وردي", price: 340, category: "kids", image: "https://images.unsplash.com/photo-1515518533042-7c570e90c65a?w=500", desc: "لمسة من الدفء والجمال." },
+            { id: 42, name: "طقم سباحة للأطفال", price: 240, category: "kids", image: "https://images.unsplash.com/photo-1504450874802-0ba2bcd9b5ae?w=500", desc: "ألوان صيفية ممتعة." },
+            { id: 43, name: "سترة صوف كلاسيك", price: 410, category: "kids", image: "https://images.unsplash.com/photo-1513977055326-8ae6272d90a7?w=500", desc: "لإطلالة طفل مهذب وراقي." },
+            { id: 44, name: "شورت جينز بناتي", price: 310, category: "kids", image: "https://images.unsplash.com/photo-1515518533042-7c570e90c65a?w=500", desc: "مثالي للعب في الحديقة." },
+            { id: 45, name: "قميص أبيض للمدرسة", price: 195, category: "kids", image: "https://images.unsplash.com/photo-1519457431-75514b723b93?w=500", desc: "جودة تدوم طويلاً مع الغسيل المتكرر." },
+
+            // ACCESSORIES (15 items)
+            { id: 46, name: "ساعة يد ذهبية فاخرة", price: 2500, category: "accessories", image: "https://images.unsplash.com/photo-1524592094714-0f0654e20314?w=500", desc: "تحفة فنية تكمل أناقتك." },
+            { id: 47, name: "نظارة شمسية كلاسيك", price: 850, category: "accessories", image: "https://images.unsplash.com/photo-1511499767390-90342f54b417?w=500", desc: "حماية تامة من الشمس بأسلوب راقٍ." },
+            { id: 48, name: "حزام جلد طبيعي", price: 420, category: "accessories", image: "https://images.unsplash.com/photo-1553062407-98eeb64c6a62?w=500", desc: "متانة وأناقة لا تنتهي." },
+            { id: 49, name: "حقيبة ظهر عصرية", price: 920, category: "accessories", image: "https://images.unsplash.com/photo-1553062407-98eeb64c6a62?w=500", desc: "مثالية للرحلات والجامعة." },
+            { id: 50, name: "سكارف صوف ناعم", price: 280, category: "accessories", image: "https://images.unsplash.com/photo-1520903920243-00d872a2d1c9?w=500", desc: "لمسة من الدفء واللون لإطلالتك." },
+            { id: 51, name: "محفظة جلد رجالية", price: 360, category: "accessories", image: "https://images.unsplash.com/photo-1627123424574-724758594e93?w=500", desc: "تصميم رفيع وعملي." },
+            { id: 52, name: "طقم مجوهرات ناعم", price: 1800, category: "accessories", image: "https://images.unsplash.com/photo-1515562141207-7a88fb7ce338?w=500", desc: "لإبراز جمالك في السهرات." },
+            { id: 53, name: "قبعة صيفية (برنيطة)", price: 240, category: "accessories", image: "https://images.unsplash.com/photo-1533055640609-24b498dfd74c?w=500", desc: "أناقة وحماية على الشاطئ." },
+            { id: 54, name: "حذاء رياضي أبيض", price: 1100, category: "accessories", image: "https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=500", desc: "الحذاء الأكثر مبيعاً في المتجر." },
+            { id: 55, name: "رابطة عنق (كرافتة)", price: 290, category: "accessories", image: "https://images.unsplash.com/photo-1598565793131-d419c8f0059e?w=500", desc: "حرير طبيعي وتصاميم مميزة." },
+            { id: 56, name: "جوارب قطنية (5 أزواج)", price: 180, category: "accessories", image: "https://images.unsplash.com/photo-1582967702047-1110d1fa523b?w=500", desc: "راحة لقدميك طوال اليوم." },
+            { id: 57, name: "وشاح حرير ملون", price: 450, category: "accessories", image: "https://images.unsplash.com/photo-1606760227091-3dd870d97f1d?w=500", desc: "لمسة من الفخامة الحريرية." },
+            { id: 58, name: "أزرار قميص فضية", price: 680, category: "accessories", image: "https://images.unsplash.com/photo-1610444583731-9717ff984bb9?w=500", desc: "للمسة نهائية رسمية راقية." },
+            { id: 59, name: "حقيبة سفر صغيرة", price: 1650, category: "accessories", image: "https://images.unsplash.com/photo-1544816155-12df9643f363?w=500", desc: "رفيقك المثالي في الرحلات القصيرة." },
+            { id: 60, name: "ساعة ذكية عصرية", price: 3400, category: "accessories", image: "https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=500", desc: "تكنولوجيا وأناقة في معصمك." }
+        ];
+
+        let cart = JSON.parse(localStorage.getItem('anaqa_cart')) || [];
+        let currentFilter = 'all';
+        let currentProduct = null;
+
+        // Initialize Lucide Icons
+        lucide.createIcons();
+
+        // Render Products
+        window.renderProducts = (list = PRODUCTS) => {
+            const grid = document.getElementById('productGrid');
+            grid.innerHTML = list.map(p => `
+                <div class="bg-white rounded-[2rem] p-4 shadow-sm hover:shadow-2xl transition-all duration-500 product-card group border border-transparent hover:border-indigo-100 cursor-pointer overflow-hidden animate-in fade-in duration-700" onclick="openProduct(${p.id})">
+                    <div class="relative h-[280px] mb-6 overflow-hidden rounded-2xl bg-gray-100">
+                        <img src="${p.image}" class="w-full h-full object-cover group-hover:scale-110 transition duration-700" loading="lazy">
+                        <div class="absolute inset-0 bg-black/5 opacity-0 group-hover:opacity-100 transition duration-300"></div>
+                        <div class="absolute bottom-4 left-4 right-4 translate-y-20 group-hover:translate-y-0 transition duration-500">
+                            <button class="w-full bg-white/90 backdrop-blur-md text-black py-3 rounded-xl font-black shadow-xl text-sm">تفاصيل المنتج</button>
+                        </div>
+                    </div>
+                    <div>
+                        <div class="flex justify-between items-center mb-2">
+                            <span class="text-indigo-600 text-[10px] font-black uppercase tracking-widest">${p.category}</span>
+                            <div class="flex items-center gap-1 text-yellow-500 text-[10px] font-bold">
+                                <i data-lucide="star" class="w-3 h-3 fill-current"></i> 4.8
+                            </div>
+                        </div>
+                        <h4 class="font-bold text-gray-900 mb-2 group-hover:text-indigo-600 transition-colors line-clamp-2 min-h-[3rem] text-sm">${p.name}</h4>
+                        <div class="flex items-center justify-between">
+                            <span class="text-lg font-black text-gray-900">${p.price} <small class="text-[10px] text-gray-400 font-bold">ج.م</small></span>
+                            <div class="p-2 bg-gray-50 rounded-lg group-hover:bg-indigo-600 group-hover:text-white transition-all shadow-sm">
+                                <i data-lucide="plus" class="w-4 h-4"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+            lucide.createIcons();
+        };
+
+        window.filterProducts = (cat, e) => {
+            if(e) e.stopPropagation();
+            currentFilter = cat;
+            
+            // Update UI buttons
+            document.querySelectorAll('.category-btn, .nav-btn').forEach(btn => {
+                btn.classList.remove('active', 'bg-indigo-600', 'text-white', 'text-indigo-600');
+                if (btn.classList.contains('category-btn')) btn.classList.add('text-gray-500');
+            });
+            
+            const target = e ? e.currentTarget : null;
+            if(target) {
+                target.classList.add('active', 'text-white');
+                if(target.classList.contains('category-btn')) target.classList.add('bg-indigo-600');
+                if(target.classList.contains('nav-btn')) target.classList.add('text-indigo-600');
+            }
+            
+            const filtered = cat === 'all' ? PRODUCTS : PRODUCTS.filter(p => p.category === cat);
+            renderProducts(filtered);
+        };
+
+        window.handleSearch = () => {
+            const query = document.getElementById('searchInput').value.toLowerCase();
+            const filtered = PRODUCTS.filter(p => p.name.toLowerCase().includes(query) || p.desc.toLowerCase().includes(query));
+            renderProducts(filtered);
+        };
+
+        // Modal Logic
+        window.openProduct = (id) => {
+            currentProduct = PRODUCTS.find(p => p.id === id);
+            document.getElementById('modalImg').src = currentProduct.image;
+            document.getElementById('modalTitle').innerText = currentProduct.name;
+            document.getElementById('modalCategory').innerText = currentProduct.category;
+            document.getElementById('modalPrice').innerText = `${currentProduct.price} ج.م`;
+            document.getElementById('modalDesc').innerText = currentProduct.desc;
+            document.getElementById('aiContent').innerText = "بصفتي خبير الموضة الخاص بك، يمكنني مساعدتك في تنسيق هذه القطعة...";
+            document.getElementById('productModal').classList.remove('hidden');
+            document.body.classList.add('overflow-hidden');
+            
+            document.getElementById('addToCartBtn').onclick = (e) => {
+                e.stopPropagation();
+                addToCart(currentProduct);
+            };
+        };
+
+        window.closeModal = () => {
+            document.getElementById('productModal').classList.add('hidden');
+            document.body.classList.remove('overflow-hidden');
+        };
+
+        // AI Advice Feature
+        window.getAIAdvice = async () => {
+            const btn = document.getElementById('aiBtn');
+            const content = document.getElementById('aiContent');
+            btn.disabled = true;
+            btn.innerText = "جاري الاتصال...";
+            content.innerText = "خبير الموضة الذكي يقوم بتحليل القطعة الآن...";
+
+            try {
+                const ai = new GoogleGenAI({ apiKey: 'process.env.API_KEY' });
+                const response = await ai.models.generateContent({
+                    model: "gemini-3-flash-preview",
+                    contents: `أنت خبير موضة براند "أناقة هب". قدم نصيحة تنسيق ملابس احترافية وشاعرية لهذا المنتج: "${currentProduct.name}". وصفه: "${currentProduct.desc}". اقترح ماذا يمكن ارتداؤه معه وأي مناسبة يناسب بلهجة عربية راقية ومختصرة.`
+                });
+                content.innerText = response.text;
+            } catch (err) {
+                content.innerText = "هذه القطعة بحد ذاتها كافية لتجعلك متألقاً! ننصح بتنسيقها مع ألوان هادئة لإبراز تفاصيلها.";
+            } finally {
+                btn.innerText = "طلب نصيحة أخرى";
+                btn.disabled = false;
+            }
+        };
+
+        // Cart Logic
+        window.toggleCart = (open) => {
+            const drawer = document.getElementById('cartDrawer');
+            const overlay = document.getElementById('cartOverlay');
+            if(open) {
+                drawer.classList.remove('translate-x-full');
+                overlay.classList.remove('hidden');
+                setTimeout(() => overlay.classList.add('opacity-100'), 10);
+                renderCart();
+            } else {
+                drawer.classList.add('translate-x-full');
+                overlay.classList.remove('opacity-100');
+                setTimeout(() => overlay.classList.add('hidden'), 300);
+            }
+        };
+
+        window.addToCart = (product) => {
+            const qty = parseInt(document.getElementById('qtyInput').value) || 1;
+            const size = document.getElementById('sizeSelect').value;
+            const existing = cart.find(item => item.id === product.id && item.size === size);
+            
+            if(existing) {
+                existing.qty += qty;
+            } else {
+                cart.push({ ...product, qty, size });
+            }
+            
+            updateCart();
+            closeModal();
+            toggleCart(true);
+        };
+
+        window.removeFromCart = (id, size) => {
+            cart = cart.filter(item => !(item.id === id && item.size === size));
+            updateCart();
+            renderCart();
+        };
+
+        window.updateQty = (id, size, delta) => {
+            const item = cart.find(i => i.id === id && i.size === size);
+            if(item) {
+                item.qty = Math.max(1, item.qty + delta);
+                updateCart();
+                renderCart();
+            }
+        };
+
+        function updateCart() {
+            localStorage.setItem('anaqa_cart', JSON.stringify(cart));
+            const count = cart.reduce((acc, curr) => acc + curr.qty, 0);
+            const countBadge = document.getElementById('cartCount');
+            if(count > 0) {
+                countBadge.innerText = count;
+                countBadge.classList.remove('hidden');
+            } else {
+                countBadge.classList.add('hidden');
+            }
+        }
+
+        window.renderCart = () => {
+            const container = document.getElementById('cartItems');
+            const totalEl = document.getElementById('cartTotal');
+            
+            if(cart.length === 0) {
+                container.innerHTML = `
+                    <div class="text-center py-24 flex flex-col items-center">
+                        <i data-lucide="shopping-bag" class="w-20 h-20 text-gray-100 mb-6"></i>
+                        <p class="text-gray-400 font-black text-xl">سلتك فارغة تماماً</p>
+                        <button onclick="toggleCart(false)" class="mt-8 text-indigo-600 font-bold border-b-2 border-indigo-600">ابدأ التسوق الآن</button>
+                    </div>
+                `;
+                totalEl.innerText = '0 ج.م';
+            } else {
+                container.innerHTML = cart.map(item => `
+                    <div class="flex gap-4 items-center animate-in slide-in-from-left duration-300">
+                        <img src="${item.image}" class="w-24 h-24 object-cover rounded-2xl shadow-sm bg-gray-50">
+                        <div class="flex-grow">
+                            <h5 class="font-bold text-sm mb-1 leading-tight">${item.name}</h5>
+                            <p class="text-[10px] text-gray-400 font-black mb-3 uppercase">${item.size} • ${item.price} ج.م</p>
+                            <div class="flex items-center justify-between">
+                                <div class="flex items-center gap-4 bg-gray-50 rounded-xl px-3 py-1 border border-gray-100">
+                                    <button onclick="updateQty(${item.id}, '${item.size}', -1)" class="hover:text-indigo-600 p-1"><i data-lucide="minus" class="w-3 h-3"></i></button>
+                                    <span class="text-xs font-black w-4 text-center">${item.qty}</span>
+                                    <button onclick="updateQty(${item.id}, '${item.size}', 1)" class="hover:text-indigo-600 p-1"><i data-lucide="plus" class="w-3 h-3"></i></button>
+                                </div>
+                                <span class="font-black text-indigo-600">${item.price * item.qty} ج.م</span>
+                            </div>
+                        </div>
+                        <button onclick="removeFromCart(${item.id}, '${item.size}')" class="text-gray-200 hover:text-red-500 transition-colors"><i data-lucide="trash-2" class="w-5 h-5"></i></button>
+                    </div>
+                `).join('');
+                
+                const total = cart.reduce((acc, curr) => acc + (curr.price * curr.qty), 0);
+                totalEl.innerText = `${total} ج.م`;
+            }
+            lucide.createIcons();
+        };
+
+        // Init
+        renderProducts();
+        updateCart();
+    </script>
+</body>
+</html>

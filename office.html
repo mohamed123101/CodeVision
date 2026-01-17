@@ -1,0 +1,454 @@
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>أوفيس خبير | OfficeExpert - دليلك الشامل لمايكروسوفت أوفيس</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;900&display=swap" rel="stylesheet">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        :root {
+            --ms-blue: #0078d4;
+            --ms-word: #2b579a;
+            --ms-excel: #217346;
+            --ms-ppt: #b7472a;
+            --ms-bg: #f3f2f1;
+        }
+        body { 
+            font-family: 'Cairo', sans-serif; 
+            background-color: var(--ms-bg);
+            color: #323130;
+            scroll-behavior: smooth;
+        }
+        .fluent-card { 
+            background: white; 
+            border-radius: 8px; 
+            box-shadow: 0 1.6px 3.6px 0 rgba(0,0,0,0.132), 0 0.3px 0.9px 0 rgba(0,0,0,0.108);
+            transition: all 0.3s cubic-bezier(0.1, 0.9, 0.2, 1);
+        }
+        .fluent-card:hover {
+            box-shadow: 0 6.4px 14.4px 0 rgba(0,0,0,0.132), 0 1.2px 3.6px 0 rgba(0,0,0,0.108);
+            transform: translateY(-4px);
+        }
+        .sidebar-link.active {
+            background-color: white;
+            color: var(--ms-blue);
+            box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+            border-right: 4px solid var(--ms-blue);
+        }
+        .app-icon-container {
+            width: 48px;
+            height: 48px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 12px;
+            margin-bottom: 1rem;
+        }
+        .gradient-text {
+            background: linear-gradient(90deg, #0078d4, #00bcf2);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .hero-bg {
+            background-image: radial-gradient(circle at 20% 30%, #e1f0ff 0%, transparent 40%),
+                              radial-gradient(circle at 80% 70%, #fff0f0 0%, transparent 40%);
+        }
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: #f1f1f1; }
+        ::-webkit-scrollbar-thumb { background: #ccc; border-radius: 10px; }
+        ::-webkit-scrollbar-thumb:hover { background: var(--ms-blue); }
+    </style>
+</head>
+<body class="flex min-h-screen">
+
+    <!-- Sidebar Navigation -->
+    <aside class="hidden lg:flex fixed right-0 top-0 h-full w-72 bg-slate-50 border-l border-slate-200 z-50 flex-col p-6 shadow-sm">
+        <div class="flex items-center gap-3 mb-12 px-2">
+            <div class="bg-blue-600 p-2 rounded-lg text-white">
+                <i data-lucide="layout-grid" class="w-6 h-6"></i>
+            </div>
+            <h1 class="text-xl font-black text-slate-800 tracking-tight">أوفيس<span class="text-blue-600">خبير</span></h1>
+        </div>
+        
+        <nav class="flex flex-col gap-2 flex-grow">
+            <a href="#hero" class="sidebar-link active flex items-center gap-3 px-4 py-3.5 rounded-xl font-bold transition-all">
+                <i data-lucide="home" class="w-5 h-5"></i> الرئيسية
+            </a>
+            <a href="#what-is" class="sidebar-link flex items-center gap-3 px-4 py-3.5 rounded-xl font-bold text-slate-500 hover:bg-white hover:text-blue-600 transition-all">
+                <i data-lucide="info" class="w-5 h-5"></i> ما هو الأوفيس؟
+            </a>
+            <a href="#apps" class="sidebar-link flex items-center gap-3 px-4 py-3.5 rounded-xl font-bold text-slate-500 hover:bg-white hover:text-blue-600 transition-all">
+                <i data-lucide="layers" class="w-5 h-5"></i> تطبيقات الحزمة
+            </a>
+            <a href="#how-it-works" class="sidebar-link flex items-center gap-3 px-4 py-3.5 rounded-xl font-bold text-slate-500 hover:bg-white hover:text-blue-600 transition-all">
+                <i data-lucide="graduation-cap" class="w-5 h-5"></i> كيف يعمل؟
+            </a>
+            <a href="#download" class="sidebar-link flex items-center gap-3 px-4 py-3.5 rounded-xl font-bold text-slate-500 hover:bg-white hover:text-blue-600 transition-all">
+                <i data-lucide="download" class="w-5 h-5"></i> مركز التحميل
+            </a>
+            <a href="#ai-assistant" class="sidebar-link flex items-center gap-3 px-4 py-3.5 rounded-xl font-bold text-slate-500 hover:bg-white hover:text-blue-600 transition-all">
+                <i data-lucide="sparkles" class="w-5 h-5"></i> المساعد الذكي
+            </a>
+        </nav>
+
+        <div class="p-4 bg-blue-50 rounded-2xl border border-blue-100 mt-auto">
+            <p class="text-xs text-blue-700 font-bold mb-2">هل تحتاج مساعدة؟</p>
+            <p class="text-[10px] text-blue-500 mb-4 font-medium">تحدث مع خبيرنا الذكي للحصول على نصائح فورية.</p>
+            <button onclick="document.getElementById('ai-assistant').scrollIntoView()" class="w-full bg-blue-600 text-white py-2 rounded-lg text-xs font-black shadow-lg shadow-blue-200">ابدأ المحادثة</button>
+        </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="flex-grow lg:mr-72 min-h-screen">
+        
+        <!-- Mobile Header -->
+        <header class="lg:hidden flex items-center justify-between p-6 bg-white border-b sticky top-0 z-40">
+            <h1 class="text-xl font-black text-slate-800">أوفيس<span class="text-blue-600">خبير</span></h1>
+            <button class="p-2 bg-slate-100 rounded-lg"><i data-lucide="menu"></i></button>
+        </header>
+
+        <!-- Hero Section -->
+        <section id="hero" class="hero-bg px-6 lg:px-20 py-16 lg:py-24">
+            <div class="max-w-4xl">
+                <div class="inline-flex items-center gap-2 bg-white/50 backdrop-blur-md px-4 py-1.5 rounded-full border border-white mb-8">
+                    <span class="w-2 h-2 bg-green-500 rounded-full animate-pulse"></span>
+                    <span class="text-[10px] font-black uppercase text-slate-500 tracking-wider">تم تحديث المعلومات لعام 2025</span>
+                </div>
+                <h2 class="text-5xl lg:text-7xl font-black mb-8 leading-tight text-slate-900">أتقن أدوات <span class="gradient-text">المستقبل</span> اليوم.</h2>
+                <p class="text-lg lg:text-xl text-slate-600 mb-12 font-medium leading-relaxed">Microsoft Office ليس مجرد برامج للكتابة، إنه النظام المتكامل الذي يدير أعمال العالم. اكتشف كيف تبدأ، من أين تحمل، وكيف تصبح خبيراً.</p>
+                <div class="flex flex-wrap gap-4">
+                    <button onclick="document.getElementById('download').scrollIntoView()" class="bg-blue-600 text-white px-10 py-4 rounded-xl font-black shadow-xl shadow-blue-200 hover:bg-blue-700 transition flex items-center gap-3">
+                        <i data-lucide="download-cloud"></i> تحميل النسخة الأصلية
+                    </button>
+                    <button onclick="document.getElementById('how-it-works').scrollIntoView()" class="bg-white text-slate-700 px-10 py-4 rounded-xl font-black border border-slate-200 hover:bg-slate-50 transition">
+                        ابدأ التعلم الآن
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- What is Office Section -->
+        <section id="what-is" class="px-6 lg:px-20 py-24 bg-white">
+            <div class="grid lg:grid-cols-2 gap-16 items-center">
+                <div>
+                    <h3 class="text-3xl font-black mb-6">ما هو <span class="text-blue-600">Microsoft Office</span>؟</h3>
+                    <div class="space-y-6 text-slate-600 font-medium text-lg leading-relaxed">
+                        <p>هو حزمة من البرامج المكتبية أنتجتها شركة مايكروسوفت، وتعتبر المعيار العالمي للإنتاجية في المكاتب والشركات والمدارس.</p>
+                        <p>تتضمن الحزمة برامج للتعامل مع النصوص، البيانات، العروض التقديمية، البريد الإلكتروني، والمزيد. تتوفر اليوم بنظامين:</p>
+                        <ul class="space-y-4">
+                            <li class="flex items-start gap-3">
+                                <div class="bg-blue-100 p-1 rounded-full text-blue-600 mt-1"><i data-lucide="check" class="w-3 h-3"></i></div>
+                                <div><strong class="text-slate-900">Microsoft 365:</strong> نظام اشتراك شهري أو سنوي يوفر دائماً أحدث الميزات مع مساحة تخزين سحابية.</div>
+                            </li>
+                            <li class="flex items-start gap-3">
+                                <div class="bg-blue-100 p-1 rounded-full text-blue-600 mt-1"><i data-lucide="check" class="w-3 h-3"></i></div>
+                                <div><strong class="text-slate-900">Office 2021:</strong> شراء لمرة واحدة للنسخة الكلاسيكية دون تحديثات مستقبلية للميزات.</div>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="grid grid-cols-2 gap-4">
+                    <div class="bg-slate-50 p-8 rounded-3xl border border-slate-100 text-center">
+                        <div class="text-4xl font-black text-blue-600 mb-2">1.2B</div>
+                        <p class="text-xs font-bold text-slate-500 uppercase">مستخدم حول العالم</p>
+                    </div>
+                    <div class="bg-slate-50 p-8 rounded-3xl border border-slate-100 text-center mt-8">
+                        <div class="text-4xl font-black text-emerald-600 mb-2">90%</div>
+                        <p class="text-xs font-bold text-slate-500 uppercase">من الشركات تعتمد عليه</p>
+                    </div>
+                    <div class="bg-slate-50 p-8 rounded-3xl border border-slate-100 text-center">
+                        <div class="text-4xl font-black text-orange-600 mb-2">10+</div>
+                        <p class="text-xs font-bold text-slate-500 uppercase">تطبيقات احترافية</p>
+                    </div>
+                    <div class="bg-slate-50 p-8 rounded-3xl border border-slate-100 text-center mt-8">
+                        <div class="text-4xl font-black text-purple-600 mb-2">∞</div>
+                        <p class="text-xs font-bold text-slate-500 uppercase">إمكانيات غير محدودة</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Apps Section -->
+        <section id="apps" class="px-6 lg:px-20 py-24">
+            <div class="text-center mb-16">
+                <h3 class="text-4xl font-black mb-4">تطبيقات <span class="text-blue-600">العائلة</span> الرئيسية</h3>
+                <p class="text-slate-500 font-bold">كل برنامج مصمم ليحل مشكلة معينة في بيئة العمل الخاصة بك.</p>
+            </div>
+            
+            <div class="grid md:grid-cols-2 xl:grid-cols-3 gap-8">
+                <!-- Word -->
+                <div class="fluent-card p-8 group cursor-pointer">
+                    <div class="app-icon-container bg-blue-50 text-blue-600 group-hover:bg-blue-600 group-hover:text-white transition-all">
+                        <i data-lucide="file-text"></i>
+                    </div>
+                    <h4 class="text-xl font-black mb-4">Microsoft Word</h4>
+                    <p class="text-slate-500 font-medium mb-6 text-sm">أقوى برنامج معالجة نصوص في العالم. لكتابة التقارير، الكتب، السير الذاتية، والرسائل الرسمية.</p>
+                    <div class="flex items-center gap-2 text-blue-600 text-xs font-black">
+                        استكشف الميزات <i data-lucide="arrow-left" class="w-4 h-4"></i>
+                    </div>
+                </div>
+
+                <!-- Excel -->
+                <div class="fluent-card p-8 group cursor-pointer">
+                    <div class="app-icon-container bg-emerald-50 text-emerald-600 group-hover:bg-emerald-600 group-hover:text-white transition-all">
+                        <i data-lucide="table"></i>
+                    </div>
+                    <h4 class="text-xl font-black mb-4">Microsoft Excel</h4>
+                    <p class="text-slate-500 font-medium mb-6 text-sm">برنامج الجداول البيانات العبقري. لتحليل البيانات، المحاسبة، والرسوم البيانية المعقدة.</p>
+                    <div class="flex items-center gap-2 text-emerald-600 text-xs font-black">
+                        استكشف الميزات <i data-lucide="arrow-left" class="w-4 h-4"></i>
+                    </div>
+                </div>
+
+                <!-- PowerPoint -->
+                <div class="fluent-card p-8 group cursor-pointer">
+                    <div class="app-icon-container bg-orange-50 text-orange-600 group-hover:bg-orange-600 group-hover:text-white transition-all">
+                        <i data-lucide="presentation"></i>
+                    </div>
+                    <h4 class="text-xl font-black mb-4">PowerPoint</h4>
+                    <p class="text-slate-500 font-medium mb-6 text-sm">حوّل أفكارك إلى عروض بصرية مذهلة. لتقديم المحاضرات، عروض المبيعات، والقصص البصرية.</p>
+                    <div class="flex items-center gap-2 text-orange-600 text-xs font-black">
+                        استكشف الميزات <i data-lucide="arrow-left" class="w-4 h-4"></i>
+                    </div>
+                </div>
+
+                <!-- Outlook -->
+                <div class="fluent-card p-8 group cursor-pointer">
+                    <div class="app-icon-container bg-blue-100 text-blue-700 group-hover:bg-blue-700 group-hover:text-white transition-all">
+                        <i data-lucide="mail"></i>
+                    </div>
+                    <h4 class="text-xl font-black mb-4">Microsoft Outlook</h4>
+                    <p class="text-slate-500 font-medium mb-6 text-sm">إدارة بريدك الإلكتروني، مواعيدك، وجهات اتصالك في مكان واحد باحترافية كاملة.</p>
+                    <div class="flex items-center gap-2 text-blue-700 text-xs font-black">
+                        استكشف الميزات <i data-lucide="arrow-left" class="w-4 h-4"></i>
+                    </div>
+                </div>
+
+                <!-- OneNote -->
+                <div class="fluent-card p-8 group cursor-pointer">
+                    <div class="app-icon-container bg-purple-50 text-purple-600 group-hover:bg-purple-600 group-hover:text-white transition-all">
+                        <i data-lucide="sticky-note"></i>
+                    </div>
+                    <h4 class="text-xl font-black mb-4">OneNote</h4>
+                    <p class="text-slate-500 font-medium mb-6 text-sm">مفكرتك الرقمية التي لا تنتهي. لتسجيل الملاحظات، الأفكار، والرسوم اليدوية على أي جهاز.</p>
+                    <div class="flex items-center gap-2 text-purple-600 text-xs font-black">
+                        استكشف الميزات <i data-lucide="arrow-left" class="w-4 h-4"></i>
+                    </div>
+                </div>
+
+                <!-- Teams -->
+                <div class="fluent-card p-8 group cursor-pointer">
+                    <div class="app-icon-container bg-indigo-50 text-indigo-600 group-hover:bg-indigo-600 group-hover:text-white transition-all">
+                        <i data-lucide="users"></i>
+                    </div>
+                    <h4 class="text-xl font-black mb-4">Microsoft Teams</h4>
+                    <p class="text-slate-500 font-medium mb-6 text-sm">مركز العمل الجماعي. محادثات، اجتماعات فيديو، ومشاركة ملفات مع فريقك في أي وقت.</p>
+                    <div class="flex items-center gap-2 text-indigo-600 text-xs font-black">
+                        استكشف الميزات <i data-lucide="arrow-left" class="w-4 h-4"></i>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- How it Works Section -->
+        <section id="how-it-works" class="px-6 lg:px-20 py-24 bg-slate-900 text-white rounded-[3rem] mx-4 lg:mx-20 mb-24 overflow-hidden relative">
+            <div class="relative z-10">
+                <h3 class="text-4xl font-black mb-12 text-center">كيف تبدأ رحلة <span class="text-blue-400">الإتقان</span>؟</h3>
+                <div class="grid md:grid-cols-3 gap-12">
+                    <div class="text-center">
+                        <div class="w-16 h-16 bg-blue-600 rounded-2xl flex items-center justify-center mx-auto mb-6 text-2xl font-black shadow-lg shadow-blue-500/20">1</div>
+                        <h5 class="text-xl font-bold mb-4">افهم الأساسيات</h5>
+                        <p class="text-slate-400 text-sm leading-relaxed">ابدأ ببرنامج Word لتعلم كيفية التعامل مع الواجهة المشتركة (Ribbon) التي تعتمد عليها كافة البرامج.</p>
+                    </div>
+                    <div class="text-center">
+                        <div class="w-16 h-16 bg-blue-600 rounded-2xl flex items-center justify-center mx-auto mb-6 text-2xl font-black shadow-lg shadow-blue-500/20">2</div>
+                        <h5 class="text-xl font-bold mb-4">تعلم لغة الأرقام</h5>
+                        <p class="text-slate-400 text-sm leading-relaxed">انتقل إلى Excel لتعلم الدوال الأساسية (SUM, AVERAGE, IF) وكيفية تنظيم البيانات في خلايا.</p>
+                    </div>
+                    <div class="text-center">
+                        <div class="w-16 h-16 bg-blue-600 rounded-2xl flex items-center justify-center mx-auto mb-6 text-2xl font-black shadow-lg shadow-blue-500/20">3</div>
+                        <h5 class="text-xl font-bold mb-4">اربط بين الأدوات</h5>
+                        <p class="text-slate-400 text-sm leading-relaxed">تعلم كيف تصدر جدول بيانات من Excel إلى عرض PowerPoint وتحدثه تلقائياً. هذا هو سحر الأوفيس.</p>
+                    </div>
+                </div>
+            </div>
+            <div class="absolute -bottom-24 -right-24 w-96 h-96 bg-blue-600/10 rounded-full blur-3xl"></div>
+        </section>
+
+        <!-- Download Section -->
+        <section id="download" class="px-6 lg:px-20 py-24">
+            <div class="max-w-5xl mx-auto bg-white rounded-[3rem] p-12 lg:p-20 shadow-2xl border border-slate-100">
+                <div class="text-center mb-16">
+                    <h3 class="text-4xl font-black mb-4">مركز <span class="text-blue-600">التحميل</span> الرسمي</h3>
+                    <p class="text-slate-500 font-bold">اختر النسخة التي تناسب احتياجاتك وميزانيتك.</p>
+                </div>
+
+                <div class="grid md:grid-cols-2 gap-8">
+                    <div class="p-10 rounded-3xl border-2 border-blue-600 bg-blue-50 relative overflow-hidden">
+                        <div class="absolute top-4 left-4 bg-blue-600 text-white text-[10px] font-black px-3 py-1 rounded-full">الأكثر طلباً</div>
+                        <h5 class="text-2xl font-black mb-4">Microsoft 365</h5>
+                        <p class="text-slate-600 text-sm mb-8 leading-relaxed">الاشتراك السحابي المتكامل. تحديثات مستمرة، مساحة 1 تيرابايت على OneDrive، وتعمل على 5 أجهزة في وقت واحد.</p>
+                        <button class="w-full bg-blue-600 text-white py-4 rounded-xl font-black shadow-lg shadow-blue-200 hover:bg-blue-700 transition">تحميل وتجربة مجانية</button>
+                    </div>
+                    <div class="p-10 rounded-3xl border-2 border-slate-100 bg-white">
+                        <h5 class="text-2xl font-black mb-4">Office 2021</h5>
+                        <p class="text-slate-600 text-sm mb-8 leading-relaxed">شراء لمرة واحدة لجهاز واحد فقط (PC أو Mac). مناسب لمن لا يحتاج لمساحة تخزين سحابية أو تحديثات دورية.</p>
+                        <button class="w-full bg-slate-900 text-white py-4 rounded-xl font-black hover:bg-slate-800 transition">شراء النسخة الكاملة</button>
+                    </div>
+                </div>
+
+                <div class="mt-16 pt-12 border-t border-slate-100">
+                    <div class="flex flex-col md:flex-row items-center justify-between gap-8">
+                        <div>
+                            <p class="font-black text-lg mb-2">هل تبحث عن النسخة المجانية؟</p>
+                            <p class="text-slate-500 text-sm font-medium">يمكنك استخدام Office Online مجاناً عبر المتصفح دون أي تحميل.</p>
+                        </div>
+                        <button class="text-blue-600 font-black flex items-center gap-2 hover:underline">
+                            استخدم Office Web مجاناً <i data-lucide="external-link" class="w-4 h-4"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- AI Assistant Section -->
+        <section id="ai-assistant" class="px-6 lg:px-20 py-24 bg-slate-50">
+            <div class="max-w-4xl mx-auto">
+                <div class="bg-white rounded-[3rem] overflow-hidden shadow-2xl border border-blue-100">
+                    <div class="bg-blue-600 p-10 text-white flex items-center justify-between">
+                        <div>
+                            <h4 class="text-3xl font-black mb-2">خبير الأوفيس الذكي</h4>
+                            <p class="text-blue-100 font-medium text-sm">اسألني عن أي معادلة، اختصار، أو طريقة عمل أي شيء في أوفيس.</p>
+                        </div>
+                        <div class="bg-white/20 p-4 rounded-2xl backdrop-blur-md">
+                            <i data-lucide="sparkles" class="w-10 h-10"></i>
+                        </div>
+                    </div>
+                    
+                    <div class="p-10">
+                        <div id="ai-chat-box" class="min-h-[200px] mb-8 bg-slate-50 rounded-2xl p-6 border border-slate-100">
+                            <p id="ai-response" class="text-slate-600 font-medium leading-relaxed italic">مرحباً! أنا خبير مايكروسوفت أوفيس. كيف يمكنني مساعدتك اليوم؟ (مثلاً: كيف أكتب معادلة IF في إكسيل؟)</p>
+                            <div id="ai-loading" class="hidden space-y-3 mt-4">
+                                <div class="h-3 bg-blue-100 rounded-full animate-pulse w-full"></div>
+                                <div class="h-3 bg-blue-100 rounded-full animate-pulse w-4/5"></div>
+                            </div>
+                        </div>
+                        
+                        <div class="relative">
+                            <input type="text" id="ai-input" placeholder="اكتب سؤالك هنا عن الأوفيس..." class="w-full bg-slate-50 border border-slate-200 rounded-2xl p-6 pr-16 outline-none focus:border-blue-600 transition font-bold">
+                            <button onclick="askAI()" id="send-btn" class="absolute left-4 top-4 bottom-4 bg-blue-600 text-white px-8 rounded-xl hover:bg-blue-700 transition flex items-center gap-2 font-black">
+                                اسأل <i data-lucide="send" class="w-4 h-4"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Footer -->
+        <footer class="bg-white border-t border-slate-200 py-16 px-6 lg:px-20">
+            <div class="flex flex-col md:flex-row items-center justify-between gap-8 max-w-7xl mx-auto">
+                <div>
+                    <h1 class="text-2xl font-black text-slate-800 mb-2 tracking-tight">أوفيس<span class="text-blue-600">خبير</span></h1>
+                    <p class="text-slate-400 text-xs font-bold uppercase tracking-widest">© 2025 دليلك الشامل لزيادة الإنتاجية</p>
+                </div>
+                <div class="flex gap-8 text-sm font-bold text-slate-500">
+                    <a href="#" class="hover:text-blue-600 transition">سياسة الخصوصية</a>
+                    <a href="#" class="hover:text-blue-600 transition">شروط الاستخدام</a>
+                    <a href="#" class="hover:text-blue-600 transition">اتصل بنا</a>
+                </div>
+            </div>
+        </footer>
+
+    </main>
+
+    <!-- Scripts -->
+    <script type="importmap">
+    {
+      "imports": {
+        "@google/genai": "https://esm.sh/@google/genai@^1.37.0"
+      }
+    }
+    </script>
+    <script type="module">
+        import { GoogleGenAI } from "@google/genai";
+
+        // Initialize Icons
+        lucide.createIcons();
+
+        // Active Link Handling
+        const sections = document.querySelectorAll("section");
+        const navLinks = document.querySelectorAll(".sidebar-link");
+
+        window.addEventListener("scroll", () => {
+            let current = "";
+            sections.forEach((section) => {
+                const sectionTop = section.offsetTop;
+                const sectionHeight = section.clientHeight;
+                if (pageYOffset >= sectionTop - 100) {
+                    current = section.getAttribute("id");
+                }
+            });
+
+            navLinks.forEach((link) => {
+                link.classList.remove("active");
+                if (link.getAttribute("href").includes(current)) {
+                    link.classList.add("active");
+                }
+            });
+        });
+
+        // AI Feature
+        window.askAI = async () => {
+            const input = document.getElementById('ai-input');
+            const responseText = document.getElementById('ai-response');
+            const loading = document.getElementById('ai-loading');
+            const btn = document.getElementById('send-btn');
+            
+            if (!input.value.trim()) return;
+
+            const userQuestion = input.value;
+            btn.disabled = true;
+            input.disabled = true;
+            responseText.classList.add('hidden');
+            loading.classList.remove('hidden');
+
+            try {
+                const ai = new GoogleGenAI({ apiKey: 'process.env.API_KEY' });
+                const result = await ai.models.generateContent({
+                    model: "gemini-3-flash-preview",
+                    contents: `أنت خبير تقني متخصص في منتجات Microsoft Office. 
+                    أجب على السؤال التالي المتعلق بالأوفيس: "${userQuestion}".
+                    تعليمات الإجابة:
+                    1. كن دقيقاً وعملياً.
+                    2. إذا كان السؤال عن معادلة إكسل، اكتب المعادلة بوضوح.
+                    3. إذا كان عن ميزة في وورد أو بوربوينت، اشرح خطوات تفعيلها.
+                    4. اجعل الأسلوب تعليمي ومبسط باللغة العربية.`
+                });
+                
+                responseText.innerText = result.text;
+                input.value = "";
+            } catch (error) {
+                console.error(error);
+                responseText.innerText = "عذراً، حدث خطأ في الاتصال بخبيرنا الذكي. حاول مرة أخرى لاحقاً.";
+            } finally {
+                btn.disabled = false;
+                input.disabled = false;
+                loading.classList.add('hidden');
+                responseText.classList.remove('hidden');
+            }
+        };
+
+        // Enter key to send
+        document.getElementById('ai-input').addEventListener('keypress', (e) => {
+            if (e.key === 'Enter') askAI();
+        });
+    </script>
+</body>
+</html>

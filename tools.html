@@ -1,0 +1,701 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Tools Fire | المؤسسة الدولية للمعدات والعدد</title>
+
+<meta name="description" content="Tools Fire – المؤسسة الدولية للمعدات والعدد. عدد كهربائية ويدوية ومعدات ثقيلة بأعلى جودة وأسعار تنافسية.">
+<meta name="robots" content="index, follow">
+
+<!-- Preview عند المشاركة (فيسبوك / واتساب) -->
+<meta property="og:title" content="Tools Fire | أقوى المعدات لأصعب المهام">
+<meta property="og:description" content="عدد كهربائية ويدوية ومعدات ثقيلة بضمان حقيقي وخدمة احترافية.">
+<meta property="og:image" content="https://www.toolsfire.com/og-image.jpg">
+<meta property="og:type" content="website">
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Cairo Font -->
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;900&display=swap" rel="stylesheet">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        body { font-family: 'Cairo', sans-serif; scroll-behavior: smooth; }
+        .product-card { transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1); }
+        .product-card:hover { transform: translateY(-12px); box-shadow: 0 30px 60px -12px rgba(234, 88, 12, 0.2); }
+        .modal, .cart-sidebar { display: none; opacity: 0; transition: all 0.3s ease; }
+        .modal.active, .cart-sidebar.active { display: flex; opacity: 1; }
+        .cart-sidebar-content { transform: translateX(100%); transition: transform 0.4s ease; }
+        .cart-sidebar.active .cart-sidebar-content { transform: translateX(0); }
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: #f1f5f9; }
+        ::-webkit-scrollbar-thumb { background: #ea580c; border-radius: 10px; }
+        @keyframes slideIn { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+        .animate-item { animation: slideIn 0.5s ease forwards; }
+        
+        /* Slider Styles */
+        .slider-container { position: relative; overflow: hidden; height: 500px; border-radius: 3rem; }
+        .slide { position: absolute; inset: 0; opacity: 0; transition: opacity 1s ease-in-out; display: flex; align-items: center; justify-content: center; }
+        .slide.active { opacity: 1; z-index: 10; }
+        .slide-content { transform: translateY(30px); opacity: 0; transition: all 0.8s ease-out 0.3s; }
+        .slide.active .slide-content { transform: translateY(0); opacity: 1; }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-900">
+<div id="cartNotification" class="fixed top-4 left-1/2 -translate-x-1/2 bg-green-600 text-white font-black px-6 py-3 rounded-xl shadow-lg opacity-0 pointer-events-none transition-all z-[2000]">
+    تم الإضافة للسلة ✅
+</div>
+
+    <!-- Header -->
+    <header class="bg-slate-900 text-white sticky top-0 z-[100] shadow-2xl border-b border-orange-600/30">
+        <div class="container mx-auto px-4 lg:px-12 py-5 flex items-center justify-between">
+            <!-- Logo -->
+            <div class="flex items-center gap-3 group cursor-pointer" onclick="location.reload()">
+                <div class="bg-orange-600 p-2.5 rounded-2xl group-hover:rotate-12 transition-transform shadow-lg shadow-orange-600/40">
+                    <i data-lucide="flame" class="w-8 h-8 text-white"></i>
+                </div>
+                <div class="flex flex-col leading-tight">
+                    <h1 class="text-2xl lg:text-3xl font-black uppercase tracking-tighter italic">Mundial <span class="text-orange-600 underline decoration-2">Mas</span></h1>
+                    <span class="text-[10px] text-orange-500 font-bold tracking-[0.2em] uppercase">Professional Grade Tools</span>
+                </div>
+            </div>
+
+            <!-- Search -->
+            <div class="hidden md:flex flex-1 max-w-2xl mx-12 relative">
+                <input type="text" id="searchInput" placeholder="ابحث في أكبر مستودع معدات..." 
+                       class="w-full bg-slate-800 border-2 border-slate-700 text-white rounded-2xl py-3.5 px-14 focus:outline-none focus:border-orange-600 transition-all font-bold">
+                <i data-lucide="search" class="absolute left-5 top-4 w-6 h-6 text-slate-500"></i>
+            </div>
+
+            <!-- Actions -->
+            <div class="flex items-center gap-6">
+                <div class="hidden lg:flex flex-col items-end">
+                    <span class="text-[10px] text-slate-400 font-black uppercase">الخط الساخن</span>
+                    <span class="text-xl font-black text-white">19550</span>
+                </div>
+                <button id="cartBtn" class="relative p-4 bg-slate-800 hover:bg-orange-600 rounded-2xl transition-all shadow-xl group">
+                    <i data-lucide="shopping-cart" class="w-7 h-7"></i>
+                    <span id="cartBadge" class="absolute -top-1 -right-1 bg-red-600 text-white text-[10px] font-black w-6 h-6 flex items-center justify-center rounded-full border-2 border-slate-900">0</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <div class="container mx-auto px-4 lg:px-12 py-12 flex flex-col lg:flex-row gap-12">
+        
+        <!-- Sidebar -->
+        <aside class="w-full lg:w-80 flex-shrink-0">
+            <div class="bg-white rounded-[2.5rem] p-8 shadow-2xl border border-gray-100 sticky top-32">
+                <h3 class="text-2xl font-black mb-8 flex items-center gap-3 text-slate-900 border-b pb-4">
+                    <i data-lucide="layers" class="text-orange-600 w-6 h-6"></i> الأقسام
+                </h3>
+                <nav id="categoryNav" class="space-y-3">
+                    <button data-cat="الكل" class="cat-btn active w-full text-right px-6 py-4 rounded-2xl font-black text-lg bg-orange-600 text-white shadow-xl shadow-orange-600/30 flex items-center gap-4 transition-all">
+                        <i data-lucide="box" class="w-5 h-5"></i> الكل
+                    </button>
+                    <button data-cat="كهربائية" class="cat-btn w-full text-right px-6 py-4 rounded-2xl font-black text-lg text-slate-600 hover:bg-slate-50 hover:text-orange-600 flex items-center gap-4 transition-all">
+                        <i data-lucide="zap" class="w-5 h-5"></i> عدد كهربائية
+                    </button>
+                    <button data-cat="يدوية" class="cat-btn w-full text-right px-6 py-4 rounded-2xl font-black text-lg text-slate-600 hover:bg-slate-50 hover:text-orange-600 flex items-center gap-4 transition-all">
+                        <i data-lucide="wrench" class="w-5 h-5"></i> عدد يدوية
+                    </button>
+                    <button data-cat="ثقيلة" class="cat-btn w-full text-right px-6 py-4 rounded-2xl font-black text-lg text-slate-600 hover:bg-slate-50 hover:text-orange-600 flex items-center gap-4 transition-all">
+                        <i data-lucide="truck" class="w-5 h-5"></i> معدات ثقيلة
+                    </button>
+                </nav>
+
+                <div class="mt-12 p-8 bg-slate-900 rounded-[2rem] text-white relative overflow-hidden group shadow-2xl">
+                    <div class="relative z-10">
+                        <h4 class="text-xl font-black mb-4 leading-tight">خصم 25% للشركات الكبرى</h4>
+                        <button class="bg-orange-600 py-3 w-full rounded-xl text-sm font-black hover:bg-orange-500 transition-all">اطلب عرض سعر</button>
+                    </div>
+                    <i data-lucide="construction" class="absolute -bottom-6 -left-6 w-32 h-32 text-white/5 group-hover:rotate-12 transition-transform duration-700"></i>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Product Grid & Slider -->
+        <main class="flex-1">
+            
+            <!-- Professional Slider -->
+            <div class="slider-container mb-16 shadow-2xl group">
+                <!-- Slides -->
+                <div class="slides h-full">
+                    <!-- Slide 1 -->
+                    <div class="slide active">
+                        <img src="https://images.unsplash.com/photo-1581244277943-fe4a9c777189?q=80&w=1600" class="w-full h-full object-cover" alt="Power Tools">
+                        <div class="absolute inset-0 bg-gradient-to-r from-slate-900/90 via-slate-900/40 to-transparent"></div>
+                        <div class="absolute inset-0 flex items-center px-12 lg:px-20 slide-content">
+                            <div class="max-w-2xl text-white">
+                                <span class="bg-orange-600 text-[10px] font-black px-4 py-1.5 rounded-full mb-6 inline-block uppercase tracking-widest">موسم 2025</span>
+                                <h2 class="text-5xl lg:text-7xl font-black mb-6 leading-tight italic tracking-tighter">أقوى المعدات <br><span class="text-orange-600">لأصعب المهام</span></h2>
+                                <p class="text-xl text-slate-300 font-bold mb-10 max-w-lg leading-relaxed">اكتشف تشكيلة واسعة من العدد الكهربائية واليدوية بأعلى معايير الجودة العالمية.</p>
+                                <div class="flex gap-4">
+                                    <button class="bg-orange-600 hover:bg-orange-700 text-white px-10 py-5 rounded-2xl font-black text-lg transition-all shadow-xl shadow-orange-600/30">تسوق الآن</button>
+                                    <button class="bg-white/10 hover:bg-white/20 backdrop-blur-md text-white px-10 py-5 rounded-2xl font-black text-lg transition-all">عروض حصرية</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Slide 2 -->
+                    <div class="slide">
+                        <img src="https://images.unsplash.com/photo-1542362567-b055002b91f4?q=80&w=1600" class="w-full h-full object-cover" alt="Industrial Tools">
+                        <div class="absolute inset-0 bg-gradient-to-r from-slate-900/90 via-slate-900/40 to-transparent"></div>
+                        <div class="absolute inset-0 flex items-center px-12 lg:px-20 slide-content">
+                            <div class="max-w-2xl text-white">
+                                <span class="bg-orange-600 text-[10px] font-black px-4 py-1.5 rounded-full mb-6 inline-block uppercase tracking-widest">ماركات عالمية</span>
+                                <h2 class="text-5xl lg:text-7xl font-black mb-6 leading-tight italic tracking-tighter">شريكك في <br><span class="text-orange-600">النجاح الصناعي</span></h2>
+                                <p class="text-xl text-slate-300 font-bold mb-10 max-w-lg leading-relaxed">نوفر حلولاً متكاملة للشركات والمصانع مع خدمات صيانة وضمان ممتد.</p>
+                                <div class="flex gap-4">
+                                    <button class="bg-orange-600 hover:bg-orange-700 text-white px-10 py-5 rounded-2xl font-black text-lg transition-all shadow-xl shadow-orange-600/30">تعرف علينا</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Navigation Arrows -->
+                <button id="prevSlide" class="absolute left-6 top-1/2 -translate-y-1/2 z-20 p-4 bg-white/10 hover:bg-orange-600 text-white rounded-2xl backdrop-blur-md transition-all opacity-0 group-hover:opacity-100">
+                    <i data-lucide="chevron-left" class="w-8 h-8"></i>
+                </button>
+                <button id="nextSlide" class="absolute right-6 top-1/2 -translate-y-1/2 z-20 p-4 bg-white/10 hover:bg-orange-600 text-white rounded-2xl backdrop-blur-md transition-all opacity-0 group-hover:opacity-100">
+                    <i data-lucide="chevron-right" class="w-8 h-8"></i>
+                </button>
+
+                <!-- Dots -->
+                <div class="absolute bottom-10 left-1/2 -translate-x-1/2 z-20 flex gap-3" id="sliderDots">
+                    <!-- Dots generated by JS -->
+                </div>
+            </div>
+
+            <div class="mb-10 flex flex-col md:flex-row justify-between items-end gap-6 border-b border-gray-200 pb-8">
+                <div>
+                    <h2 class="text-5xl font-black text-slate-900 mb-2 tracking-tighter italic">المستودع <span class="text-orange-600">الضخم</span></h2>
+                    <p class="text-lg text-slate-500 font-bold">نعرض حالياً أكثر من 100 منتج احترافي</p>
+                </div>
+            </div>
+
+            <div id="productGrid" class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-8">
+                <!-- Loaded via JS -->
+            </div>
+        </main>
+    </div>
+
+    <!-- Footer -->
+    <footer class="bg-slate-900 text-white mt-12 pb-12 pt-20 border-t-4 border-orange-600">
+        <div class="container mx-auto px-4 lg:px-12">
+            <!-- معلومات الفوتر السفلية -->
+            <div class="grid grid-cols-1 lg:grid-cols-4 gap-12 border-b border-slate-800 pb-16">
+                <div class="col-span-1 lg:col-span-2">
+                    <div class="flex items-center gap-3 mb-8">
+                        <div class="bg-orange-600 p-2 rounded-xl">
+                            <i data-lucide="flame" class="w-6 h-6 text-white"></i>
+                        </div>
+                        <h2 class="text-3xl font-black tracking-tighter italic">Tools <span class="text-orange-600">Fire</span></h2>
+                    </div>
+                    <p class="text-slate-400 font-bold text-lg leading-relaxed max-w-md">
+                        المؤسسة الدولية للمعدات والعدد، شريككم الموثوق في عالم البناء والصناعة منذ أكثر من 20 عاماً. نوفر أقوى الماركات العالمية بأسعار تنافسية وضمان حقيقي.
+                    </p>
+                </div>
+                
+                <div>
+                    <h4 class="text-xl font-black mb-8 border-r-4 border-orange-600 pr-4">تواصل معنا</h4>
+                    <ul class="space-y-6 text-slate-400 font-bold">
+                        <li class="flex items-center gap-4">
+                            <div class="w-10 h-10 bg-slate-800 rounded-xl flex items-center justify-center text-orange-600">
+                                <i data-lucide="phone" class="w-5 h-5"></i>
+                            </div>
+                            <div>
+                                <span class="block text-xs text-slate-500">الخط الساخن</span>
+                                <span class="text-white text-lg">19550</span>
+                            </div>
+                        </li>
+                        <li class="flex items-center gap-4">
+                            <div class="w-10 h-10 bg-slate-800 rounded-xl flex items-center justify-center text-orange-600">
+                                <i data-lucide="map-pin" class="w-5 h-5"></i>
+                            </div>
+                            <div>
+                                <span class="block text-xs text-slate-500">المقر الرئيسي</span>
+                                <span class="text-white">القاهرة، مدينة نصر، المنطقة الصناعية</span>
+                            </div>
+                        </li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h4 class="text-xl font-black mb-8 border-r-4 border-orange-600 pr-4">تابعنا على</h4>
+                    <div class="flex gap-4">
+                        <a href="#" class="w-12 h-12 bg-slate-800 rounded-xl flex items-center justify-center hover:bg-orange-600 transition-all text-white"><i data-lucide="facebook"></i></a>
+                        <a href="#" class="w-12 h-12 bg-slate-800 rounded-xl flex items-center justify-center hover:bg-orange-600 transition-all text-white"><i data-lucide="instagram"></i></a>
+                        <a href="#" class="w-12 h-12 bg-slate-800 rounded-xl flex items-center justify-center hover:bg-orange-600 transition-all text-white"><i data-lucide="twitter"></i></a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="pt-10 flex flex-col md:row justify-between items-center gap-6">
+                <p class="text-slate-500 font-bold text-sm">
+                    © 2024 Tools Fire - جميع الحقوق محفوظة للمؤسسة الدولية للمعدات
+                </p>
+                <div class="flex gap-8 text-slate-500 font-bold text-sm">
+                    <a href="#" class="hover:text-white transition-colors underline underline-offset-4">الشروط والأحكام</a>
+                    <a href="#" class="hover:text-white transition-colors underline underline-offset-4">سياسة الخصوصية</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Product Preview Modal -->
+<div id="previewModal" class="modal fixed inset-0 z-[1000] items-center justify-center p-4 bg-slate-900/90 backdrop-blur-md">
+  <div class="bg-white w-full h-full overflow-hidden relative shadow-2xl flex flex-col md:flex-row rounded-none">
+
+    <!-- زر الإغلاق -->
+    <button id="closeModal" class="absolute top-4 left-4 z-10 p-3 bg-white rounded-full shadow-2xl text-slate-900 hover:bg-orange-600 hover:text-white transition-all">
+      <i data-lucide="x" class="w-6 h-6"></i>
+    </button>
+
+    <!-- العمود الأيسر: الصور -->
+    <div class="md:w-1/2 bg-gray-50 flex flex-col items-center justify-start p-6 gap-4 overflow-y-auto">
+
+      <!-- الصورة الكبيرة -->
+      <img id="modalImg" src="" alt="" class="w-full h-96 object-contain drop-shadow-2xl mb-4">
+
+      <!-- الصور المصغرة -->
+      <div id="modalThumbs" class="flex gap-3 overflow-x-auto px-2">
+        <!-- الصور الصغيرة هتتحط هنا بالـ JS -->
+      </div>
+    </div>
+
+    <!-- العمود الأيمن: معلومات المنتج -->
+    <div class="md:w-1/2 p-8 flex flex-col justify-start gap-6 overflow-y-auto">
+
+      <h2 id="modalName" class="text-3xl lg:text-4xl font-black text-slate-900 leading-tight tracking-tighter"></h2>
+
+      <div class="flex items-baseline gap-2">
+        <span class="text-5xl font-black text-slate-900" id="modalPrice"></span>
+        <span class="text-2xl font-black text-orange-600">ج.م</span>
+      </div>
+
+      <p id="modalDesc" class="text-slate-600 text-lg leading-relaxed font-bold"></p>
+
+      <!-- رمز المنتج -->
+      <p id="modalCode" class="text-orange-600 font-black text-lg"></p>
+
+      <!-- زر مزيد من نفس النوع -->
+      <div id="moreFromCategory" class="text-center mt-2">
+  <span id="moreFromCategoryBtn" class="text-orange-600 font-black cursor-pointer hover:underline text-lg">مزيد من هذا النوع</span>
+</div>
+
+
+      <!-- زر أضف للسلة -->
+      <button id="modalAddToCart" class="w-full bg-slate-900 hover:bg-orange-600 text-white py-4 rounded-xl font-black text-xl flex items-center justify-center gap-2 transition-all active:scale-95">
+        <i data-lucide="shopping-cart" class="w-6 h-6"></i> أضف للسلة
+      </button>
+
+    </div>
+
+  </div>
+</div>
+
+    </div>
+
+    <!-- Cart Sidebar -->
+    <div id="cartSidebar" class="cart-sidebar fixed inset-0 z-[1001] bg-slate-900/80 backdrop-blur-sm justify-end">
+        <div class="cart-sidebar-content bg-white w-full max-w-md h-full shadow-2xl flex flex-col">
+            <div class="p-8 border-b border-gray-100 flex items-center justify-between bg-slate-50">
+                <h3 class="text-2xl font-black flex items-center gap-3">
+                    <i data-lucide="shopping-bag" class="text-orange-600"></i> سلة المشتريات
+                </h3>
+                <button id="closeCart" class="p-2 hover:bg-gray-200 rounded-full transition-all">
+                    <i data-lucide="x" class="w-6 h-6"></i>
+                </button>
+            </div>
+            
+            <div id="cartItemsList" class="flex-1 overflow-y-auto p-6 space-y-6">
+                <!-- Cart items load here -->
+            </div>
+
+            <div class="p-8 bg-slate-50 border-t border-gray-200">
+                <div class="flex justify-between items-center mb-6">
+                    <span class="text-xl font-bold text-slate-500">الإجمالي:</span>
+                    <span id="cartTotal" class="text-3xl font-black text-slate-900">0 ج.م</span>
+                </div>
+                <button class="w-full bg-orange-600 hover:bg-orange-700 text-white py-5 rounded-2xl font-black text-xl shadow-xl shadow-orange-600/20 active:scale-95 transition-all">
+                    إتمام الشراء الآن
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // --- System Logic & Database ---
+        let cart = [];
+        const brands = ["BOSCH", "DeWalt", "Makita", "Stanley", "Total", "Crown"];
+      const toolTypes = [
+    {
+        name: "مثقاب",
+        cat: "كهربائية",
+        priceRange: [2000, 6000],
+        images: [
+            "https://images.unsplash.com/photo-1597566608800-2b65b1626074?w=800",
+            "https://images.unsplash.com/photo-1597566608800-2b65b1626074?w=801",
+            "https://images.unsplash.com/photo-1597566608800-2b65b1626074?w=802",
+            "https://images.unsplash.com/photo-1597566608800-2b65b1626074?w=803"
+        ]
+    },
+    {
+        name: "صاروخ",
+        cat: "كهربائية",
+        priceRange: [1500, 4000],
+        images: [
+            "https://images.unsplash.com/photo-1600089795235-7c51e3f0e84f?w=800",
+            "https://images.unsplash.com/photo-1600089795235-7c51e3f0e84f?w=801",
+            "https://images.unsplash.com/photo-1600089795235-7c51e3f0e84f?w=802",
+            "https://images.unsplash.com/photo-1600089795235-7c51e3f0e84f?w=803"
+        ]
+    },
+    {
+        name: "طقم مفاتيح",
+        cat: "يدوية",
+        priceRange: [500, 2500],
+        images: [
+            "https://images.unsplash.com/photo-1581244277943-fe4a9c777189?w=800",
+            "https://images.unsplash.com/photo-1581244277943-fe4a9c777189?w=801",
+            "https://images.unsplash.com/photo-1581244277943-fe4a9c777189?w=802",
+            "https://images.unsplash.com/photo-1581244277943-fe4a9c777189?w=803"
+        ]
+    },
+    {
+        name: "كمبروسر هواء",
+        cat: "ثقيلة",
+        priceRange: [5000, 15000],
+        images: [
+            "https://images.unsplash.com/photo-1542362567-b055002b91f4?w=800",
+            "https://images.unsplash.com/photo-1542362567-b055002b91f4?w=801",
+            "https://images.unsplash.com/photo-1542362567-b055002b91f4?w=802",
+            "https://images.unsplash.com/photo-1542362567-b055002b91f4?w=803"
+        ]
+    },
+    {
+        name: "ميزان ليزر",
+        cat: "كهربائية",
+        priceRange: [2000, 8000],
+        images: [
+            "https://images.unsplash.com/photo-1530124560676-587cab91df31?w=800",
+            "https://images.unsplash.com/photo-1530124560676-587cab91df31?w=801",
+            "https://images.unsplash.com/photo-1530124560676-587cab91df31?w=802",
+            "https://images.unsplash.com/photo-1530124560676-587cab91df31?w=803"
+        ]
+    },
+    {
+        name: "مطرقة هدم",
+        cat: "ثقيلة",
+        priceRange: [7000, 20000],
+        images: [
+            "https://images.unsplash.com/photo-1504328345606-18bbc8c9d7d1?w=800",
+            "https://images.unsplash.com/photo-1504328345606-18bbc8c9d7d1?w=801",
+            "https://images.unsplash.com/photo-1504328345606-18bbc8c9d7d1?w=802",
+            "https://images.unsplash.com/photo-1504328345606-18bbc8c9d7d1?w=803"
+        ]
+    }
+];
+
+
+        // Generate 100 Products
+        const PRODUCTS = [];
+        for (let i = 1; i <= 300; i++) {
+            const type = toolTypes[Math.floor(Math.random() * toolTypes.length)];
+            const brand = brands[Math.floor(Math.random() * brands.length)];
+            const price = Math.floor(Math.random() * (type.priceRange[1] - type.priceRange[0]) + type.priceRange[0]);
+          PRODUCTS.push({
+    id: i,
+    name: `${type.name} احترافي ${i} - ماركة ${brand}`,
+    price: price,
+    category: type.cat,
+images: [...type.images],
+
+    description: `هذه المعدة من إنتاج شركة ${brand} العالمية...`,
+    code: `${type.name.slice(0,2).toUpperCase()}-${i.toString().padStart(4,'0')}`
+});
+
+        }
+
+        // --- Slider Logic ---
+        let currentSlide = 0;
+        const slides = document.querySelectorAll('.slide');
+        const dotsContainer = document.getElementById('sliderDots');
+
+        // Create Dots
+        slides.forEach((_, idx) => {
+            const dot = document.createElement('button');
+            dot.className = `w-3 h-3 rounded-full transition-all ${idx === 0 ? 'bg-orange-600 w-8' : 'bg-white/50'}`;
+            dot.onclick = () => goToSlide(idx);
+            dotsContainer.appendChild(dot);
+        });
+
+        function updateSlider() {
+            slides.forEach((slide, idx) => {
+                slide.classList.toggle('active', idx === currentSlide);
+            });
+            const dots = dotsContainer.querySelectorAll('button');
+            dots.forEach((dot, idx) => {
+                if (idx === currentSlide) {
+                    dot.classList.add('bg-orange-600', 'w-8');
+                    dot.classList.remove('bg-white/50');
+                } else {
+                    dot.classList.remove('bg-orange-600', 'w-8');
+                    dot.classList.add('bg-white/50');
+                }
+            });
+        }
+
+        function goToSlide(idx) {
+            currentSlide = idx;
+            updateSlider();
+        }
+
+        function nextSlide() {
+            currentSlide = (currentSlide + 1) % slides.length;
+            updateSlider();
+        }
+
+        function prevSlide() {
+            currentSlide = (currentSlide - 1 + slides.length) % slides.length;
+            updateSlider();
+        }
+
+        document.getElementById('nextSlide').onclick = nextSlide;
+        document.getElementById('prevSlide').onclick = prevSlide;
+
+        // Auto play
+        let slideInterval = setInterval(nextSlide, 5000);
+        document.querySelector('.slider-container').onmouseenter = () => clearInterval(slideInterval);
+        document.querySelector('.slider-container').onmouseleave = () => slideInterval = setInterval(nextSlide, 5000);
+
+        // --- Core Functions ---
+        function renderProducts(filter = "الكل", search = "") {
+            const grid = document.getElementById('productGrid');
+            grid.innerHTML = "";
+            const filtered = PRODUCTS.filter(p => {
+                const matchCat = filter === "الكل" || p.category === filter;
+                const matchSearch = p.name.toLowerCase().includes(search.toLowerCase()) 
+                 || p.code.toLowerCase().includes(search.toLowerCase());
+
+                return matchCat && matchSearch;
+            });
+
+            filtered.forEach(p => {
+            const card = document.createElement('div');
+card.className = "product-card bg-white rounded-[2.5rem] overflow-hidden shadow-sm border border-gray-100 flex flex-col group animate-item";
+card.onclick = () => openPreview(p.id);
+
+                card.innerHTML = `
+                    <div class="relative aspect-square bg-gray-50 p-8 overflow-hidden">
+                        <img src="${p.images[0]}" class="w-full h-full object-contain group-hover:scale-110 transition-transform duration-700">
+
+                        <div class="absolute top-6 left-6 bg-orange-600 text-white text-[10px] font-black px-4 py-1.5 rounded-lg shadow-xl uppercase">${p.category}</div>
+                    </div>
+                    <div class="p-8 flex flex-col flex-1">
+                        <h3 class="text-xl font-black text-slate-900 mb-4 h-[3.5rem] line-clamp-2 group-hover:text-orange-600 transition-colors">${p.name}</h3>
+                        <div class="flex items-baseline gap-2 mb-8">
+                            <span class="text-4xl font-black text-slate-900">${p.price.toLocaleString()}</span>
+                            <span class="text-sm font-black text-orange-600 uppercase">ج.م</span>
+                        </div>
+                        <div class="grid grid-cols-2 gap-3 mt-auto">
+                            <button onclick="openPreview(${p.id})" class="bg-slate-50 hover:bg-slate-900 hover:text-white py-4 rounded-xl font-black text-sm transition-all border border-slate-200">معاينة</button>
+                            <button onclick="addToCart(${p.id}, event)"
+ class="bg-orange-600 hover:bg-orange-700 text-white py-4 rounded-xl font-black text-sm transition-all shadow-lg shadow-orange-600/20">أضف للسلة</button>
+                        </div>
+                    </div>
+                `;
+                grid.appendChild(card);
+            });
+            lucide.createIcons();
+        }
+
+function addToCart(id, e) {
+    if (e) e.stopPropagation(); // ⛔ يمنع فتح المعاينة
+
+    const p = PRODUCTS.find(prod => prod.id === id);
+    const exists = cart.find(item => item.id === id);
+    if (exists) {
+        exists.qty++;
+    } else {
+        cart.push({ ...p, qty: 1 });
+    }
+    updateCartUI();
+
+    // --- Notification ---
+    const notif = document.getElementById('cartNotification');
+    notif.innerText = `تم إضافة "${p.name}" إلى السلة ✅`;
+    notif.classList.remove('opacity-0');
+    setTimeout(() => notif.classList.add('opacity-0'), 2000); // تختفي بعد ثانيتين
+
+    // Animation على أيقونة السلة
+    const btn = document.getElementById('cartBtn');
+    btn.classList.add('bg-orange-500', 'scale-125');
+    setTimeout(() => btn.classList.remove('bg-orange-500', 'scale-125'), 300);
+}
+
+
+        function removeFromCart(id) {
+            cart = cart.filter(item => item.id !== id);
+            updateCartUI();
+        }
+
+        function updateQty(id, delta) {
+            const item = cart.find(i => i.id === id);
+            if (item) {
+                item.qty += delta;
+                if (item.qty <= 0) removeFromCart(id);
+                else updateCartUI();
+            }
+        }
+
+        function updateCartUI() {
+            const badge = document.getElementById('cartBadge');
+            const totalEl = document.getElementById('cartTotal');
+            const list = document.getElementById('cartItemsList');
+            
+            let total = 0;
+            let count = 0;
+            list.innerHTML = "";
+
+            if (cart.length === 0) {
+                list.innerHTML = `<div class="text-center py-20 opacity-30 font-black"><i data-lucide="shopping-cart" class="w-16 h-16 mx-auto mb-4"></i> السلة فارغة</div>`;
+            } else {
+                cart.forEach(item => {
+                    total += item.price * item.qty;
+                    count += item.qty;
+                    list.innerHTML += `
+                        <div class="flex gap-4 bg-slate-50 p-4 rounded-2xl border border-gray-100 items-center">
+                            <img src="${item.image}" class="w-20 h-20 object-contain bg-white rounded-xl">
+                            <div class="flex-1">
+                                <h4 class="font-black text-sm mb-1">${item.name}</h4>
+                                <p class="text-orange-600 font-black text-xs">${item.price.toLocaleString()} ج.م</p>
+                                <div class="flex items-center gap-3 mt-3">
+                                    <button onclick="updateQty(${item.id}, -1)" class="w-8 h-8 bg-white border border-gray-200 rounded-lg font-black hover:bg-orange-600 hover:text-white transition-all">-</button>
+                                    <span class="font-black text-sm">${item.qty}</span>
+                                    <button onclick="updateQty(${item.id}, 1)" class="w-8 h-8 bg-white border border-gray-200 rounded-lg font-black hover:bg-orange-600 hover:text-white transition-all">+</button>
+                                </div>
+                            </div>
+                            <button onclick="removeFromCart(${item.id})" class="text-red-500 hover:bg-red-50 p-2 rounded-full"><i data-lucide="trash-2" class="w-5 h-5"></i></button>
+                        </div>
+                    `;
+                });
+            }
+            badge.innerText = count;
+            totalEl.innerText = `${total.toLocaleString()} ج.م`;
+            lucide.createIcons();
+        }
+
+        // --- UI Interactions ---
+window.openPreview = function(id) {
+    const p = PRODUCTS.find(prod => prod.id === id);
+
+    const modalImg = document.getElementById('modalImg');
+    const modalThumbs = document.getElementById('modalThumbs');
+
+    // الصورة الكبيرة أول صورة
+    modalImg.src = p.images[0];
+
+    // مسح أي صور سابقة
+    modalThumbs.innerHTML = "";
+
+    // إضافة الصور المصغرة
+    p.images.forEach(src => {
+        const thumb = document.createElement('img');
+        thumb.src = src;
+        thumb.className = "w-20 h-20 object-contain border-2 border-gray-200 rounded-xl cursor-pointer hover:border-orange-600 transition-all";
+        thumb.onclick = () => modalImg.src = src;
+        modalThumbs.appendChild(thumb);
+    });
+
+    document.getElementById('modalName').innerText = p.name;
+    document.getElementById('modalPrice').innerText = p.price.toLocaleString();
+    document.getElementById('modalDesc').innerText = p.description;
+    document.getElementById('modalCode').innerText = `رمز المنتج: ${p.code}`;
+
+    // زر أضف للسلة
+document.getElementById('modalAddToCart').onclick = () => {
+    addToCart(p.id);
+    // المودال يفضل مفتوح، ما فيش حاجة هنا
+};
+
+
+    document.getElementById('previewModal').classList.add('active');
+};
+
+// زر "مزيد من هذا النوع" يعمل فلترة للمنتجات حسب الفئة
+document.getElementById('moreFromCategoryBtn').onclick = () => {
+    document.getElementById('previewModal').classList.remove('active'); // إغلاق المودال
+    renderProducts(PRODUCTS.find(p => p.id === id).category); // عرض كل المنتجات من نفس الفئة
+    window.scrollTo({ top: 0, behavior: 'smooth' }); // النزول لفوق
+};
+
+
+        // زر إغلاق المودال
+// زر إغلاق المودال
+// زر إغلاق المودال
+document.getElementById('closeModal').onclick = () => {
+    document.getElementById('previewModal').classList.remove('active');
+};
+
+// زر إغلاق السلة
+const cartBtn = document.getElementById('cartBtn');
+const cartSidebar = document.getElementById('cartSidebar');
+
+cartBtn.onclick = (e) => {
+    e.stopPropagation(); // يمنع أي window.onclick من التأثير
+    cartSidebar.classList.add('active');
+};
+
+// زر إغلاق السلة
+document.getElementById('closeCart').onclick = () => cartSidebar.classList.remove('active');
+
+// إغلاق عند الضغط على الـ overlay (خارج السلة)
+window.onclick = (e) => {
+    if (e.target.id === 'cartSidebar') cartSidebar.classList.remove('active');
+    if (e.target.id === 'previewModal') document.getElementById('previewModal').classList.remove('active');
+};
+
+
+// إغلاق عند الضغط على الـ overlay (خارج المودال)
+window.onclick = (e) => {
+    if (e.target.id === 'previewModal') {
+        document.getElementById('previewModal').classList.remove('active');
+    }
+    if (e.target.id === 'cartSidebar') {
+        document.getElementById('cartSidebar').classList.remove('active');
+    }
+};
+
+
+        document.querySelectorAll('.cat-btn').forEach(btn => {
+            btn.onclick = () => {
+                document.querySelectorAll('.cat-btn').forEach(b => { b.classList.remove('bg-orange-600', 'text-white'); b.classList.add('text-slate-600'); });
+                btn.classList.add('bg-orange-600', 'text-white');
+                renderProducts(btn.getAttribute('data-cat'), document.getElementById('searchInput').value);
+            }
+        });
+
+        document.getElementById('searchInput').oninput = (e) => {
+            const activeCat = document.querySelector('.cat-btn.bg-orange-600').getAttribute('data-cat');
+            renderProducts(activeCat, e.target.value);
+        };
+
+        // Close on overlay
+        window.onclick = (e) => {
+            if (e.target.id === 'previewModal') e.target.classList.remove('active');
+            if (e.target.id === 'cartSidebar') e.target.classList.remove('active');
+        }
+
+        // Initial Load
+        renderProducts();
+        updateCartUI();
+        lucide.createIcons();
+    </script>
+</body>
+</html>

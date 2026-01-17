@@ -1,0 +1,467 @@
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>نيو سينما | NeoCinema - تجربة المشاهدة الفاخرة</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;900&family=Playfair+Display:wght@700;900&display=swap" rel="stylesheet">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        :root {
+            --accent-gold: #fbbf24;
+            --bg-deep: #050505;
+            --card-gray: #121212;
+        }
+        body { 
+            font-family: 'Cairo', sans-serif; 
+            background-color: var(--bg-deep);
+            color: white;
+            scroll-behavior: smooth;
+        }
+        .playfair { font-family: 'Playfair Display', serif; }
+        .sidebar { transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1); }
+        .movie-card { transition: all 0.5s ease; }
+        .movie-card:hover { transform: scale(1.05); z-index: 10; }
+        .movie-card:hover .movie-details { opacity: 1; transform: translateY(0); }
+        .glass { background: rgba(255, 255, 255, 0.03); backdrop-filter: blur(10px); border: 1px solid rgba(255, 255, 255, 0.05); }
+        .gold-gradient { background: linear-gradient(135deg, #fbbf24 0%, #d97706 100%); }
+        ::-webkit-scrollbar { width: 4px; }
+        ::-webkit-scrollbar-track { background: var(--bg-deep); }
+        ::-webkit-scrollbar-thumb { background: #333; border-radius: 10px; }
+        ::-webkit-scrollbar-thumb:hover { background: var(--accent-gold); }
+        .hero-overlay { background: linear-gradient(to top, var(--bg-deep) 0%, transparent 100%); }
+        .active-link { color: var(--accent-gold); position: relative; }
+        .active-link::after { content: ''; position: absolute; right: -20px; top: 50%; transform: translateY(-50%); width: 4px; height: 20px; background: var(--accent-gold); border-radius: 0 4px 4px 0; }
+    </style>
+</head>
+<body class="flex min-h-screen">
+
+    <!-- Sidebar Navigation -->
+    <aside class="sidebar hidden lg:flex fixed right-0 top-0 h-full w-24 hover:w-64 bg-black/40 backdrop-blur-2xl border-l border-white/5 z-50 flex-col py-10 items-center overflow-hidden group">
+        <div class="mb-12 cursor-pointer" onclick="location.reload()">
+            <div class="w-12 h-12 gold-gradient rounded-2xl flex items-center justify-center shadow-lg shadow-amber-500/20">
+                <i data-lucide="clapperboard" class="text-black"></i>
+            </div>
+        </div>
+        
+        <nav class="flex flex-col gap-8 w-full px-6">
+            <button onclick="filterMedia('all', event)" class="nav-item active-link flex items-center gap-4 transition group/item">
+                <i data-lucide="home" class="w-6 h-6 shrink-0"></i>
+                <span class="opacity-0 group-hover:opacity-100 transition-opacity font-bold">الرئيسية</span>
+            </button>
+            <button onclick="filterMedia('movie', event)" class="nav-item flex items-center gap-4 text-gray-500 hover:text-white transition group/item">
+                <i data-lucide="film" class="w-6 h-6 shrink-0"></i>
+                <span class="opacity-0 group-hover:opacity-100 transition-opacity font-bold">الأفلام</span>
+            </button>
+            <button onclick="filterMedia('series', event)" class="nav-item flex items-center gap-4 text-gray-500 hover:text-white transition group/item">
+                <i data-lucide="tv" class="w-6 h-6 shrink-0"></i>
+                <span class="opacity-0 group-hover:opacity-100 transition-opacity font-bold">المسلسلات</span>
+            </button>
+            <button onclick="filterMedia('cartoon', event)" class="nav-item flex items-center gap-4 text-gray-500 hover:text-white transition group/item">
+                <i data-lucide="sparkles" class="w-6 h-6 shrink-0"></i>
+                <span class="opacity-0 group-hover:opacity-100 transition-opacity font-bold">كرتون</span>
+            </button>
+            <button onclick="toggleWatchlist(true)" class="nav-item flex items-center gap-4 text-gray-500 hover:text-white transition group/item">
+                <i data-lucide="bookmark" class="w-6 h-6 shrink-0"></i>
+                <span class="opacity-0 group-hover:opacity-100 transition-opacity font-bold">قائمتي</span>
+            </button>
+        </nav>
+
+        <div class="mt-auto">
+            <button class="w-10 h-10 rounded-full bg-gray-800 border border-white/10 flex items-center justify-center overflow-hidden">
+                <img src="https://api.dicebear.com/7.x/avataaars/svg?seed=Felix" alt="User">
+            </button>
+        </div>
+    </aside>
+
+    <!-- Main Content Area -->
+    <main class="flex-grow lg:mr-24 px-6 md:px-12 py-8">
+        
+        <!-- Header -->
+        <header class="flex items-center justify-between mb-12">
+            <div class="flex items-center gap-4">
+                <h1 class="text-3xl font-black playfair uppercase tracking-tighter">Neo<span class="text-amber-400">Cinema</span></h1>
+                <div class="hidden md:flex bg-white/5 border border-white/5 px-3 py-1 rounded-full text-[10px] font-black uppercase text-gray-500 tracking-widest">Premium Streaming</div>
+            </div>
+            
+            <div class="flex items-center gap-6">
+                <div class="relative group">
+                    <input type="text" id="searchInput" oninput="handleSearch()" placeholder="ابحث عن فيلم، مسلسل..." class="bg-white/5 border border-white/5 rounded-2xl py-3 px-12 outline-none focus:border-amber-400/50 w-64 lg:w-96 transition-all text-sm font-medium">
+                    <i data-lucide="search" class="absolute right-4 top-1/2 -translate-y-1/2 w-4 h-4 text-gray-500 group-focus-within:text-amber-400 transition"></i>
+                </div>
+            </div>
+        </header>
+
+        <!-- Featured Hero Carousel (Simple) -->
+        <section class="relative h-[60vh] rounded-[3rem] overflow-hidden mb-20 group">
+            <img id="heroImg" src="https://images.unsplash.com/photo-1626814026160-2237a95fc5a0?q=80&w=2000" class="w-full h-full object-cover">
+            <div class="absolute inset-0 hero-overlay"></div>
+            <div class="absolute bottom-16 right-16 left-16 flex flex-col items-start text-right">
+                <span class="bg-amber-400 text-black px-4 py-1.5 rounded-full text-[10px] font-black uppercase mb-4">حصرياً الآن</span>
+                <h2 id="heroTitle" class="text-5xl md:text-7xl font-black mb-6 leading-none playfair">The <span class="text-amber-400">Gladiator</span> II</h2>
+                <p id="heroDesc" class="text-gray-300 max-w-2xl text-lg mb-10 font-medium">رحلة جديدة من الانتقام والمجد في قلب روما القديمة. شاهد أقوى إنتاج سينمائي لهذا العام.</p>
+                <div class="flex gap-4">
+                    <button class="bg-white text-black px-10 py-4 rounded-2xl font-black flex items-center gap-3 hover:bg-amber-400 transition active:scale-95 shadow-2xl shadow-white/5">
+                        <i data-lucide="play" class="fill-current"></i> شاهد الآن
+                    </button>
+                    <button class="bg-white/10 backdrop-blur-xl border border-white/10 text-white px-10 py-4 rounded-2xl font-black hover:bg-white/20 transition">
+                        + أضف للمفضلة
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Filters & Sections -->
+        <div class="flex items-center justify-between mb-10">
+            <h3 class="text-3xl font-black">أحدث <span class="text-amber-400">الإضافات</span></h3>
+            <div class="flex bg-white/5 p-1 rounded-2xl border border-white/5 overflow-x-auto max-w-full">
+                <button onclick="filterMedia('all', event)" class="section-btn active px-6 py-2 rounded-xl text-xs font-black transition bg-amber-400 text-black">الكل</button>
+                <button onclick="filterMedia('movie', event)" class="section-btn px-6 py-2 rounded-xl text-xs font-black transition text-gray-400 hover:text-white">أفلام</button>
+                <button onclick="filterMedia('series', event)" class="section-btn px-6 py-2 rounded-xl text-xs font-black transition text-gray-400 hover:text-white">مسلسلات</button>
+                <button onclick="filterMedia('cartoon', event)" class="section-btn px-6 py-2 rounded-xl text-xs font-black transition text-gray-400 hover:text-white">أنمي</button>
+            </div>
+        </div>
+
+        <!-- Media Grid -->
+        <div id="mediaGrid" class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-8">
+            <!-- 60+ Items will be injected here -->
+        </div>
+
+        <!-- Load More placeholder -->
+        <div class="mt-20 flex justify-center">
+            <button class="text-gray-500 font-black text-sm uppercase tracking-widest border-b-2 border-gray-800 pb-2 hover:text-amber-400 hover:border-amber-400 transition">استعراض المزيد من الأرشيف</button>
+        </div>
+    </main>
+
+    <!-- Movie Details Modal -->
+    <div id="mediaModal" class="fixed inset-0 z-[100] hidden flex items-center justify-center p-4">
+        <div class="absolute inset-0 bg-black/95 modal-bg" onclick="closeModal()"></div>
+        <div class="bg-neutral-900 w-full max-w-7xl max-h-[92vh] overflow-y-auto rounded-[3.5rem] shadow-2xl relative z-10 flex flex-col lg:flex-row border border-white/5 animate-in fade-in zoom-in duration-300">
+            <button onclick="closeModal()" class="absolute top-10 right-10 p-3 bg-white/5 rounded-2xl hover:bg-amber-400 hover:text-black z-20 transition-all"><i data-lucide="x"></i></button>
+            
+            <div class="lg:w-2/5 relative">
+                <img id="modalImg" src="" class="w-full h-full object-cover">
+                <div class="absolute inset-0 bg-gradient-to-t from-neutral-900 via-neutral-900/20 to-transparent"></div>
+            </div>
+
+            <div class="lg:w-3/5 p-12 lg:p-20 flex flex-col">
+                <div class="mb-10">
+                    <div class="flex items-center gap-3 mb-6">
+                        <span id="modalYear" class="text-amber-400 font-black text-xs">2024</span>
+                        <span class="w-1 h-1 bg-gray-600 rounded-full"></span>
+                        <span id="modalType" class="text-gray-400 font-black text-xs uppercase tracking-widest">MOVIE</span>
+                        <span class="w-1 h-1 bg-gray-600 rounded-full"></span>
+                        <span id="modalRating" class="bg-white/5 px-2 py-0.5 rounded text-[10px] font-black border border-white/10">IMDb 8.5</span>
+                    </div>
+                    <h2 id="modalTitle" class="text-5xl md:text-7xl font-black mb-8 leading-tight playfair"></h2>
+                    <p id="modalDesc" class="text-gray-400 leading-relaxed text-xl mb-12 font-medium"></p>
+                </div>
+
+                <!-- AI Critic -->
+                <div class="bg-white/5 rounded-[2.5rem] p-10 mb-12 border border-white/5 relative overflow-hidden group">
+                    <div class="flex items-center gap-4 mb-6 text-amber-400">
+                        <div class="bg-amber-400 text-black p-2.5 rounded-2xl shadow-lg animate-pulse"><i data-lucide="mic"></i></div>
+                        <h5 class="font-black text-2xl">الناقد السينمائي (AI)</h5>
+                    </div>
+                    <div id="aiLoading" class="hidden space-y-4">
+                        <div class="h-3 bg-white/5 rounded-full animate-pulse w-full"></div>
+                        <div class="h-3 bg-white/5 rounded-full animate-pulse w-4/5"></div>
+                    </div>
+                    <p id="aiContent" class="text-gray-300 italic leading-relaxed text-lg font-medium">هل تريد معرفة رأي النقاد قبل المشاهدة؟ أنا هنا لتحليل العمل لك!</p>
+                    <button onclick="getAIReview()" id="aiBtn" class="mt-8 bg-amber-400 text-black px-10 py-3.5 rounded-2xl font-black text-sm hover:bg-white transition shadow-xl shadow-amber-500/10">اسمع رأي الناقد</button>
+                </div>
+
+                <div class="mt-auto grid grid-cols-1 sm:grid-cols-2 gap-6">
+                    <button class="bg-white text-black py-6 rounded-3xl font-black text-xl hover:bg-amber-400 transition flex items-center justify-center gap-4 active:scale-95">
+                        <i data-lucide="play-circle" class="w-8 h-8"></i> مشاهدة الآن
+                    </button>
+                    <button class="bg-white/5 border border-white/10 text-white py-6 rounded-3xl font-black text-xl hover:bg-white/10 transition flex items-center justify-center gap-4">
+                        <i data-lucide="download-cloud" class="w-8 h-8"></i> تحميل 4K
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Watchlist Drawer -->
+    <div id="watchlistOverlay" class="fixed inset-0 bg-black/80 z-[120] hidden backdrop-blur-xl transition-opacity opacity-0" onclick="toggleWatchlist(false)"></div>
+    <div id="watchlistDrawer" class="fixed top-0 right-0 h-full w-full sm:w-[450px] bg-black z-[121] shadow-2xl translate-x-full transition-transform duration-500 flex flex-col border-l border-white/5">
+        <div class="p-10 border-b border-white/5 flex items-center justify-between">
+            <h4 class="text-3xl font-black playfair uppercase tracking-tighter">My <span class="text-amber-400">List</span></h4>
+            <button onclick="toggleWatchlist(false)" class="p-3 hover:bg-white/5 rounded-2xl transition"><i data-lucide="x"></i></button>
+        </div>
+        <div id="watchlistItems" class="flex-grow overflow-y-auto p-10 space-y-8">
+            <!-- Items -->
+        </div>
+    </div>
+
+    <!-- JavaScript -->
+    <script type="importmap">
+    {
+      "imports": {
+        "@google/genai": "https://esm.sh/@google/genai@^1.37.0"
+      }
+    }
+    </script>
+    <script type="module">
+        import { GoogleGenAI } from "@google/genai";
+
+        // قاعدة بيانات ضخمة - 60+ عمل فني
+        const DATABASE = [
+            // MOVIES (20)
+            { id: 1, title: "The Gladiator II", year: 2024, type: "movie", rating: 8.2, image: "https://images.unsplash.com/photo-1626814026160-2237a95fc5a0?w=800", desc: "ملحمة تاريخية تستكمل صراع القوة والانتقام في ساحات روما." },
+            { id: 2, title: "Oppenheimer", year: 2023, type: "movie", rating: 8.4, image: "https://images.unsplash.com/photo-1485846234645-a62644f84728?w=800", desc: "قصة الفيزيائي روبرت أوبنهايمر ودوره في تطوير القنبلة الذرية." },
+            { id: 3, title: "Dune: Part Two", year: 2024, type: "movie", rating: 8.6, image: "https://images.unsplash.com/photo-1509248961158-e54f6934749c?w=800", desc: "بول أتريدس يوحد قبائل الفريمن في معركته ضد الهاركونن." },
+            { id: 4, title: "Interstellar", year: 2014, type: "movie", rating: 8.7, image: "https://images.unsplash.com/photo-1614728263952-84ea256f9679?w=800", desc: "رحلة عبر الثقوب الدودية بحثاً عن موطن جديد للبشرية." },
+            { id: 5, title: "Joker: Folie à Deux", year: 2024, type: "movie", rating: 7.8, image: "https://images.unsplash.com/photo-1531259683007-016a7b628fc3?w=800", desc: "آرثر فليك يعود في صراع موسيقي ونفسي داخل جدران المصحة." },
+            { id: 6, title: "The Dark Knight", year: 2008, type: "movie", rating: 9.0, image: "https://images.unsplash.com/photo-1478720568477-152d9b164e26?w=800", desc: "أعظم صراع بين باتمان والجوكر في شوارع غوثام." },
+            { id: 7, title: "The Godfather", year: 1972, type: "movie", rating: 9.2, image: "https://images.unsplash.com/photo-1594909122845-11baa439b7bf?w=800", desc: "كلاسيكية الجريمة وسلطة عائلة كورليوني." },
+            { id: 8, title: "Inception", year: 2010, type: "movie", rating: 8.8, image: "https://images.unsplash.com/photo-1501446529957-6226bd447c46?w=800", desc: "سرقة الأفكار من داخل الأحلام في رحلة ذهنية معقدة." },
+            { id: 9, title: "Killers of the Flower Moon", year: 2023, type: "movie", rating: 7.7, image: "https://images.unsplash.com/photo-1440404653325-ab127d49abc1?w=800", desc: "تحقيق في جرائم قتل غامضة استهدفت قبيلة أوسيدج." },
+            { id: 10, title: "The Batman", year: 2022, type: "movie", rating: 7.8, image: "https://images.unsplash.com/photo-1509248961158-e54f6934749c?w=800", desc: "باتمان في بداياته كمحقق يلاحق قاتلاً متسلسلاً سادياً." },
+            { id: 11, title: "Avatar: Way of Water", year: 2022, type: "movie", rating: 7.6, image: "https://images.unsplash.com/photo-1614728263952-84ea256f9679?w=800", desc: "عالم باندورا المائي وصراع جديد لحماية العائلة." },
+            { id: 12, title: "Parasite", year: 2019, type: "movie", rating: 8.5, image: "https://images.unsplash.com/photo-1594909122845-11baa439b7bf?w=800", desc: "تسلل عائلة فقيرة إلى حياة عائلة غنية في دراما كورية مبهرة." },
+            { id: 13, title: "Everything Everywhere All at Once", year: 2022, type: "movie", rating: 7.8, image: "https://images.unsplash.com/photo-1614728263952-84ea256f9679?w=800", desc: "مواجهة في العوالم المتوازية لإنقاذ الوجود." },
+            { id: 14, title: "Spider-Man: Across the Spider-Verse", year: 2023, type: "movie", rating: 8.6, image: "https://images.unsplash.com/photo-1612033448550-9d6f9c17f07d?w=800", desc: "مايلز موراليس في رحلة عبر الأكوان المتعددة للرسوم." },
+            { id: 15, title: "Whiplash", year: 2014, type: "movie", rating: 8.5, image: "https://images.unsplash.com/photo-1511671782779-c97d3d27a1d4?w=800", desc: "علاقة قاسية بين عازف طبول طموح ومعلم صارم." },
+            { id: 16, title: "The Prestige", year: 2006, type: "movie", rating: 8.5, image: "https://images.unsplash.com/photo-1594909122845-11baa439b7bf?w=800", desc: "منافسة قاتلة بين ساحرين في لندن القرن التاسع عشر." },
+            { id: 17, title: "Mad Max: Fury Road", year: 2015, type: "movie", rating: 8.1, image: "https://images.unsplash.com/photo-1509248961158-e54f6934749c?w=800", desc: "مطاردة جنونية في عالم ما بعد الكارثة." },
+            { id: 18, title: "The Revenant", year: 2015, type: "movie", rating: 8.0, image: "https://images.unsplash.com/photo-1485846234645-a62644f84728?w=800", desc: "صراع من أجل البقاء في براري الثلوج القاتلة." },
+            { id: 19, title: "John Wick: Chapter 4", year: 2023, type: "movie", rating: 7.7, image: "https://images.unsplash.com/photo-1531259683007-016a7b628fc3?w=800", desc: "جون ويك في معركته الأخيرة ضد المجلس الأعلى." },
+            { id: 20, title: "Babylon", year: 2022, type: "movie", rating: 7.1, image: "https://images.unsplash.com/photo-1440404653325-ab127d49abc1?w=800", desc: "صعود وسقوط الطموحات في هوليوود المبكرة." },
+
+            // SERIES (20)
+            { id: 21, title: "House of the Dragon", year: 2022, type: "series", rating: 8.4, image: "https://images.unsplash.com/photo-1500916434205-0c7742ddb608?w=800", desc: "تاريخ عائلة التارغارين والصراع على العرش الحديدي." },
+            { id: 22, title: "The Last of Us", year: 2023, type: "series", rating: 8.8, image: "https://images.unsplash.com/photo-1612287230202-1ff1d85d1bdf?w=800", desc: "رحلة جول وإيلي عبر أمريكا المدمرة بسبب وباء الفطريات." },
+            { id: 23, title: "Succession", year: 2018, type: "series", rating: 8.9, image: "https://images.unsplash.com/photo-1507679799987-c73779587ccf?w=800", desc: "صراع الأبناء على إرث والدهم في إمبراطورية إعلامية ضخمة." },
+            { id: 24, title: "Breaking Bad", year: 2008, type: "series", rating: 9.5, image: "https://images.unsplash.com/photo-1594909122845-11baa439b7bf?w=800", desc: "تحول مدرس كيمياء إلى إمبراطور للمخدرات لإنقاذ عائلته." },
+            { id: 25, title: "The Bear", year: 2022, type: "series", rating: 8.6, image: "https://images.unsplash.com/photo-1556910103-1c02745aae4d?w=800", desc: "طباخ شاب يعود لإدارة مطعم عائلته المتهالك." },
+            { id: 26, title: "Shogun", year: 2024, type: "series", rating: 8.7, image: "https://images.unsplash.com/photo-1540959733332-eab4deabeeaf?w=800", desc: "صراع القوى في اليابان القديمة من منظور بحار إنجليزي." },
+            { id: 27, title: "Better Call Saul", year: 2015, type: "series", rating: 9.0, image: "https://images.unsplash.com/photo-1589829545856-d10d557cf95f?w=800", desc: "كيف تحول جيمي ماكجيل إلى المحامي الشهير سول غودمان." },
+            { id: 28, title: "Severance", year: 2022, type: "series", rating: 8.7, image: "https://images.unsplash.com/photo-1504384308090-c894fdcc538d?w=800", desc: "شركة تفصل ذكريات العمل عن الحياة الشخصية لموظفيها." },
+            { id: 29, title: "The Boys", year: 2019, type: "series", rating: 8.7, image: "https://images.unsplash.com/photo-1612287230202-1ff1d85d1bdf?w=800", desc: "مجموعة من البشر يحاولون كشف حقيقة الأبطال الخارقين الفاسدين." },
+            { id: 30, title: "Dark", year: 2017, type: "series", rating: 8.7, image: "https://images.unsplash.com/photo-1501446529957-6226bd447c46?w=800", desc: "اختفاء أطفال يكشف أسراراً مرعبة عبر الزمن في بلدة ألمانية." },
+            { id: 31, title: "Stranger Things", year: 2016, type: "series", rating: 8.7, image: "https://images.unsplash.com/photo-1614728263952-84ea256f9679?w=800", desc: "أحداث خارقة وغامضة في بلدة هوكينز خلال الثمانينات." },
+            { id: 32, title: "The Crown", year: 2016, type: "series", rating: 8.6, image: "https://images.unsplash.com/photo-1513635269975-59663e0ac1ad?w=800", desc: "تاريخ عهد الملكة إليزابيث الثانية والتحديات السياسية." },
+            { id: 33, title: "Ted Lasso", year: 2020, type: "series", rating: 8.8, image: "https://images.unsplash.com/photo-1517466787929-bc90951d0974?w=800", desc: "مدرب كرة قدم أمريكية يتولى تدريب فريق كرة قدم إنجليزي." },
+            { id: 34, title: "Beef", year: 2023, type: "series", rating: 8.0, image: "https://images.unsplash.com/photo-1533134486753-c81769195283?w=800", desc: "حادث مروري بسيط يتحول إلى هوس انتقامي بين شخصين." },
+            { id: 35, title: "Andor", year: 2022, type: "series", rating: 8.4, image: "https://images.unsplash.com/photo-1614850523296-d8c1af93d400?w=800", desc: "بدايات الثورة ضد الإمبراطورية في عالم ستار وورز." },
+            { id: 36, title: "Yellowstone", year: 2018, type: "series", rating: 8.7, image: "https://images.unsplash.com/photo-1533134486753-c81769195283?w=800", desc: "عائلة داتون وصراعهم لحماية أكبر مزرعة في أمريكا." },
+            { id: 37, title: "Peaky Blinders", year: 2013, type: "series", rating: 8.8, image: "https://images.unsplash.com/photo-1594909122845-11baa439b7bf?w=800", desc: "عصابة شيلبي وصعودهم في برمنغهام بعد الحرب العالمية الأولى." },
+            { id: 38, title: "Black Mirror", year: 2011, type: "series", rating: 8.7, image: "https://images.unsplash.com/photo-1504384308090-c894fdcc538d?w=800", desc: "الجانب المظلم للتكنولوجيا وتأثيرها على البشرية." },
+            { id: 39, title: "Sherlock", year: 2010, type: "series", rating: 9.1, image: "https://images.unsplash.com/photo-1513635269975-59663e0ac1ad?w=800", desc: "رؤية عصرية للمحقق الشهير شيرلوك هولمز في لندن." },
+            { id: 40, title: "The Office (US)", year: 2005, type: "series", rating: 9.0, image: "https://images.unsplash.com/photo-1497215728101-856f4ea42174?w=800", desc: "يوميات مضحكة لموظفي شركة ورق في سكرانتون." },
+
+            // CARTOON/ANIME (20)
+            { id: 41, title: "Attack on Titan", year: 2013, type: "cartoon", rating: 9.1, image: "https://images.unsplash.com/photo-1541562232579-512a21360020?w=800", desc: "البشرية تواجه العمالقة خلف جدران عملاقة." },
+            { id: 42, title: "Spirited Away", year: 2001, type: "cartoon", rating: 8.6, image: "https://images.unsplash.com/photo-1493976040374-85c8e12f0c0e?w=800", desc: "فتاة تدخل عالماً سحرياً محكوماً بالأرواح." },
+            { id: 43, title: "Spider-Man: Spider-Verse", year: 2018, type: "cartoon", rating: 8.4, image: "https://images.unsplash.com/photo-1612033448550-9d6f9c17f07d?w=800", desc: "مايلز موراليس يكتشف وجود نسخ أخرى من سبايدرمان." },
+            { id: 44, title: "Rick and Morty", year: 2013, type: "cartoon", rating: 9.1, image: "https://images.unsplash.com/photo-1533134486753-c81769195283?w=800", desc: "مغامرات خيال علمي مجنونة عبر الأبعاد." },
+            { id: 45, title: "Avatar: Last Airbender", year: 2005, type: "cartoon", rating: 9.3, image: "https://images.unsplash.com/photo-1612033448550-9d6f9c17f07d?w=800", desc: "آن يحاول إتقان العناصر الأربعة لإنقاذ العالم." },
+            { id: 46, title: "Death Note", year: 2006, type: "cartoon", rating: 9.0, image: "https://images.unsplash.com/photo-1533134486753-c81769195283?w=800", desc: "طالب يجد مفكرة تقتل كل من يكتب اسمه فيها." },
+            { id: 47, title: "Fullmetal Alchemist: B", year: 2009, type: "cartoon", rating: 9.1, image: "https://images.unsplash.com/photo-1533134486753-c81769195283?w=800", desc: "أخوان يبحثان عن حجر الفلاسفة لاستعادة أجسادهما." },
+            { id: 48, title: "Bluey", year: 2018, type: "cartoon", rating: 9.4, image: "https://images.unsplash.com/photo-1519235106638-30cc49b5fcfe?w=800", desc: "مغامرات يومية لطيفة لكلبة صغيرة وعائلتها." },
+            { id: 49, title: "Kimetsu no Yaiba", year: 2019, type: "cartoon", rating: 8.7, image: "https://images.unsplash.com/photo-1533134486753-c81769195283?w=800", desc: "تانجيرو ينضم لفيلق قتلة الشياطين لإنقاذ أخته." },
+            { id: 50, name: "The Lion King", year: 1994, type: "cartoon", rating: 8.5, image: "https://images.unsplash.com/photo-1518831959646-742c3a14ebf7?w=800", desc: "سيمبا في رحلته لاستعادة عرشه كملك للغابة." },
+            { id: 51, title: "Hunter x Hunter", year: 2011, type: "cartoon", rating: 9.0, image: "https://images.unsplash.com/photo-1533134486753-c81769195283?w=800", desc: "غون يبدأ رحلته ليصبح صياداً ويبحث عن والده." },
+            { id: 52, title: "Arcane", year: 2021, type: "cartoon", rating: 9.0, image: "https://images.unsplash.com/photo-1504384308090-c894fdcc538d?w=800", desc: "قصة نشأة بطلات ليج أوف ليجيندز في مدينة بيلتوفر." },
+            { id: 53, title: "One Piece", year: 1999, type: "cartoon", rating: 8.9, image: "https://images.unsplash.com/photo-1504384308090-c894fdcc538d?w=800", desc: "لوفي وطاقمه في رحلة للبحث عن كنز الون بيس." },
+            { id: 54, title: "Jujutsu Kaisen", year: 2020, type: "cartoon", rating: 8.6, image: "https://images.unsplash.com/photo-1504384308090-c894fdcc538d?w=800", desc: "قتال اللعنات في عالم يواجه فيه البشر قوى خفية." },
+            { id: 55, title: "Bojack Horseman", year: 2014, type: "cartoon", rating: 8.8, image: "https://images.unsplash.com/photo-1504384308090-c894fdcc538d?w=800", desc: "حياة ممثل سابق يحاول العودة للأضواء في هوليوود." },
+            { id: 56, title: "Gravity Falls", year: 2012, type: "cartoon", rating: 8.9, image: "https://images.unsplash.com/photo-1504384308090-c894fdcc538d?w=800", desc: "توأمان يقضيان الصيف في بلدة مليئة بالألغاز الخارقة." },
+            { id: 57, title: "The Simpsons", year: 1989, type: "cartoon", rating: 8.7, image: "https://images.unsplash.com/photo-1504384308090-c894fdcc538d?w=800", desc: "أطول مسلسل كرتوني يعرض حياة عائلة أمريكية ساخرة." },
+            { id: 58, title: "Batman: Animated Series", year: 1992, type: "cartoon", rating: 9.0, image: "https://images.unsplash.com/photo-1504384308090-c894fdcc538d?w=800", desc: "النسخة الكلاسيكية والداكنة من مغامرات باتمان." },
+            { id: 59, title: "Vinland Saga", year: 2019, type: "cartoon", rating: 8.8, image: "https://images.unsplash.com/photo-1504384308090-c894fdcc538d?w=800", desc: "ملحمة الفايكنج وصراع الثأر والبحث عن أرض السلام." },
+            { id: 60, title: "Coco", year: 2017, type: "cartoon", rating: 8.4, image: "https://images.unsplash.com/photo-1518831959646-742c3a14ebf7?w=800", desc: "ميغيل يكتشف تاريخ عائلته في أرض الموتى بالحب والموسيقى." }
+        ];
+
+        let watchlist = JSON.parse(localStorage.getItem('neocinema_list')) || [];
+        let currentFilter = 'all';
+        let currentMedia = null;
+
+        // Initialize
+        lucide.createIcons();
+
+        // Render Media Grid
+        window.renderMedia = (list = DATABASE) => {
+            const grid = document.getElementById('mediaGrid');
+            grid.innerHTML = list.map(m => `
+                <div class="relative rounded-[2rem] overflow-hidden movie-card group cursor-pointer bg-neutral-900 border border-white/5 shadow-2xl animate-in fade-in duration-1000" onclick="openMedia(${m.id})">
+                    <img src="${m.image}" class="w-full aspect-[2/3] object-cover group-hover:brightness-50 transition duration-500" loading="lazy">
+                    <div class="absolute inset-0 p-8 flex flex-col justify-end opacity-0 movie-details transition-all duration-500 translate-y-10 group-hover:opacity-100 group-hover:translate-y-0">
+                        <div class="flex items-center gap-2 mb-3">
+                            <span class="bg-amber-400 text-black text-[8px] font-black px-2 py-0.5 rounded uppercase">${m.type}</span>
+                            <span class="text-white text-[10px] font-bold tracking-widest">${m.year}</span>
+                        </div>
+                        <h4 class="text-xl font-black mb-3 line-clamp-2">${m.title}</h4>
+                        <div class="flex items-center gap-2 text-amber-400 text-xs font-bold">
+                            <i data-lucide="star" class="w-3 h-3 fill-current"></i> ${m.rating}
+                        </div>
+                    </div>
+                    <div class="absolute top-4 left-4 bg-black/60 backdrop-blur-md p-2 rounded-xl border border-white/10 group-hover:bg-amber-400 group-hover:text-black transition cursor-pointer" onclick="event.stopPropagation(); addToWatchlist(${m.id})">
+                        <i data-lucide="plus" class="w-4 h-4"></i>
+                    </div>
+                </div>
+            `).join('');
+            lucide.createIcons();
+        };
+
+        window.filterMedia = (type, e) => {
+            if(e) e.stopPropagation();
+            currentFilter = type;
+            
+            document.querySelectorAll('.section-btn, .nav-item').forEach(btn => {
+                btn.classList.remove('active', 'bg-amber-400', 'text-black', 'active-link');
+                if (btn.classList.contains('section-btn')) btn.classList.add('text-gray-400');
+            });
+            
+            const target = e ? e.currentTarget : null;
+            if(target) {
+                target.classList.add('active');
+                if(target.classList.contains('section-btn')) {
+                    target.classList.add('bg-amber-400', 'text-black');
+                } else {
+                    target.classList.add('active-link');
+                }
+            }
+            
+            const filtered = type === 'all' ? DATABASE : DATABASE.filter(m => m.type === type);
+            renderMedia(filtered);
+        };
+
+        window.handleSearch = () => {
+            const query = document.getElementById('searchInput').value.toLowerCase();
+            const filtered = DATABASE.filter(m => m.title.toLowerCase().includes(query) || m.desc.toLowerCase().includes(query));
+            renderMedia(filtered);
+        };
+
+        // Modal Logic
+        window.openMedia = (id) => {
+            currentMedia = DATABASE.find(m => m.id === id);
+            document.getElementById('modalImg').src = currentMedia.image;
+            document.getElementById('modalTitle').innerText = currentMedia.title;
+            document.getElementById('modalType').innerText = currentMedia.type;
+            document.getElementById('modalYear').innerText = currentMedia.year;
+            document.getElementById('modalRating').innerText = `IMDb ${currentMedia.rating}`;
+            document.getElementById('modalDesc').innerText = currentMedia.desc;
+            
+            document.getElementById('aiContent').innerText = "هل تريد معرفة رأي النقاد قبل المشاهدة؟ أنا هنا لتحليل العمل لك!";
+            document.getElementById('aiLoading').classList.add('hidden');
+            document.getElementById('aiContent').classList.remove('hidden');
+            document.getElementById('mediaModal').classList.remove('hidden');
+            document.body.classList.add('overflow-hidden');
+            lucide.createIcons();
+        };
+
+        window.closeModal = () => {
+            document.getElementById('mediaModal').classList.add('hidden');
+            document.body.classList.remove('overflow-hidden');
+        };
+
+        // AI Feature
+        window.getAIReview = async () => {
+            const btn = document.getElementById('aiBtn');
+            const content = document.getElementById('aiContent');
+            const loading = document.getElementById('aiLoading');
+            
+            btn.disabled = true;
+            btn.innerText = "Analyzing Scene...";
+            content.classList.add('hidden');
+            loading.classList.remove('hidden');
+
+            try {
+                const ai = new GoogleGenAI({ apiKey: 'process.env.API_KEY' });
+                const response = await ai.models.generateContent({
+                    model: "gemini-3-flash-preview",
+                    contents: `أنت ناقد سينمائي محترف وعالمي لمنصة "NeoCinema". قدم مراجعة نقدية جذابة ومثيرة للعمل الفني التالي: "${currentMedia.title}". النوع: "${currentMedia.type}".
+                    تحدث عن: 
+                    1. القيمة الفنية للعمل وهل يستحق المشاهدة.
+                    2. الفئة العمرية المناسبة.
+                    3. ثلاثة أعمال مشابهة تنصح بها.
+                    اجعل الرد باللغة العربية بأسلوب راقٍ، مشوق، ومختصر جداً.`
+                });
+                content.innerText = response.text;
+            } catch (err) {
+                content.innerText = "يبدو أنني مشغول بمشاهدة العرض الأول! لكن باختصار: هذا العمل هو تحفة فنية حصلت على تقييمات ممتازة، لا تفوته.";
+            } finally {
+                loading.classList.add('hidden');
+                content.classList.remove('hidden');
+                btn.innerText = "تحدث مع الناقد مجدداً";
+                btn.disabled = false;
+            }
+        };
+
+        // Watchlist Logic
+        window.toggleWatchlist = (open) => {
+            const drawer = document.getElementById('watchlistDrawer');
+            const overlay = document.getElementById('watchlistOverlay');
+            if(open) {
+                drawer.classList.remove('translate-x-full');
+                overlay.classList.remove('hidden');
+                setTimeout(() => overlay.classList.add('opacity-100'), 10);
+                renderWatchlist();
+            } else {
+                drawer.classList.add('translate-x-full');
+                overlay.classList.remove('opacity-100');
+                setTimeout(() => overlay.classList.add('hidden'), 500);
+            }
+        };
+
+        window.addToWatchlist = (id) => {
+            const media = DATABASE.find(m => m.id === id);
+            if (!watchlist.find(m => m.id === id)) {
+                watchlist.push(media);
+                localStorage.setItem('neocinema_list', JSON.stringify(watchlist));
+                alert(`تمت إضافة ${media.title} إلى قائمتك!`);
+            }
+        };
+
+        window.removeFromWatchlist = (id) => {
+            watchlist = watchlist.filter(item => item.id !== id);
+            localStorage.setItem('neocinema_list', JSON.stringify(watchlist));
+            renderWatchlist();
+        };
+
+        window.renderWatchlist = () => {
+            const container = document.getElementById('watchlistItems');
+            if(watchlist.length === 0) {
+                container.innerHTML = `
+                    <div class="text-center py-24 flex flex-col items-center">
+                        <div class="bg-white/5 p-12 rounded-[3rem] mb-10 border border-white/5">
+                            <i data-lucide="ghost" class="w-16 h-16 text-gray-800"></i>
+                        </div>
+                        <p class="text-gray-500 font-black text-xl mb-4 uppercase playfair tracking-tighter">Your List is <span class="text-amber-400">Void</span></p>
+                        <p class="text-gray-600 text-sm font-bold">ابدأ بإضافة الأفلام لمتابعتها لاحقاً.</p>
+                    </div>
+                `;
+            } else {
+                container.innerHTML = watchlist.map(item => `
+                    <div class="flex gap-6 items-center animate-in slide-in-from-left duration-500 bg-white/5 p-6 rounded-[2.5rem] border border-white/5 group">
+                        <img src="${item.image}" class="w-24 h-24 shrink-0 rounded-[1.5rem] object-cover shadow-2xl">
+                        <div class="flex-grow">
+                            <h5 class="font-black text-white mb-2 leading-tight text-lg">${item.title}</h5>
+                            <div class="flex items-center gap-3 text-[10px] font-black text-gray-500 mb-4 uppercase tracking-tighter">
+                                <span class="text-amber-400">${item.type}</span>
+                                <span>${item.year}</span>
+                            </div>
+                            <div class="flex items-center justify-between">
+                                <button onclick="openMedia(${item.id})" class="text-amber-400 text-xs font-black underline underline-offset-4">مشاهدة</button>
+                                <button onclick="removeFromWatchlist(${item.id})" class="text-gray-600 hover:text-red-500 transition-colors p-2"><i data-lucide="trash-2" class="w-5 h-5"></i></button>
+                            </div>
+                        </div>
+                    </div>
+                `).join('');
+            }
+            lucide.createIcons();
+        };
+
+        // Init
+        renderMedia();
+    </script>
+</body>
+</html>

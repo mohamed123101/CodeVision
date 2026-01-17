@@ -1,0 +1,580 @@
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>جيمر زون | GamerZone - عالم الألعاب بين يديك</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;900&family=Orbitron:wght@400;900&display=swap" rel="stylesheet">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        :root {
+            --gaming-purple: #8b5cf6;
+            --gaming-cyan: #06b6d4;
+            --gaming-dark: #0f172a;
+        }
+        body { 
+            font-family: 'Cairo', sans-serif; 
+            scroll-behavior: smooth; 
+            background-color: var(--gaming-dark);
+            color: white;
+        }
+        .orbitron { font-family: 'Orbitron', sans-serif; }
+        .game-card:hover { transform: translateY(-10px); }
+        .game-card:hover .glow-effect { opacity: 1; }
+        .glow-effect { 
+            position: absolute; inset: 0; 
+            background: radial-gradient(circle at center, rgba(139, 92, 246, 0.3) 0%, transparent 70%);
+            opacity: 0; transition: opacity 0.5s; pointer-events: none;
+        }
+        .modal-bg { backdrop-filter: blur(12px); }
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: #1e293b; }
+        ::-webkit-scrollbar-thumb { background: var(--gaming-purple); border-radius: 10px; }
+        .neon-border { border: 1px solid rgba(139, 92, 246, 0.3); }
+        .neon-text { text-shadow: 0 0 10px rgba(139, 92, 246, 0.5); }
+        .platform-tag { clip-path: polygon(10% 0, 100% 0, 90% 100%, 0 100%); }
+    </style>
+</head>
+<body class="overflow-x-hidden">
+
+    <!-- Navigation -->
+    <nav class="fixed top-0 w-full z-50 bg-slate-900/80 backdrop-blur-md border-b border-white/5">
+        <div class="container mx-auto px-4 h-20 flex items-center justify-between">
+            <div class="flex items-center gap-10">
+                <div class="flex items-center gap-3 cursor-pointer" onclick="location.reload()">
+                    <div class="bg-gradient-to-br from-violet-600 to-cyan-500 p-2.5 rounded-xl shadow-lg shadow-violet-500/20 rotate-3">
+                        <i data-lucide="gamepad-2" class="text-white"></i>
+                    </div>
+                    <h1 class="text-2xl font-black tracking-tighter orbitron uppercase">Gamer<span class="text-violet-500">Zone</span></h1>
+                </div>
+                <div class="hidden lg:flex items-center gap-8 text-sm font-bold text-slate-400">
+                    <button onclick="filterGames('all', event)" class="nav-btn active text-violet-500">الرئيسية</button>
+                    <button onclick="filterGames('pc', event)" class="nav-btn hover:text-white transition">PC Master Race</button>
+                    <button onclick="filterGames('ps5', event)" class="nav-btn hover:text-white transition">PS5</button>
+                    <button onclick="filterGames('xbox', event)" class="nav-btn hover:text-white transition">Xbox Series X</button>
+                    <button onclick="filterGames('switch', event)" class="nav-btn hover:text-white transition">Switch</button>
+                </div>
+            </div>
+            
+            <div class="flex items-center gap-4">
+                <div class="hidden sm:flex items-center bg-slate-800/50 rounded-xl px-4 py-2 gap-3 border border-white/5 focus-within:border-violet-500 transition-all">
+                    <i data-lucide="search" class="w-4 h-4 text-slate-500"></i>
+                    <input type="text" id="searchInput" oninput="handleSearch()" placeholder="ابحث عن لعبتك المفضلة..." class="bg-transparent outline-none text-sm w-48 lg:w-64 font-medium text-white">
+                </div>
+                <button class="p-3 bg-slate-800/50 hover:bg-violet-600 rounded-xl transition relative group" onclick="toggleCart(true)">
+                    <i data-lucide="shopping-cart" class="group-hover:scale-110 transition"></i>
+                    <span id="cartCount" class="absolute -top-1 -right-1 bg-cyan-500 text-white text-[10px] w-5 h-5 flex items-center justify-center rounded-full border-2 border-slate-900 hidden font-bold">0</span>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <header class="relative h-[90vh] flex items-center justify-center overflow-hidden pt-20">
+        <div class="absolute inset-0 z-0">
+            <img src="https://images.unsplash.com/photo-1542751371-adc38448a05e?q=80&w=2000" class="w-full h-full object-cover scale-105 blur-[2px] opacity-40">
+            <div class="absolute inset-0 bg-gradient-to-t from-slate-950 via-slate-950/40 to-transparent"></div>
+        </div>
+        
+        <div class="container mx-auto px-4 relative z-10 grid lg:grid-cols-2 gap-12 items-center">
+            <div class="text-right">
+                <div class="inline-flex items-center gap-2 bg-violet-600/20 text-violet-400 px-4 py-2 rounded-full mb-6 border border-violet-500/30">
+                    <i data-lucide="zap" class="w-4 h-4 fill-current"></i>
+                    <span class="text-xs font-black uppercase tracking-widest">متاح الآن: Elden Ring: Shadow of the Erdtree</span>
+                </div>
+                <h2 class="text-6xl md:text-8xl font-black mb-8 leading-none orbitron text-white">LEVEL UP <br> YOUR <span class="text-transparent bg-clip-text bg-gradient-to-l from-violet-500 to-cyan-400">GAMING</span></h2>
+                <p class="text-lg md:text-xl text-slate-400 max-w-xl mb-12 font-medium leading-relaxed">اكتشف أحدث الألعاب العالمية، عروض حصرية، وتحميلات مجانية في أكبر مجتمع للاعبين العرب.</p>
+                <div class="flex flex-wrap gap-4">
+                    <button onclick="document.getElementById('catalog').scrollIntoView()" class="bg-violet-600 hover:bg-violet-700 text-white px-10 py-5 rounded-2xl font-black transition-all shadow-2xl shadow-violet-600/40 flex items-center gap-3 active:scale-95">
+                        تسوق الـ 60 لعبة الآن <i data-lucide="chevron-left"></i>
+                    </button>
+                </div>
+            </div>
+            <div class="hidden lg:block relative">
+                 <img src="https://images.unsplash.com/photo-1612287230202-1ff1d85d1bdf?q=80&w=1000" class="rounded-[3rem] shadow-2xl shadow-cyan-500/10 rotate-2 border border-white/10 hover:rotate-0 transition duration-700">
+                 <div class="absolute -bottom-6 -right-6 bg-slate-900 border border-white/10 p-6 rounded-3xl shadow-2xl animate-bounce">
+                    <div class="flex items-center gap-4">
+                        <div class="w-12 h-12 bg-cyan-500/10 rounded-xl flex items-center justify-center text-cyan-500">
+                            <i data-lucide="users"></i>
+                        </div>
+                        <div>
+                            <div class="font-black text-xl">1.2M+</div>
+                            <div class="text-slate-500 text-xs font-bold uppercase">لاعب نشط</div>
+                        </div>
+                    </div>
+                 </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Platform Stats -->
+    <section class="container mx-auto px-4 -mt-12 relative z-20">
+        <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+            <div class="bg-slate-900/80 backdrop-blur-xl p-8 rounded-[2rem] border border-white/5 text-center group hover:border-violet-500/50 transition">
+                <i data-lucide="monitor" class="w-8 h-8 mx-auto mb-4 text-violet-500"></i>
+                <div class="font-black text-2xl mb-1">PC</div>
+                <div class="text-slate-500 font-bold text-[10px] uppercase">Master Race</div>
+            </div>
+            <div class="bg-slate-900/80 backdrop-blur-xl p-8 rounded-[2rem] border border-white/5 text-center group hover:border-blue-500/50 transition">
+                <i data-lucide="playstation" class="w-8 h-8 mx-auto mb-4 text-blue-500"></i>
+                <div class="font-black text-2xl mb-1">PS5</div>
+                <div class="text-slate-500 font-bold text-[10px] uppercase">Next Gen</div>
+            </div>
+            <div class="bg-slate-900/80 backdrop-blur-xl p-8 rounded-[2rem] border border-white/5 text-center group hover:border-emerald-500/50 transition">
+                <i data-lucide="xbox" class="w-8 h-8 mx-auto mb-4 text-emerald-500"></i>
+                <div class="font-black text-2xl mb-1">XBOX</div>
+                <div class="text-slate-500 font-bold text-[10px] uppercase">Powerhouse</div>
+            </div>
+            <div class="bg-slate-900/80 backdrop-blur-xl p-8 rounded-[2rem] border border-white/5 text-center group hover:border-red-500/50 transition">
+                <i data-lucide="smartphone" class="w-8 h-8 mx-auto mb-4 text-red-500"></i>
+                <div class="font-black text-2xl mb-1">SWITCH</div>
+                <div class="text-slate-500 font-bold text-[10px] uppercase">Handheld</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Games Grid Section -->
+    <main class="container mx-auto px-4 py-24" id="catalog">
+        <div class="flex flex-col md:flex-row items-end justify-between mb-16 gap-8">
+            <div>
+                <h3 class="text-4xl font-black mb-4 orbitron uppercase"><span class="text-violet-500">Trending</span> Games</h3>
+                <p class="text-slate-500 font-bold max-w-md">استكشف مكتبتنا الضخمة التي تضم أكثر من 60 لعبة من مختلف التصنيفات والمنصات.</p>
+            </div>
+            <div class="flex bg-slate-900/50 p-2 rounded-[1.5rem] border border-white/5 overflow-x-auto max-w-full">
+                <button onclick="filterGames('all', event)" class="category-btn active px-8 py-3 rounded-2xl text-sm font-black transition-all bg-violet-600 text-white whitespace-nowrap">الكل</button>
+                <button onclick="filterGames('pc', event)" class="category-btn px-8 py-3 rounded-2xl text-sm font-black transition-all hover:bg-slate-800 text-slate-400 whitespace-nowrap">PC</button>
+                <button onclick="filterGames('ps5', event)" class="category-btn px-8 py-3 rounded-2xl text-sm font-black transition-all hover:bg-slate-800 text-slate-400 whitespace-nowrap">PlayStation</button>
+                <button onclick="filterGames('xbox', event)" class="category-btn px-8 py-3 rounded-2xl text-sm font-black transition-all hover:bg-slate-800 text-slate-400 whitespace-nowrap">Xbox</button>
+                <button onclick="filterGames('switch', event)" class="category-btn px-8 py-3 rounded-2xl text-sm font-black transition-all hover:bg-slate-800 text-slate-400 whitespace-nowrap">Switch</button>
+            </div>
+        </div>
+
+        <!-- Dynamic Grid -->
+        <div id="gameGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-8">
+            <!-- 60+ Games injected by JS -->
+        </div>
+    </main>
+
+    <!-- Cart Sidebar -->
+    <div id="cartOverlay" class="fixed inset-0 bg-black/80 z-[100] hidden backdrop-blur-md transition-opacity opacity-0" onclick="toggleCart(false)"></div>
+    <div id="cartDrawer" class="fixed top-0 left-0 h-full w-full sm:w-[450px] bg-slate-900 z-[101] shadow-2xl -translate-x-full transition-transform duration-500 flex flex-col border-r border-white/5">
+        <div class="p-8 border-b border-white/5 flex items-center justify-between">
+            <div>
+                <h4 class="text-2xl font-black orbitron uppercase">MY <span class="text-violet-500">CART</span></h4>
+                <p class="text-xs text-slate-500 font-bold">الألعاب التي اخترت اقتناءها</p>
+            </div>
+            <button onclick="toggleCart(false)" class="p-3 hover:bg-slate-800 rounded-2xl transition text-white"><i data-lucide="x"></i></button>
+        </div>
+        <div id="cartItems" class="flex-grow overflow-y-auto p-8 space-y-6">
+            <!-- Items injected here -->
+        </div>
+        <div class="p-8 border-t border-white/5 bg-slate-950 space-y-6">
+            <div class="flex items-center justify-between text-xl font-black">
+                <span class="text-slate-400">الإجمالي:</span>
+                <span id="cartTotal" class="text-3xl font-black text-cyan-400">0 $</span>
+            </div>
+            <button class="w-full bg-violet-600 text-white py-5 rounded-2xl font-black text-xl hover:bg-violet-700 transition shadow-2xl shadow-violet-600/20">تأكيد الشراء والدفع</button>
+        </div>
+    </div>
+
+    <!-- Game Details Modal -->
+    <div id="gameModal" class="fixed inset-0 z-[110] hidden flex items-center justify-center p-4">
+        <div class="absolute inset-0 bg-black/90 modal-bg" onclick="closeModal()"></div>
+        <div class="bg-slate-900 w-full max-w-6xl max-h-[90vh] overflow-y-auto rounded-[3rem] shadow-2xl relative z-10 flex flex-col lg:flex-row border border-white/10 animate-in fade-in zoom-in duration-300">
+            <button onclick="closeModal()" class="absolute top-8 right-8 p-3 bg-slate-800/80 rounded-2xl shadow-xl hover:bg-violet-600 z-20 transition text-white"><i data-lucide="x"></i></button>
+            <div class="lg:w-1/2 relative min-h-[400px]">
+                <img id="modalImg" src="" class="w-full h-full object-cover">
+                <div class="absolute inset-0 bg-gradient-to-t from-slate-900 to-transparent"></div>
+                <div class="absolute bottom-8 left-8 right-8 flex gap-3">
+                    <span id="modalPlatform" class="bg-violet-600 px-4 py-2 rounded-xl text-xs font-black shadow-lg uppercase orbitron"></span>
+                    <span id="modalRating" class="bg-slate-800/90 backdrop-blur-md px-4 py-2 rounded-xl text-xs font-black shadow-lg flex items-center gap-2 text-yellow-500"><i data-lucide="star" class="w-3 h-3 fill-current"></i> 9.8/10</span>
+                </div>
+            </div>
+            <div class="lg:w-1/2 p-10 lg:p-16 flex flex-col">
+                <div class="mb-10">
+                    <h2 id="modalTitle" class="text-4xl md:text-5xl font-black mb-6 leading-tight orbitron text-white"></h2>
+                    <div id="modalPrice" class="text-3xl font-black text-cyan-400 mb-8 underline decoration-violet-500 underline-offset-8 decoration-4"></div>
+                    <p id="modalDesc" class="text-slate-400 leading-relaxed text-lg mb-10 font-medium"></p>
+                </div>
+                
+                <!-- AI Game Assistant -->
+                <div class="bg-violet-950/30 rounded-[2rem] p-8 mb-10 border border-violet-500/20 relative overflow-hidden group">
+                    <div class="flex items-center gap-4 mb-4 text-violet-400">
+                        <div class="bg-violet-500 text-white p-2 rounded-xl shadow-lg shadow-violet-500/30 animate-pulse"><i data-lucide="bot" class="w-6 h-6"></i></div>
+                        <h5 class="font-black text-xl">المساعد الذكي للعبة (AI)</h5>
+                    </div>
+                    <div id="aiLoading" class="hidden space-y-3">
+                        <div class="h-3 bg-violet-800/50 rounded-full animate-pulse w-full"></div>
+                        <div class="h-3 bg-violet-800/50 rounded-full animate-pulse w-5/6"></div>
+                    </div>
+                    <p id="aiContent" class="text-slate-300 italic leading-relaxed font-medium">دعني أخبرك إذا كان هذا النوع من الألعاب يناسب ذوقك وما هي متطلبات تشغيلها!</p>
+                    <button onclick="getAIAdvice()" id="aiBtn" class="mt-6 bg-violet-600 text-white px-8 py-3 rounded-2xl font-black text-sm hover:bg-violet-700 transition shadow-lg">استشر الذكاء الاصطناعي</button>
+                    <div class="absolute -bottom-6 -left-6 w-32 h-32 bg-violet-600/10 rounded-full blur-3xl"></div>
+                </div>
+
+                <div class="mt-auto pt-8 border-t border-white/5 flex gap-4">
+                    <button id="addToCartBtn" class="flex-grow bg-white text-black py-5 rounded-2xl font-black text-xl hover:bg-cyan-400 transition shadow-2xl flex items-center justify-center gap-4 group">
+                        شراء اللعبة الآن <i data-lucide="shopping-bag" class="group-hover:translate-y-[-2px] transition"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="bg-slate-950 text-white pt-32 pb-16 border-t border-white/5">
+        <div class="container mx-auto px-4">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-16 mb-24">
+                <div class="col-span-1 md:col-span-1">
+                    <div class="flex items-center gap-2 mb-8">
+                        <div class="bg-violet-600 text-white p-2 rounded-xl"><i data-lucide="gamepad-2"></i></div>
+                        <h1 class="text-3xl font-black orbitron uppercase">GAMER<span class="text-violet-500">ZONE</span></h1>
+                    </div>
+                    <p class="text-slate-500 font-medium leading-relaxed">بوابتك لعالم الترفيه الرقمي. نحن نوفر أفضل تجربة تسوق للاعبين في الشرق الأوسط مع دعم كامل وتوصيل فوري للأكواد.</p>
+                </div>
+                <div>
+                    <h6 class="text-xl font-black mb-8">استكشف الأقسام</h6>
+                    <ul class="space-y-4 text-slate-500 font-bold">
+                        <li><a href="#" class="hover:text-violet-500 transition">ألعاب الكمبيوتر</a></li>
+                        <li><a href="#" class="hover:text-violet-500 transition">بطاقات الشحن</a></li>
+                        <li><a href="#" class="hover:text-violet-500 transition">ألعاب مجانية</a></li>
+                        <li><a href="#" class="hover:text-violet-500 transition">الاشتراكات</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h6 class="text-xl font-black mb-8">الدعم والمساعدة</h6>
+                    <ul class="space-y-4 text-slate-500 font-bold">
+                        <li><a href="#" class="hover:text-violet-500 transition">مركز المساعدة</a></li>
+                        <li><a href="#" class="hover:text-violet-500 transition">سياسة الاسترجاع</a></li>
+                        <li><a href="#" class="hover:text-violet-500 transition">الدعم الفني</a></li>
+                        <li><a href="#" class="hover:text-violet-500 transition">حالة المتجر</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h6 class="text-xl font-black mb-8">انضم للنشرة البريدية</h6>
+                    <p class="text-slate-500 mb-6 font-medium">احصل على أكواد خصم وأخبار الألعاب قبل الجميع.</p>
+                    <div class="relative">
+                        <input type="email" placeholder="بريدك الإلكتروني" class="w-full bg-slate-900 border border-white/10 rounded-2xl p-5 outline-none focus:border-violet-500 transition font-bold">
+                        <button class="absolute left-2 top-2 bottom-2 bg-violet-600 px-6 rounded-xl hover:bg-violet-700 transition"><i data-lucide="zap" class="w-5 h-5"></i></button>
+                    </div>
+                </div>
+            </div>
+            <div class="text-center text-slate-600 text-sm font-bold border-t border-white/5 pt-12">
+                © 2025 جيمر زون. جميع الحقوق محفوظة لشركة فولت ميديا.
+            </div>
+        </div>
+    </footer>
+
+    <!-- JavaScript -->
+    <script type="importmap">
+    {
+      "imports": {
+        "@google/genai": "https://esm.sh/@google/genai@^1.37.0"
+      }
+    }
+    </script>
+    <script type="module">
+        import { GoogleGenAI } from "@google/genai";
+
+        // قاعدة بيانات ضخمة - 60+ لعبة
+        const GAMES = [
+            // PC (15)
+            { id: 1, name: "Elden Ring: Shadow of the Erdtree", price: 39, platform: "pc", image: "https://images.unsplash.com/photo-1542751371-adc38448a05e?w=800", desc: "التوسعة الأضخم للعبة العام الحائزة على جوائز عديدة." },
+            { id: 2, name: "Cyberpunk 2077: Phantom Liberty", price: 29, platform: "pc", image: "https://images.unsplash.com/photo-1605898399711-2f1688536f6d?w=800", desc: "رحلة تجسس وإثارة في نايت سيتي المستقبلية." },
+            { id: 3, name: "Baldur's Gate 3", price: 59, platform: "pc", image: "https://images.unsplash.com/photo-1542751371-adc38448a05e?w=800", desc: "أفضل لعبة RPG كلاسيكية في العصر الحديث." },
+            { id: 4, name: "Valorant Points (1000 VP)", price: 10, platform: "pc", image: "https://images.unsplash.com/photo-1614018424553-29214b646a7c?w=800", desc: "نقاط لشراء سكنات الأسلحة في لعبة فالورانت." },
+            { id: 5, name: "Minecraft: Java Edition", price: 26, platform: "pc", image: "https://images.unsplash.com/photo-1607988523858-ac1aa08b3356?w=800", desc: "ابنِ عالمك الخاص بلا حدود في النسخة الأصلية." },
+            { id: 6, name: "Red Dead Redemption 2", price: 19, platform: "pc", image: "https://images.unsplash.com/photo-1589190282376-71950151584b?w=800", desc: "ملحمة الغرب الأمريكي الأكثر واقعية على الإطلاق." },
+            { id: 7, name: "The Witcher 3: Wild Hunt", price: 15, platform: "pc", image: "https://images.unsplash.com/photo-1542751371-adc38448a05e?w=800", desc: "قصة جيرالت أوف ريفيا في رحلته للبحث عن سيري." },
+            { id: 8, name: "Counter-Strike 2: Prime", price: 14, platform: "pc", image: "https://images.unsplash.com/photo-1542751371-adc38448a05e?w=800", desc: "الترقية للعب التنافسي في أشهر لعبة تصويب." },
+            { id: 9, name: "Starfield", price: 69, platform: "pc", image: "https://images.unsplash.com/photo-1614850523296-d8c1af93d400?w=800", desc: "استكشف المجرة في أحدث ألعاب بيثيسدا." },
+            { id: 10, name: "Grand Theft Auto V: Premium", price: 14, platform: "pc", image: "https://images.unsplash.com/photo-1534423861386-85a16f5d13fd?w=800", desc: "عالم لوس سانتوس المفتوح واللعب أونلاين." },
+            { id: 11, name: "Forza Horizon 5", price: 45, platform: "pc", image: "https://images.unsplash.com/photo-1552519507-da3b142c6e3d?w=800", desc: "أفضل تجربة سباق سيارات في شوارع المكسيك." },
+            { id: 12, name: "League of Legends: 1350 RP", price: 12, platform: "pc", image: "https://images.unsplash.com/photo-1542751371-adc38448a05e?w=800", desc: "نقاط لشراء الأبطال والسكنات في أشهر لعبة موبا." },
+            { id: 13, name: "Hogwarts Legacy", price: 49, platform: "pc", image: "https://images.unsplash.com/photo-1614850523296-d8c1af93d400?w=800", desc: "كن طالباً في مدرسة هاري بوتر للسحر." },
+            { id: 14, name: "Apex Legends: 1000 Coins", price: 10, platform: "pc", image: "https://images.unsplash.com/photo-1542751371-adc38448a05e?w=800", desc: "عملة اللعبة لشراء الباتل باس." },
+            { id: 15, name: "Dota 2: Battle Pass", price: 10, platform: "pc", image: "https://images.unsplash.com/photo-1542751371-adc38448a05e?w=800", desc: "فتح المهام والجوائز الحصرية في دوتا 2." },
+
+            // PS5 (15)
+            { id: 16, name: "God of War Ragnarök", price: 69, platform: "ps5", image: "https://images.unsplash.com/photo-1605898399711-2f1688536f6d?w=800", desc: "رحلة كراتوس وأتريوس في عوالم الأساطير الإسكندنافية." },
+            { id: 17, name: "Spider-Man 2", price: 69, platform: "ps5", image: "https://images.unsplash.com/photo-1612287230202-1ff1d85d1bdf?w=800", desc: "بيتر باركر ومايلز موراليس في مواجهة فينوم." },
+            { id: 18, name: "Final Fantasy VII Rebirth", price: 69, platform: "ps5", image: "https://images.unsplash.com/photo-1605898399711-2f1688536f6d?w=800", desc: "الجزء الثاني من إعادة تخيل اللعبة الأسطورية." },
+            { id: 19, name: "Ghost of Tsushima", price: 49, platform: "ps5", image: "https://images.unsplash.com/photo-1605898399711-2f1688536f6d?w=800", desc: "مغامرة الساموراي جين ساكاي في الدفاع عن جزيرته." },
+            { id: 20, name: "Horizon Forbidden West", price: 49, platform: "ps5", image: "https://images.unsplash.com/photo-1605898399711-2f1688536f6d?w=800", desc: "رحلة إيلوي في الغرب المحظور لإنقاذ الأرض." },
+            { id: 21, name: "Ratchet & Clank: Rift Apart", price: 39, platform: "ps5", image: "https://images.unsplash.com/photo-1605898399711-2f1688536f6d?w=800", desc: "مغامرة عبر الأبعاد تبرز قوة قرص الـ SSD." },
+            { id: 22, name: "Returnal", price: 35, platform: "ps5", image: "https://images.unsplash.com/photo-1605898399711-2f1688536f6d?w=800", desc: "لعبة تصويب وحلقات زمنية مليئة بالتحدي." },
+            { id: 23, name: "Demon's Souls Remake", price: 39, platform: "ps5", image: "https://images.unsplash.com/photo-1605898399711-2f1688536f6d?w=800", desc: "بداية ألعاب السولز بنسخة مبهرة تقنياً." },
+            { id: 24, name: "The Last of Us Part I", price: 59, platform: "ps5", image: "https://images.unsplash.com/photo-1605898399711-2f1688536f6d?w=800", desc: "إعادة بناء الجزء الأول من القصة المؤثرة." },
+            { id: 25, name: "Gran Turismo 7", price: 55, platform: "ps5", image: "https://images.unsplash.com/photo-1605898399711-2f1688536f6d?w=800", desc: "محاكاة السياقة الحقيقية لأصحاب الذوق الرفيع." },
+            { id: 26, name: "Bloodborne", price: 19, platform: "ps5", image: "https://images.unsplash.com/photo-1605898399711-2f1688536f6d?w=800", desc: "كوابيس مدينة يارنام في تحفة ميازاكي." },
+            { id: 27, name: "Stellar Blade", price: 69, platform: "ps5", image: "https://images.unsplash.com/photo-1605898399711-2f1688536f6d?w=800", desc: "لعبة أكشن سريعة وحماسية تنقذ فيها الأرض." },
+            { id: 28, name: "Helldivers 2", price: 39, platform: "ps5", image: "https://images.unsplash.com/photo-1605898399711-2f1688536f6d?w=800", desc: "لعبة تعاونية ممتعة جداً لنشر الديمقراطية!" },
+            { id: 29, name: "Persona 5 Royal", price: 25, platform: "ps5", image: "https://images.unsplash.com/photo-1605898399711-2f1688536f6d?w=800", desc: "أفضل لعبة JRPG بطابع مدرسي وسريالي." },
+            { id: 30, name: "Alan Wake 2", price: 59, platform: "ps5", image: "https://images.unsplash.com/photo-1605898399711-2f1688536f6d?w=800", desc: "رعب نفسي وقصة غامضة تربط الواقع بالخيال." },
+
+            // XBOX (15)
+            { id: 31, name: "Halo Infinite", price: 59, platform: "xbox", image: "https://images.unsplash.com/photo-1621259182978-f09e5e2ca845?w=800", desc: "عودة الماستر شيف في عالم مفتوح ضخم." },
+            { id: 32, name: "Gears 5", price: 29, platform: "xbox", image: "https://images.unsplash.com/photo-1621259182978-f09e5e2ca845?w=800", desc: "حرب ضروس ضد اللوكست بأفضل رسومات." },
+            { id: 33, name: "Sea of Thieves", price: 19, platform: "xbox", image: "https://images.unsplash.com/photo-1621259182978-f09e5e2ca845?w=800", desc: "كن قرصاناً وأبحر مع أصدقائك في البحار الواسعة." },
+            { id: 34, name: "Starfield (Xbox)", price: 69, platform: "xbox", image: "https://images.unsplash.com/photo-1621259182978-f09e5e2ca845?w=800", desc: "استكشاف الفضاء حصرياً على أجهزة إكس بوكس." },
+            { id: 35, name: "Forza Motorsport", price: 65, platform: "xbox", image: "https://images.unsplash.com/photo-1621259182978-f09e5e2ca845?w=800", desc: "سباقات حلبات واقعية لأقصى درجة." },
+            { id: 36, name: "Psychonauts 2", price: 25, platform: "xbox", image: "https://images.unsplash.com/photo-1621259182978-f09e5e2ca845?w=800", desc: "مغامرة فنية مذهلة داخل عقول البشر." },
+            { id: 37, name: "Fable (Pre-order)", price: 69, platform: "xbox", image: "https://images.unsplash.com/photo-1621259182978-f09e5e2ca845?w=800", desc: "عودة سلسلة الخيال الكلاسيكية بحلة جديدة." },
+            { id: 38, name: "Microsoft Flight Simulator", price: 59, platform: "xbox", image: "https://images.unsplash.com/photo-1621259182978-f09e5e2ca845?w=800", desc: "طر حول العالم بدقة جغرافية مذهلة." },
+            { id: 39, name: "State of Decay 2", price: 15, platform: "xbox", image: "https://images.unsplash.com/photo-1621259182978-f09e5e2ca845?w=800", desc: "البقاء على قيد الحياة في عالم مليء بالزومبي." },
+            { id: 40, name: "Ori and the Will of the Wisps", price: 12, platform: "xbox", image: "https://images.unsplash.com/photo-1621259182978-f09e5e2ca845?w=800", desc: "لعبة منصات فنية غاية في الجمال." },
+            { id: 41, name: "Doom Eternal", price: 24, platform: "xbox", image: "https://images.unsplash.com/photo-1621259182978-f09e5e2ca845?w=800", desc: "أسرع لعبة تصويب وقتال وحوش في التاريخ." },
+            { id: 42, name: "Senua's Saga: Hellblade II", price: 49, platform: "xbox", image: "https://images.unsplash.com/photo-1621259182978-f09e5e2ca845?w=800", desc: "تجربة سينمائية مرعبة وفريدة من نوعها." },
+            { id: 43, name: "Hi-Fi RUSH", price: 29, platform: "xbox", image: "https://images.unsplash.com/photo-1621259182978-f09e5e2ca845?w=800", desc: "لعبة قتال تعتمد على الإيقاع الموسيقي." },
+            { id: 44, name: "Grounded", price: 25, platform: "xbox", image: "https://images.unsplash.com/photo-1621259182978-f09e5e2ca845?w=800", desc: "ابق حياً في حديقة منزلك بعد أن أصبحت بحجم النملة." },
+            { id: 45, name: "Avowed (Upcoming)", price: 69, platform: "xbox", image: "https://images.unsplash.com/photo-1621259182978-f09e5e2ca845?w=800", desc: "لعبة خيال وسحر من استوديو Obsidian." },
+
+            // SWITCH (15)
+            { id: 46, name: "Zelda: Tears of the Kingdom", price: 69, platform: "switch", image: "https://images.unsplash.com/photo-1612033448550-9d6f9c17f07d?w=800", desc: "أفضل لعبة مغامرات في عالم هايرول المفتوح." },
+            { id: 47, name: "Super Mario Odyssey", price: 45, platform: "switch", image: "https://images.unsplash.com/photo-1612033448550-9d6f9c17f07d?w=800", desc: "رحلة ماريو حول العالم لإنقاذ الأميرة بيتش." },
+            { id: 48, name: "Mario Kart 8 Deluxe", price: 49, platform: "switch", image: "https://images.unsplash.com/photo-1612033448550-9d6f9c17f07d?w=800", desc: "أفضل لعبة سباقات ممتعة للعائلة والأصدقاء." },
+            { id: 49, name: "Animal Crossing: New Horizons", price: 49, platform: "switch", image: "https://images.unsplash.com/photo-1612033448550-9d6f9c17f07d?w=800", desc: "ابنِ جزيرتك الخاصة وعش حياة هادئة مع الحيوانات." },
+            { id: 50, name: "Pokémon Scarlet/Violet", price: 59, platform: "switch", image: "https://images.unsplash.com/photo-1612033448550-9d6f9c17f07d?w=800", desc: "اجمع البوكيمونات في أول عالم مفتوح للسلسلة." },
+            { id: 51, name: "Super Smash Bros. Ultimate", price: 59, platform: "switch", image: "https://images.unsplash.com/photo-1612033448550-9d6f9c17f07d?w=800", desc: "كل أبطال الألعاب في حلبة قتال واحدة." },
+            { id: 52, name: "Metroid Dread", price: 45, platform: "switch", image: "https://images.unsplash.com/photo-1612033448550-9d6f9c17f07d?w=800", desc: "عودة ساموس في مغامرة جانبية مليئة بالرعب." },
+            { id: 53, name: "Splatoon 3", price: 49, platform: "switch", image: "https://images.unsplash.com/photo-1612033448550-9d6f9c17f07d?w=800", desc: "حروب الألوان والأسلحة المائية الممتعة." },
+            { id: 54, name: "Luigi's Mansion 3", price: 39, platform: "switch", image: "https://images.unsplash.com/photo-1612033448550-9d6f9c17f07d?w=800", desc: "ساعد لويجي في صيد الأشباح داخل الفندق المهجور." },
+            { id: 55, name: "Fire Emblem Engage", price: 49, platform: "switch", image: "https://images.unsplash.com/photo-1612033448550-9d6f9c17f07d?w=800", desc: "لعبة استراتيجية تكتيكية بعمق كبير." },
+            { id: 56, name: "Xenoblade Chronicles 3", price: 49, platform: "switch", image: "https://images.unsplash.com/photo-1612033448550-9d6f9c17f07d?w=800", desc: "ملحمة RPG ضخمة بمناظر طبيعية خلابة." },
+            { id: 57, name: "Bayonetta 3", price: 45, platform: "switch", image: "https://images.unsplash.com/photo-1612033448550-9d6f9c17f07d?w=800", desc: "أكشن وسحر ومعارك عملاقة." },
+            { id: 58, name: "Donkey Kong Country: Tropical Freeze", price: 35, platform: "switch", image: "https://images.unsplash.com/photo-1612033448550-9d6f9c17f07d?w=800", desc: "أفضل لعبة منصات صعبة وممتعة." },
+            { id: 59, name: "Kirby and the Forgotten Land", price: 45, platform: "switch", image: "https://images.unsplash.com/photo-1612033448550-9d6f9c17f07d?w=800", desc: "كيربي يدخل العالم ثلاثي الأبعاد لأول مرة." },
+            { id: 60, name: "Paper Mario: The Origami King", price: 39, platform: "switch", image: "https://images.unsplash.com/photo-1612033448550-9d6f9c17f07d?w=800", desc: "مغامرة ماريو الورقية المليئة بالضحك والألغاز." }
+        ];
+
+        let cart = JSON.parse(localStorage.getItem('gamerzone_cart')) || [];
+        let currentFilter = 'all';
+        let currentGame = null;
+
+        // Initialize Lucide Icons
+        lucide.createIcons();
+
+        // Render Games
+        window.renderGames = (list = GAMES) => {
+            const grid = document.getElementById('gameGrid');
+            grid.innerHTML = list.map(g => `
+                <div class="relative bg-slate-900 rounded-[2.5rem] p-4 border border-white/5 hover:border-violet-500/50 transition-all duration-500 game-card group cursor-pointer overflow-hidden animate-in fade-in duration-700" onclick="openGame(${g.id})">
+                    <div class="glow-effect"></div>
+                    <div class="relative h-[240px] mb-6 overflow-hidden rounded-[2rem] bg-slate-800">
+                        <img src="${g.image}" class="w-full h-full object-cover group-hover:scale-110 transition duration-700" loading="lazy">
+                        <div class="absolute inset-0 bg-gradient-to-t from-slate-950/80 to-transparent"></div>
+                        <div class="absolute top-4 left-4 bg-slate-950/80 backdrop-blur-md px-4 py-1.5 rounded-xl text-[10px] font-black shadow-lg flex items-center gap-1.5 orbitron platform-tag border border-white/10">
+                           ${g.platform.toUpperCase()}
+                        </div>
+                        <div class="absolute bottom-4 left-4 right-4 translate-y-20 group-hover:translate-y-0 transition duration-500">
+                            <button class="w-full bg-violet-600 text-white py-3 rounded-2xl font-black shadow-xl text-sm orbitron uppercase">View Info</button>
+                        </div>
+                    </div>
+                    <div class="px-2 relative z-10">
+                        <div class="flex justify-between items-center mb-2">
+                            <div class="flex items-center gap-1 text-cyan-400 text-[10px] font-bold">
+                                <i data-lucide="tag" class="w-3 h-3"></i> ${g.platform === 'pc' ? 'Digital Key' : 'Physical/Digital'}
+                            </div>
+                            <div class="flex items-center gap-1 text-yellow-500 text-[10px] font-bold">
+                                <i data-lucide="star" class="w-3 h-3 fill-current"></i> 4.9
+                            </div>
+                        </div>
+                        <h4 class="font-bold text-white mb-3 group-hover:text-violet-400 transition-colors line-clamp-1 text-lg orbitron">${g.name}</h4>
+                        <div class="flex items-center justify-between">
+                            <div class="flex flex-col">
+                                <span class="text-xl font-black text-white orbitron">${g.price} <small class="text-[10px] text-cyan-500 font-black tracking-widest">$</small></span>
+                            </div>
+                            <div class="w-10 h-10 bg-slate-800 rounded-xl flex items-center justify-center group-hover:bg-violet-600 group-hover:text-white transition-all shadow-sm">
+                                <i data-lucide="shopping-cart" class="w-5 h-5"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+            lucide.createIcons();
+        };
+
+        window.filterGames = (cat, e) => {
+            if(e) e.stopPropagation();
+            currentFilter = cat;
+            
+            document.querySelectorAll('.category-btn, .nav-btn').forEach(btn => {
+                btn.classList.remove('active', 'bg-violet-600', 'text-white', 'text-violet-500');
+                if (btn.classList.contains('category-btn')) btn.classList.add('text-slate-400');
+            });
+            
+            const target = e ? e.currentTarget : null;
+            if(target) {
+                target.classList.add('active');
+                if(target.classList.contains('category-btn')) {
+                    target.classList.add('bg-violet-600', 'text-white');
+                } else {
+                    target.classList.add('text-violet-500');
+                }
+            }
+            
+            const filtered = cat === 'all' ? GAMES : GAMES.filter(g => g.platform === cat);
+            renderGames(filtered);
+        };
+
+        window.handleSearch = () => {
+            const query = document.getElementById('searchInput').value.toLowerCase();
+            const filtered = GAMES.filter(g => g.name.toLowerCase().includes(query) || g.desc.toLowerCase().includes(query));
+            renderGames(filtered);
+        };
+
+        // Modal Logic
+        window.openGame = (id) => {
+            currentGame = GAMES.find(g => g.id === id);
+            document.getElementById('modalImg').src = currentGame.image;
+            document.getElementById('modalTitle').innerText = currentGame.name;
+            document.getElementById('modalPlatform').innerText = currentGame.platform;
+            document.getElementById('modalPrice').innerText = `${currentGame.price} $`;
+            document.getElementById('modalDesc').innerText = currentGame.desc;
+            
+            document.getElementById('aiContent').innerText = "دعني أخبرك إذا كان هذا النوع من الألعاب يناسب ذوقك وما هي متطلبات تشغيلها!";
+            document.getElementById('aiLoading').classList.add('hidden');
+            document.getElementById('aiContent').classList.remove('hidden');
+            document.getElementById('gameModal').classList.remove('hidden');
+            document.body.classList.add('overflow-hidden');
+            
+            document.getElementById('addToCartBtn').onclick = (e) => {
+                e.stopPropagation();
+                addToCart(currentGame);
+            };
+            lucide.createIcons();
+        };
+
+        window.closeModal = () => {
+            document.getElementById('gameModal').classList.add('hidden');
+            document.body.classList.remove('overflow-hidden');
+        };
+
+        // AI Advice Feature
+        window.getAIAdvice = async () => {
+            const btn = document.getElementById('aiBtn');
+            const content = document.getElementById('aiContent');
+            const loading = document.getElementById('aiLoading');
+            
+            btn.disabled = true;
+            btn.innerText = "Processing Data...";
+            content.classList.add('hidden');
+            loading.classList.remove('hidden');
+
+            try {
+                const ai = new GoogleGenAI({ apiKey: 'process.env.API_KEY' });
+                const response = await ai.models.generateContent({
+                    model: "gemini-3-flash-preview",
+                    contents: `أنت خبير ألعاب ذكي في متجر "GamerZone". قدم مراجعة سريعة ومثيرة للعبة التالية: "${currentGame.name}". المنصة: "${currentGame.platform}".
+                    تحدث عن: 
+                    1. لماذا يجب أن يشتريها اللاعب؟ (أسلوب اللعب والقصة).
+                    2. إذا كانت للكمبيوتر، اذكر متطلبات تشغيل تقديرية بسيطة جداً.
+                    3. ألعاب مشابهة لها.
+                    اجعل الرد باللغة العربية بأسلوب Gaming حماسي ومختصر جداً.`
+                });
+                content.innerText = response.text;
+            } catch (err) {
+                content.innerText = "عذراً، الخوادم مشغولة باللعب حالياً! لكن باختصار: هذه اللعبة من أفضل ما أنتجت الصناعة، لا تتردد في شرائها!";
+            } finally {
+                loading.classList.add('hidden');
+                content.classList.remove('hidden');
+                btn.innerText = "طلب تحليل آخر";
+                btn.disabled = false;
+            }
+        };
+
+        // Cart Logic
+        window.toggleCart = (open) => {
+            const drawer = document.getElementById('cartDrawer');
+            const overlay = document.getElementById('cartOverlay');
+            if(open) {
+                drawer.classList.remove('-translate-x-full');
+                overlay.classList.remove('hidden');
+                setTimeout(() => overlay.classList.add('opacity-100'), 10);
+                renderCart();
+            } else {
+                drawer.classList.add('-translate-x-full');
+                overlay.classList.remove('opacity-100');
+                setTimeout(() => overlay.classList.add('hidden'), 500);
+            }
+        };
+
+        window.addToCart = (game) => {
+            if (!cart.find(g => g.id === game.id)) {
+                cart.push(game);
+                updateCart();
+            }
+            closeModal();
+            toggleCart(true);
+        };
+
+        window.removeFromCart = (id) => {
+            cart = cart.filter(item => item.id !== id);
+            updateCart();
+            renderCart();
+        };
+
+        function updateCart() {
+            localStorage.setItem('gamerzone_cart', JSON.stringify(cart));
+            const count = cart.length;
+            const countBadge = document.getElementById('cartCount');
+            if(count > 0) {
+                countBadge.innerText = count;
+                countBadge.classList.remove('hidden');
+            } else {
+                countBadge.classList.add('hidden');
+            }
+        }
+
+        window.renderCart = () => {
+            const container = document.getElementById('cartItems');
+            const totalEl = document.getElementById('cartTotal');
+            
+            if(cart.length === 0) {
+                container.innerHTML = `
+                    <div class="text-center py-24 flex flex-col items-center">
+                        <div class="bg-slate-800 p-10 rounded-[3rem] mb-8 border border-white/5">
+                            <i data-lucide="ghost" class="w-16 h-16 text-slate-700"></i>
+                        </div>
+                        <p class="text-slate-500 font-black text-xl mb-2 uppercase orbitron">Empty Inventory</p>
+                        <p class="text-slate-600 text-sm font-bold">ابدأ بإضافة الألعاب لترقية مكتبتك!</p>
+                    </div>
+                `;
+                totalEl.innerText = '0 $';
+            } else {
+                container.innerHTML = cart.map(item => `
+                    <div class="flex gap-6 items-center animate-in slide-in-from-right duration-500 bg-slate-800/30 p-4 rounded-3xl border border-white/5 group">
+                        <div class="relative w-24 h-24 shrink-0 rounded-[1.5rem] overflow-hidden shadow-lg border border-white/10">
+                            <img src="${item.image}" class="w-full h-full object-cover">
+                        </div>
+                        <div class="flex-grow">
+                            <h5 class="font-black text-white mb-1 leading-tight text-base orbitron line-clamp-1">${item.name}</h5>
+                            <div class="flex items-center gap-3 text-[10px] font-bold text-slate-500 mb-3 uppercase tracking-tighter">
+                                <span class="text-violet-500">${item.platform}</span>
+                                <span>Digital Code</span>
+                            </div>
+                            <div class="flex items-center justify-between">
+                                <span class="font-black text-cyan-400 text-lg orbitron">${item.price} $</span>
+                                <button onclick="removeFromCart(${item.id})" class="text-slate-600 hover:text-red-500 transition-colors p-2"><i data-lucide="trash-2" class="w-5 h-5"></i></button>
+                            </div>
+                        </div>
+                    </div>
+                `).join('');
+                
+                const total = cart.reduce((acc, curr) => acc + curr.price, 0);
+                totalEl.innerText = `${total} $`;
+            }
+            lucide.createIcons();
+        };
+
+        // Init
+        renderGames();
+        updateCart();
+    </script>
+</body>
+</html>
